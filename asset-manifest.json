@@ -1,19 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.ee04db61.css",
-    "main.js": "/static/js/main.1a4417d0.js",
-    "static/js/787.1ed0c42c.chunk.js": "/static/js/787.1ed0c42c.chunk.js",
-    "static/media/Brightwall.ttf": "/static/media/Brightwall.0a1942c2915cd2ef2f94.ttf",
+    "main.css": "/static/css/main.983cf38a.css",
+    "main.js": "/static/js/main.a7c2fd03.js",
+    "static/js/453.a7d99afe.chunk.js": "/static/js/453.a7d99afe.chunk.js",
+    "static/media/image.jpeg": "/static/media/image.088ae49bf7fa2bca622f.jpeg",
     "static/media/logo-twitter-png-5860.png": "/static/media/logo-twitter-png-5860.b413b75b86f226240110.png",
-    "static/media/image.jpeg": "/static/media/image.1f9a7a1940a701c460ce.jpeg",
     "static/media/240px-Instagram_icon.png": "/static/media/240px-Instagram_icon.15cadc54efcf604a541e.png",
     "index.html": "/index.html",
-    "main.ee04db61.css.map": "/static/css/main.ee04db61.css.map",
-    "main.1a4417d0.js.map": "/static/js/main.1a4417d0.js.map",
-    "787.1ed0c42c.chunk.js.map": "/static/js/787.1ed0c42c.chunk.js.map"
+    "main.983cf38a.css.map": "/static/css/main.983cf38a.css.map",
+    "main.a7c2fd03.js.map": "/static/js/main.a7c2fd03.js.map",
+    "453.a7d99afe.chunk.js.map": "/static/js/453.a7d99afe.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.ee04db61.css",
-    "static/js/main.1a4417d0.js"
+    "static/css/main.983cf38a.css",
+    "static/js/main.a7c2fd03.js"
   ]
 }

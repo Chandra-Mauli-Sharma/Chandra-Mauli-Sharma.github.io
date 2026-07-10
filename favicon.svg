@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="40" y1="40" x2="472" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#54C7B8"/>
+      <stop offset="0.55" stop-color="#F4B44C"/>
+      <stop offset="1" stop-color="#F0653F"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#g)"/>
+  <text x="256" y="352" font-family="'Segoe UI',Arial,Helvetica,sans-serif" font-size="270" font-weight="700" letter-spacing="-10" text-anchor="middle" fill="#221007">CM</text>
+</svg>
