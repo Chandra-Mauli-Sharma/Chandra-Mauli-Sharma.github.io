@@ -6,7 +6,7 @@ import linkedin from './LI-In-Bug.png';
 import insta from './240px-Instagram_icon.png';
 import twitter from './logo-twitter-png-5860.png';
 
-const NAV = ['about', 'skills', 'work', 'contact'];
+const NAV = ['about', 'experience', 'skills', 'work', 'contact'];
 
 const SOCIALS = [
   { href: 'https://github.com/Chandra-Mauli-Sharma', img: github, alt: 'GitHub' },
@@ -16,21 +16,35 @@ const SOCIALS = [
 ];
 
 const STATS = [
+  { n: 'SDE 1', label: 'backend engineer @ Purplle.com' },
   { n: '1', label: 'app live on Google Play' },
-  { n: '5+', label: 'languages & frameworks' },
   { n: '∞', label: 'ideas in the pipeline' },
 ];
 
 const ABOUT = [
-  { ic: '📱', h: 'Android-first', p: 'Native Android apps in Java and Kotlin, built for real users and real devices.' },
+  { ic: '🧩', h: 'Backend & systems', p: 'Scalable e-commerce services with NestJS and Node.js as an SDE at Purplle.com.' },
+  { ic: '📱', h: 'Android apps', p: 'Native Android in Java and Kotlin, built for real users and real devices.' },
   { ic: '🎮', h: 'Games too', p: 'From gameplay logic to polish, I build games that feel good to play.' },
-  { ic: '⚡', h: 'Ships to production', p: 'EdgeLM is live on Google Play — I take projects all the way to release.' },
-  { ic: '🚀', h: 'Always learning', p: 'Constantly picking up new tools and pushing what my projects can do next.' },
+  { ic: '⚡', h: 'Ships to production', p: 'EdgeLM on Google Play and production services at work — I ship real things.' },
 ];
 
 const SKILLS = [
-  'Android', 'Java', 'Kotlin', 'Game Dev', 'Unity', 'JavaScript',
-  'React', 'C++', 'Firebase', 'On-device AI', 'Git',
+  'NestJS', 'Node.js', 'TypeScript', 'REST APIs', 'Microservices', 'Scalable Systems',
+  'Android', 'Java', 'Kotlin', 'JavaScript', 'React', 'C++', 'Firebase', 'On-device AI', 'Git',
+];
+
+// Add more roles here as your career grows.
+const EXPERIENCE = [
+  {
+    role: 'Software Development Engineer 1',
+    company: 'Purplle.com',
+    period: 'Present',
+    points: [
+      'Build and maintain scalable backend services with NestJS and Node.js.',
+      'Design and ship APIs that power a high-traffic e-commerce platform.',
+      'Help architect reliable, scalable systems for e-commerce at scale.',
+    ],
+  },
 ];
 
 const EDGELM = {
@@ -128,12 +142,13 @@ function App() {
       <header className="hero-sec" id="about">
         <div className="wrap hero">
           <div className="hero-copy">
-            <span className="tagline reveal"><span className="dot" /> Android · Game · Java Developer</span>
+            <span className="tagline reveal"><span className="dot" /> Backend · Android · Java Developer</span>
             <h1 className="reveal">Ideas, built into <span className="grad-text">real software</span>.</h1>
             <p className="sub reveal">
-              I'm Chandra Mauli Sharma — I design and ship Android apps, games, and
-              Java-powered projects, taking them all the way from first sketch to the Play Store.
+              I'm Chandra Mauli Sharma — a software engineer who builds scalable
+              e-commerce backends with NestJS, and ships Android apps and games on the side.
             </p>
+            <p className="current reveal"><span className="cur-dot" /> Currently <strong>SDE 1 @ Purplle.com</strong> — building scalable systems for e-commerce.</p>
             <div className="cta reveal">
               <a className="btn btn-p" href="#work">View work</a>
               <a className="btn btn-g" href="#contact">Get in touch →</a>
@@ -143,7 +158,7 @@ function App() {
           <div className="heroart reveal">
             <div className="photo-frame">
               <img className="avatar" src={image} alt="Chandra Mauli Sharma" />
-              <span className="photo-tag">Building on Android</span>
+              <span className="photo-tag">Backend · Android</span>
             </div>
           </div>
         </div>
@@ -176,10 +191,35 @@ function App() {
         </div>
       </section>
 
+      {/* EXPERIENCE */}
+      <section className="block" id="experience">
+        <div className="wrap">
+          <SecHead index="02" label="Experience" />
+          <h2 className="reveal">Where I'm building.</h2>
+          <p className="lead reveal">My current role and the systems I work on day to day.</p>
+          <div className="exp-list">
+            {EXPERIENCE.map((e) => (
+              <article className="exp reveal" key={e.company + e.role}>
+                <div className="exp-head">
+                  <div>
+                    <h3 className="exp-role">{e.role}</h3>
+                    <span className="exp-co">{e.company}</span>
+                  </div>
+                  <span className="exp-period">{e.period}</span>
+                </div>
+                <ul className="exp-points">
+                  {e.points.map((pt) => <li key={pt}>{pt}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SKILLS */}
       <section className="block" id="skills">
         <div className="wrap">
-          <SecHead index="02" label="Toolkit" />
+          <SecHead index="03" label="Toolkit" />
           <h2 className="reveal">Things I work with.</h2>
           <p className="lead reveal">The languages, frameworks, and tools I reach for most.</p>
           <div className="chips">
@@ -193,7 +233,7 @@ function App() {
       {/* WORK — EdgeLM showcase */}
       <section className="block" id="work">
         <div className="wrap">
-          <SecHead index="03" label="Featured work" />
+          <SecHead index="04" label="Featured work" />
           <h2 className="reveal">The project I'm proudest of.</h2>
           <p className="lead reveal">More on the way — here's what I'm building right now.</p>
 
