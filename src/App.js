@@ -1,38 +1,259 @@
 import './App.css';
-import image from "./image.jpeg";
-import github from "./GitHub-Mark-120px-plus.png";
-import linkedin from "./LI-In-Bug.png";
-import insta from "./240px-Instagram_icon.png";
-import twitter from "./logo-twitter-png-5860.png";
+import { useState, useEffect } from 'react';
+import image from './image.jpeg';
+import github from './GitHub-Mark-120px-plus.png';
+import linkedin from './LI-In-Bug.png';
+import insta from './240px-Instagram_icon.png';
+import twitter from './logo-twitter-png-5860.png';
 
+const NAV = ['about', 'skills', 'work', 'contact'];
+
+const SOCIALS = [
+  { href: 'https://github.com/Chandra-Mauli-Sharma', img: github, alt: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/chandra-mauli-sharma-375b87200/', img: linkedin, alt: 'LinkedIn', wide: true },
+  { href: 'https://www.instagram.com/chandra_mauli_sharma/', img: insta, alt: 'Instagram' },
+  { href: 'https://twitter.com/Chandra65827611', img: twitter, alt: 'Twitter' },
+];
+
+const STATS = [
+  { n: '1', label: 'app live on Google Play' },
+  { n: '5+', label: 'languages & frameworks' },
+  { n: '∞', label: 'ideas in the pipeline' },
+];
+
+const ABOUT = [
+  { ic: '📱', h: 'Android-first', p: 'Native Android apps in Java and Kotlin, built for real users and real devices.' },
+  { ic: '🎮', h: 'Games too', p: 'From gameplay logic to polish, I build games that feel good to play.' },
+  { ic: '⚡', h: 'Ships to production', p: 'EdgeLM is live on Google Play — I take projects all the way to release.' },
+  { ic: '🚀', h: 'Always learning', p: 'Constantly picking up new tools and pushing what my projects can do next.' },
+];
+
+const SKILLS = [
+  'Android', 'Java', 'Kotlin', 'Game Dev', 'Unity', 'JavaScript',
+  'React', 'C++', 'Firebase', 'On-device AI', 'Git',
+];
+
+const EDGELM = {
+  title: 'EdgeLM',
+  kicker: 'AI that runs on your phone',
+  description:
+    'A shared, on-device AI runtime for Android. EdgeLM runs language models directly on the phone — private, offline, and shared by every app. Download a model once, and any EdgeLM-powered app can use it through a simple OpenAI-style streaming SDK.',
+  tags: ['Android', 'Kotlin', 'On-device AI', 'LLM', 'SDK'],
+  highlights: [
+    { k: 'Private & offline', v: 'Prompts never leave the device' },
+    { k: 'One shared runtime', v: 'Every app reuses a single model' },
+    { k: 'OpenAI-style SDK', v: 'Stream tokens in a few lines' },
+    { k: 'Live on Google Play', v: 'Shipped and installable today' },
+  ],
+  links: [
+    { label: 'Visit website', url: 'https://chandra-mauli-sharma.github.io/EdgeLM/', primary: true },
+    { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=ai.edgelm.runtime' },
+  ],
+};
+
+function Socials() {
+  return (
+    <div className="socials">
+      {SOCIALS.map((s) => (
+        <a key={s.alt} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.alt}>
+          <img src={s.img} alt={s.alt} className={s.wide ? 'social-icon wide' : 'social-icon'} />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function SecHead({ index, label }) {
+  return (
+    <div className="sec-head reveal">
+      <span className="sec-index">{index}</span>
+      <span className="sec-label">{label}</span>
+    </div>
+  );
+}
 
 function App() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const els = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach((e) => e.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={image} className="Profile-Img" alt="Profile" />
-        <div class="changing-words">
-          <span class="firstName">Chandra Mauli Sharma</span>
-          <br></br>
-          <span class="lastName">Android | Game | Java</span>
+    <div className="App" id="top">
+      <div className="grain" aria-hidden="true" />
+
+      <nav className={scrolled ? 'nav scrolled' : 'nav'}>
+        <div className="wrap">
+          <a className="logo" href="#top">
+            <span className="mark">CM</span>
+            <span>Chandra Mauli Sharma</span>
+          </a>
+          <button className="nav-toggle" aria-label="Menu" onClick={() => setOpen(!open)}>
+            <span /><span /><span />
+          </button>
+          <div className={open ? 'links open' : 'links'}>
+            {NAV.map((l) => (
+              <a key={l} href={`#${l}`} onClick={() => setOpen(false)}>{l}</a>
+            ))}
+            <a className="btn btn-p" href="#work" onClick={() => setOpen(false)}>View work</a>
+          </div>
         </div>
-        <div className='Dock'>
-          <div className="row">
-            <div className="column">
-              <a href='https://github.com/Chandra-Mauli-Sharma'><img src={github} alt="github" className='social-links' /></a>
+      </nav>
+
+      {/* HERO */}
+      <header className="hero-sec" id="about">
+        <div className="wrap hero">
+          <div className="hero-copy">
+            <span className="tagline reveal"><span className="dot" /> Android · Game · Java Developer</span>
+            <h1 className="reveal">Ideas, built into <span className="grad-text">real software</span>.</h1>
+            <p className="sub reveal">
+              I'm Chandra Mauli Sharma — I design and ship Android apps, games, and
+              Java-powered projects, taking them all the way from first sketch to the Play Store.
+            </p>
+            <div className="cta reveal">
+              <a className="btn btn-p" href="#work">View work</a>
+              <a className="btn btn-g" href="#contact">Get in touch →</a>
             </div>
-            <div className="column">
-            <a href='https://www.linkedin.com/in/chandra-mauli-sharma-375b87200/'><img src={linkedin} alt="linkedin" className='social-links-linkedIn'/></a>
-            </div>
-            <div className="column">
-            <a href='https://www.instagram.com/chandra_mauli_sharma/'><img src={insta} alt="insta" className='social-links' /></a>
-            </div>
-            <div className="column">
-            <a href='https://twitter.com/Chandra65827611'><img src={twitter} alt="twitter" className='social-links' /></a>
+            <div className="reveal"><Socials /></div>
+          </div>
+          <div className="heroart reveal">
+            <div className="photo-frame">
+              <img className="avatar" src={image} alt="Chandra Mauli Sharma" />
+              <span className="photo-tag">Building on Android</span>
             </div>
           </div>
         </div>
+        <div className="wrap">
+          <div className="stats">
+            {STATS.map((s, i) => (
+              <div className="stat reveal" key={s.label} style={{ transitionDelay: `${i * 90}ms` }}>
+                <b>{s.n}</b><span>{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </header>
+
+      {/* ABOUT */}
+      <section className="block">
+        <div className="wrap">
+          <SecHead index="01" label="What I do" />
+          <h2 className="reveal">Build it, polish it, ship it.</h2>
+          <p className="lead reveal">I like turning ideas into real, working software — and getting it into people's hands.</p>
+          <div className="grid4">
+            {ABOUT.map((a, i) => (
+              <div className="feat reveal" key={a.h} style={{ transitionDelay: `${i * 70}ms` }}>
+                <div className="ic">{a.ic}</div>
+                <h3>{a.h}</h3>
+                <p>{a.p}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SKILLS */}
+      <section className="block" id="skills">
+        <div className="wrap">
+          <SecHead index="02" label="Toolkit" />
+          <h2 className="reveal">Things I work with.</h2>
+          <p className="lead reveal">The languages, frameworks, and tools I reach for most.</p>
+          <div className="chips">
+            {SKILLS.map((s, i) => (
+              <span className="chip reveal" key={s} style={{ transitionDelay: `${i * 35}ms` }}>{s}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WORK — EdgeLM showcase */}
+      <section className="block" id="work">
+        <div className="wrap">
+          <SecHead index="03" label="Featured work" />
+          <h2 className="reveal">The project I'm proudest of.</h2>
+          <p className="lead reveal">More on the way — here's what I'm building right now.</p>
+
+          <article className="showcase reveal">
+            <div className="showcase-main">
+              <span className="badge">Live on Google Play</span>
+              <h3 className="showcase-title">
+                {EDGELM.title} <span className="showcase-sub">— {EDGELM.kicker}</span>
+              </h3>
+              <p className="showcase-desc">{EDGELM.description}</p>
+              <div className="tags">
+                {EDGELM.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+              </div>
+              <div className="project-links">
+                {EDGELM.links.map((l) => (
+                  <a className={l.primary ? 'btn btn-p' : 'btn btn-g'} key={l.label}
+                     href={l.url} target="_blank" rel="noopener noreferrer">{l.label} →</a>
+                ))}
+              </div>
+            </div>
+            <div className="showcase-side">
+              {EDGELM.highlights.map((h) => (
+                <div className="hl" key={h.k}>
+                  <span className="hl-dot" />
+                  <div>
+                    <b>{h.k}</b>
+                    <span>{h.v}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section className="block" id="contact">
+        <div className="wrap">
+          <div className="band reveal">
+            <h2>Let's build something.</h2>
+            <p>Open to projects, collaborations, and good conversations. Reach out anytime.</p>
+            <div className="cta">
+              <a className="btn btn-p" href="mailto:chandramaulisharma26@gmail.com">Email me</a>
+              <a className="btn btn-g" href="https://github.com/Chandra-Mauli-Sharma" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+            <Socials />
+          </div>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="wrap">
+          <span>© {new Date().getFullYear()} Chandra Mauli Sharma</span>
+          <span className="flinks">
+            <a href="#work">Work</a>
+            <a href="#skills">Skills</a>
+            <a href="mailto:chandramaulisharma26@gmail.com">Contact</a>
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }
