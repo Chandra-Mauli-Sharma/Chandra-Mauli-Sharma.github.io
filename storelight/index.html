@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storelight: a careful desktop client for SQL databases</title>
-<meta name="description" content="A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite, on macOS, Windows and Linux.">
+<title>Storelight: a careful desktop client for every kind of database</title>
+<meta name="description" content="A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis, on macOS, Windows and Linux.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:title" content="Storelight">
-<meta property="og:description" content="A careful desktop client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite.">
+<meta property="og:description" content="A careful desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -118,9 +118,9 @@ footer a{padding-block:8px}
       <a href="#install">Install</a>
     </nav>
     <header class="hero" id="top">
-      <h1>Five databases. <span>One careful app.</span></h1>
+      <h1>Seven databases. <span>One careful app.</span></h1>
       <div>
-        <p>Storelight is a desktop client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite. It runs on macOS, Windows and Linux, and shows you the SQL before it saves an edit.</p>
+        <p>Storelight is a desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis. It runs on macOS, Windows and Linux, and shows you every change before it saves it.</p>
         <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
         <p class="needs">Needs Node.js 20.6 or later. No administrator needed.</p>
       </div>
@@ -150,13 +150,13 @@ footer a{padding-block:8px}
   <div class="grid"><table>
     <thead><tr><th class="n"></th><th>Feature</th><th>What you get</th></tr></thead>
     <tbody>
-      <tr><td class="n">1</td><th>Edit rows</th><td>Change, add and delete rows in a table or a query result, then review the SQL</td></tr>
+      <tr><td class="n">1</td><th>Edit rows</th><td>Change, add and delete rows in a table or a query result, then review the exact statements</td></tr>
       <tr><td class="n">2</td><th>Design tables</th><td>Create and change columns, indexes and foreign keys</td></tr>
       <tr><td class="n">3</td><th>Compare databases</th><td>See what differs between staging and production, and get the SQL that makes them alike</td></tr>
       <tr><td class="n">4</td><th>Compare rows</th><td>Find rows that are missing, extra or different in two tables</td></tr>
       <tr><td class="n">5</td><th>Copy tables</th><td>Move tables between connections, even from MySQL to SQLite</td></tr>
       <tr><td class="n">6</td><th>Back up and restore</th><td>Save a whole database to a file and bring it back</td></tr>
-      <tr><td class="n">7</td><th>Import and export</th><td>Read CSV, Excel and JSON. Write CSV, JSON and SQL</td></tr>
+      <tr><td class="n">7</td><th>Import and export</th><td>Read CSV, Excel and JSON. Write CSV, JSON and, from SQL databases, SQL</td></tr>
       <tr><td class="n">8</td><th>Find a value</th><td>Look for an email or a number in every column of every table</td></tr>
       <tr><td class="n">9</td><th>Test data</th><td>Fill a table with believable names, prices and dates</td></tr>
       <tr><td class="n">10</td><th>Users and rights</th><td>Create users and roles, and choose what each may do</td></tr>
@@ -169,7 +169,7 @@ footer a{padding-block:8px}
 <div class="safe" id="safety"><section class="in">
   <h2>Careful with your data</h2>
   <dl>
-    <div><dt>You see the SQL first</dt><dd>Edits to rows and tables show their SQL before anything is saved.</dd></div>
+    <div><dt>You see the change first</dt><dd>Edits to rows, documents and tables show the exact statements before anything is saved.</dd></div>
     <div><dt>Values stay exact</dt><dd>Large numbers, decimals and dates appear as the server sent them. Nothing is rounded.</dd></div>
     <div><dt>No silent overwrites</dt><dd>If someone changed a row after you opened it, nothing is saved and you are told.</dd></div>
     <div><dt>Production stands out</dt><dd>Those connections ask before every write, and ask for their name before anything destructive.</dd></div>
@@ -187,7 +187,7 @@ claude mcp add --transport stdio --scope user storelight -- \
   "$HOME/Applications/Storelight.app/Contents/MacOS/Storelight" --mcp</code></pre>
       <ul>
         <li>You choose which connections a tool can see.</li>
-        <li>It can change data only after you approve the exact SQL in the app.</li>
+        <li>It can change data only after you approve the exact statement in the app.</li>
         <li>It never gets your passwords.</li>
         <li>Rows it reads do go to the AI service behind it.</li>
       </ul>
