@@ -65,7 +65,7 @@ const PROJECTS = [{
     { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=ai.edgelm.runtime' },
   ],
 }, {
-  title: 'Rowlight',
+  title: 'Storelight',
   badge: 'Live on npm',
   kicker: 'a careful client for SQL databases',
   description:
@@ -75,11 +75,11 @@ const PROJECTS = [{
     { k: 'Five databases', v: 'One app for all of them' },
     { k: 'SQL before every edit', v: 'Review a change before it is saved' },
     { k: 'Built-in AI access', v: 'MCP server, with your approval for changes' },
-    { k: 'One command to install', v: 'npx @cmsdev/rowlight@latest' },
+    { k: 'One command to install', v: 'npx storelight@latest' },
   ],
   links: [
-    { label: 'Visit website', url: 'https://chandra-mauli-sharma.github.io/rowlight/', primary: true },
-    { label: 'npm', url: 'https://www.npmjs.com/package/@cmsdev/rowlight' },
+    { label: 'Visit website', url: 'https://chandra-mauli-sharma.github.io/storelight/', primary: true },
+    { label: 'npm', url: 'https://www.npmjs.com/package/storelight' },
   ],
 }];
 
