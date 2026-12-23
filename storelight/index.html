@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storelight: a careful desktop client for every kind of database</title>
-<meta name="description" content="A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB and Redis, on macOS, Windows and Linux.">
+<title>Storelight: database client for MySQL, PostgreSQL, MongoDB, Redis and more</title>
+<meta name="description" content="A universal database client and SQL editor for MySQL, PostgreSQL, SQL Server, SQLite, MariaDB, ClickHouse, MongoDB and Redis, with AI help and an MCP server. macOS, Windows and Linux.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelight","description":"A universal database client and SQL editor for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB and Redis, with AI help and an MCP server.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","url":"https://chandra-mauli-sharma.github.io/storelight/","image":"https://chandra-mauli-sharma.github.io/storelight/og-image.png","screenshot":"https://chandra-mauli-sharma.github.io/storelight/img/table.webp","installUrl":"https://www.npmjs.com/package/@cmsdev/storelight","author":{"@type":"Person","name":"Chandra Mauli Sharma","url":"https://chandra-mauli-sharma.github.io/"}}
+</script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:title" content="Storelight">
 <meta property="og:description" content="A careful desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB and Redis.">
@@ -157,11 +160,12 @@ footer a{padding-block:8px}
       <tr><td class="n">5</td><th>Copy tables</th><td>Move tables between connections, even from MySQL to SQLite</td></tr>
       <tr><td class="n">6</td><th>Back up and restore</th><td>Save a whole database to a file and bring it back</td></tr>
       <tr><td class="n">7</td><th>Import and export</th><td>Read CSV, Excel and JSON. Write CSV, JSON and, from SQL databases, SQL</td></tr>
-      <tr><td class="n">8</td><th>Find a value</th><td>Look for an email or a number in every column of every table</td></tr>
-      <tr><td class="n">9</td><th>Test data</th><td>Fill a table with believable names, prices and dates</td></tr>
-      <tr><td class="n">10</td><th>Users and rights</th><td>Create users and roles, and choose what each may do</td></tr>
-      <tr><td class="n">11</td><th>Server activity</th><td>See what is running and who waits for whom, and stop a query</td></tr>
-      <tr><td class="n">12</td><th>SSH and TLS</th><td>Reach a database through an SSH server, with certificate checks</td></tr>
+      <tr><td class="n">8</td><th>Query files</th><td>Use SQL on CSV, Excel and JSON files, and join them</td></tr>
+      <tr><td class="n">9</td><th>Find a value</th><td>Look for an email or a number in every column of every table</td></tr>
+      <tr><td class="n">10</td><th>Test data</th><td>Fill a table with believable names, prices and dates</td></tr>
+      <tr><td class="n">11</td><th>Users and rights</th><td>Create users and roles, and choose what each may do</td></tr>
+      <tr><td class="n">12</td><th>Server activity</th><td>See what is running and who waits for whom, and stop a query</td></tr>
+      <tr><td class="n">13</td><th>SSH and TLS</th><td>Reach a database through an SSH server, with certificate checks</td></tr>
     </tbody>
   </table></div>
 </section></div>
@@ -205,7 +209,7 @@ claude mcp add --transport stdio --scope user storelight -- \
   <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
 </section></div>
 
-<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="https://www.npmjs.com/package/storelight">Storelight on npm</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
+<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="https://www.npmjs.com/package/@cmsdev/storelight">Storelight on npm</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
 <script>
 for (const button of document.querySelectorAll('.run button')) {
   button.addEventListener('click', async () => {
