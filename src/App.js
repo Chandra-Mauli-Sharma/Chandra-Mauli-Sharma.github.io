@@ -75,11 +75,11 @@ const PROJECTS = [{
     { k: 'Five databases', v: 'One app for all of them' },
     { k: 'SQL before every edit', v: 'Review a change before it is saved' },
     { k: 'Built-in AI access', v: 'MCP server, with your approval for changes' },
-    { k: 'One command to install', v: 'npx rowlight@latest' },
+    { k: 'One command to install', v: 'npx @cmsdev/rowlight@latest' },
   ],
   links: [
     { label: 'Visit website', url: 'https://chandra-mauli-sharma.github.io/rowlight/', primary: true },
-    { label: 'npm', url: 'https://www.npmjs.com/package/rowlight' },
+    { label: 'npm', url: 'https://www.npmjs.com/package/@cmsdev/rowlight' },
   ],
 }];
 

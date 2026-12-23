@@ -121,7 +121,7 @@ footer a{padding-block:8px}
       <h1>Five databases. <span>One careful app.</span></h1>
       <div>
         <p>Rowlight is a desktop client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite. It runs on macOS, Windows and Linux, and shows you the SQL before it saves an edit.</p>
-        <div class="run"><code>npx rowlight@latest</code><button type="button">Copy</button></div>
+        <div class="run"><code>npx @cmsdev/rowlight@latest</code><button type="button">Copy</button></div>
         <p class="needs">Needs Node.js 20.6 or later. No administrator needed.</p>
       </div>
     </header>
@@ -198,14 +198,14 @@ claude mcp add --transport stdio --scope user rowlight -- \
 
 <div class="end" id="install"><section class="in">
   <div><h2>Install Rowlight</h2><p>Run this in a terminal on macOS, Windows or Linux. Run it again to update. Your connections stay.</p></div>
-  <div class="run"><code>npx rowlight@latest</code><button type="button">Copy</button></div>
+  <div class="run"><code>npx @cmsdev/rowlight@latest</code><button type="button">Copy</button></div>
 </section></div>
 
-<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="https://www.npmjs.com/package/rowlight">Rowlight on npm</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
+<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="https://www.npmjs.com/package/@cmsdev/rowlight">Rowlight on npm</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
 <script>
 for (const button of document.querySelectorAll('.run button')) {
   button.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('npx rowlight@latest'); button.textContent = 'Copied' } catch { button.textContent = 'Select it' }
+    try { await navigator.clipboard.writeText('npx @cmsdev/rowlight@latest'); button.textContent = 'Copied' } catch { button.textContent = 'Select it' }
     setTimeout(() => { button.textContent = 'Copy' }, 2000)
   })
 }
