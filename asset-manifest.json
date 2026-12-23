@@ -1,18 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.76e776af.css",
-    "main.js": "/static/js/main.7b1dd3c5.js",
+    "main.css": "/static/css/main.22f8e233.css",
+    "main.js": "/static/js/main.fe12d789.js",
     "static/js/453.a7d99afe.chunk.js": "/static/js/453.a7d99afe.chunk.js",
     "static/media/image.jpeg": "/static/media/image.088ae49bf7fa2bca622f.jpeg",
     "static/media/logo-twitter-png-5860.png": "/static/media/logo-twitter-png-5860.b413b75b86f226240110.png",
     "static/media/240px-Instagram_icon.png": "/static/media/240px-Instagram_icon.15cadc54efcf604a541e.png",
     "index.html": "/index.html",
-    "main.76e776af.css.map": "/static/css/main.76e776af.css.map",
-    "main.7b1dd3c5.js.map": "/static/js/main.7b1dd3c5.js.map",
+    "main.22f8e233.css.map": "/static/css/main.22f8e233.css.map",
+    "main.fe12d789.js.map": "/static/js/main.fe12d789.js.map",
     "453.a7d99afe.chunk.js.map": "/static/js/453.a7d99afe.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.76e776af.css",
-    "static/js/main.7b1dd3c5.js"
+    "static/css/main.22f8e233.css",
+    "static/js/main.fe12d789.js"
   ]
 }
