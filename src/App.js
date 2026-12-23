@@ -69,10 +69,10 @@ const PROJECTS = [{
   badge: 'Live on npm',
   kicker: 'a careful client for your databases',
   description:
-    'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis. Query and chart data, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
-  tags: ['TypeScript', 'Electron', 'React', 'SQL', 'MongoDB', 'Redis', 'MCP'],
+    'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB and Redis. Query and chart data, ask for a query in plain words, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
+  tags: ['TypeScript', 'Electron', 'React', 'SQL', 'MongoDB', 'Redis', 'AI', 'MCP'],
   highlights: [
-    { k: 'Seven databases', v: 'One app for all of them' },
+    { k: 'Eight databases', v: 'One app for all of them' },
     { k: 'You see every change first', v: 'Review a change before it is saved' },
     { k: 'Built-in AI access', v: 'MCP server, with your approval for changes' },
     { k: 'One command to install', v: 'npx storelight@latest' },
