@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storelight: a careful desktop client for every kind of database</title>
-<meta name="description" content="A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis, on macOS, Windows and Linux.">
+<meta name="description" content="A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB and Redis, on macOS, Windows and Linux.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:title" content="Storelight">
-<meta property="og:description" content="A careful desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis.">
+<meta property="og:description" content="A careful desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB and Redis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -114,13 +114,13 @@ footer a{padding-block:8px}
       <a class="name" href="#top"><img src="icon.svg" alt="" width="40" height="40">Storelight</a>
       <a class="far" href="#features">Features</a>
       <a class="far" href="#safety">Safety</a>
-      <a class="far" href="#ai">AI access</a>
+      <a class="far" href="#ai">AI</a>
       <a href="#install">Install</a>
     </nav>
     <header class="hero" id="top">
-      <h1>Seven databases. <span>One careful app.</span></h1>
+      <h1>Eight databases. <span>One careful app.</span></h1>
       <div>
-        <p>Storelight is a desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis. It runs on macOS, Windows and Linux, and shows you every change before it saves it.</p>
+        <p>Storelight is a desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB and Redis. It runs on macOS, Windows and Linux, and shows you every change before it saves it.</p>
         <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
         <p class="needs">Needs Node.js 20.6 or later. No administrator needed.</p>
       </div>
@@ -174,11 +174,15 @@ footer a{padding-block:8px}
     <div><dt>No silent overwrites</dt><dd>If someone changed a row after you opened it, nothing is saved and you are told.</dd></div>
     <div><dt>Production stands out</dt><dd>Those connections ask before every write, and ask for their name before anything destructive.</dd></div>
     <div><dt>Passwords are encrypted</dt><dd>The key stays in the keychain of your own system.</dd></div>
-    <div><dt>All or nothing</dt><dd>Row changes and imports run in one transaction. If one row fails, none is saved.</dd></div>
+    <div><dt>All or nothing</dt><dd>Row changes and imports run in one transaction. If one row fails, none is saved. ClickHouse is the exception, because it cannot undo.</dd></div>
   </dl>
 </section></div>
 
 <section class="in ai" id="ai">
+  <div class="pair">
+    <div><h2>Ask for a query in plain words</h2><p>Have a query written, explained, fixed or made faster next to the editor. Use Claude or OpenAI with your own key, or a model on your own computer with Ollama. It gets the names of your tables and columns, and your rows are never read for it. Nothing runs until you press Run.</p></div>
+    <img class="shot" src="img/ask.webp" width="1920" height="1172" loading="lazy" alt="The question which countries visit most, answered with a query that is in the editor with its result below">
+  </div>
   <div class="pair">
     <div><h2>Let AI tools in, with your approval</h2><p>Storelight has a built-in MCP server for Claude, Cursor and other AI tools. It stays off until you turn it on.</p></div>
     <div>
