@@ -47,8 +47,9 @@ const EXPERIENCE = [
   },
 ];
 
-const EDGELM = {
+const PROJECTS = [{
   title: 'EdgeLM',
+  badge: 'Live on Google Play',
   kicker: 'AI that runs on your phone',
   description:
     'A shared, on-device AI runtime for Android. EdgeLM runs language models directly on the phone — private, offline, and shared by every app. Download a model once, and any EdgeLM-powered app can use it through a simple OpenAI-style streaming SDK.',
@@ -63,7 +64,24 @@ const EDGELM = {
     { label: 'Visit website', url: 'https://chandra-mauli-sharma.github.io/EdgeLM/', primary: true },
     { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=ai.edgelm.runtime' },
   ],
-};
+}, {
+  title: 'Rowlight',
+  badge: 'Live on npm',
+  kicker: 'a careful client for SQL databases',
+  description:
+    'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite. Query and chart data, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
+  tags: ['TypeScript', 'Electron', 'React', 'SQL', 'MCP'],
+  highlights: [
+    { k: 'Five databases', v: 'One app for all of them' },
+    { k: 'SQL before every edit', v: 'Review a change before it is saved' },
+    { k: 'Built-in AI access', v: 'MCP server, with your approval for changes' },
+    { k: 'One command to install', v: 'npx rowlight@latest' },
+  ],
+  links: [
+    { label: 'Visit website', url: 'https://chandra-mauli-sharma.github.io/rowlight/', primary: true },
+    { label: 'npm', url: 'https://www.npmjs.com/package/rowlight' },
+  ],
+}];
 
 function Socials() {
   return (
@@ -230,42 +248,44 @@ function App() {
         </div>
       </section>
 
-      {/* WORK — EdgeLM showcase */}
+      {/* WORK */}
       <section className="block" id="work">
         <div className="wrap">
           <SecHead index="04" label="Featured work" />
-          <h2 className="reveal">The project I'm proudest of.</h2>
+          <h2 className="reveal">The projects I'm proudest of.</h2>
           <p className="lead reveal">More on the way — here's what I'm building right now.</p>
 
-          <article className="showcase reveal">
-            <div className="showcase-main">
-              <span className="badge">Live on Google Play</span>
-              <h3 className="showcase-title">
-                {EDGELM.title} <span className="showcase-sub">— {EDGELM.kicker}</span>
-              </h3>
-              <p className="showcase-desc">{EDGELM.description}</p>
-              <div className="tags">
-                {EDGELM.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+          {PROJECTS.map((p) => (
+            <article className="showcase reveal" key={p.title}>
+              <div className="showcase-main">
+                <span className="badge">{p.badge}</span>
+                <h3 className="showcase-title">
+                  {p.title} <span className="showcase-sub">— {p.kicker}</span>
+                </h3>
+                <p className="showcase-desc">{p.description}</p>
+                <div className="tags">
+                  {p.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+                </div>
+                <div className="project-links">
+                  {p.links.map((l) => (
+                    <a className={l.primary ? 'btn btn-p' : 'btn btn-g'} key={l.label}
+                       href={l.url} target="_blank" rel="noopener noreferrer">{l.label} →</a>
+                  ))}
+                </div>
               </div>
-              <div className="project-links">
-                {EDGELM.links.map((l) => (
-                  <a className={l.primary ? 'btn btn-p' : 'btn btn-g'} key={l.label}
-                     href={l.url} target="_blank" rel="noopener noreferrer">{l.label} →</a>
+              <div className="showcase-side">
+                {p.highlights.map((h) => (
+                  <div className="hl" key={h.k}>
+                    <span className="hl-dot" />
+                    <div>
+                      <b>{h.k}</b>
+                      <span>{h.v}</span>
+                    </div>
+                  </div>
                 ))}
               </div>
-            </div>
-            <div className="showcase-side">
-              {EDGELM.highlights.map((h) => (
-                <div className="hl" key={h.k}>
-                  <span className="hl-dot" />
-                  <div>
-                    <b>{h.k}</b>
-                    <span>{h.v}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </article>
+            </article>
+          ))}
         </div>
       </section>
 

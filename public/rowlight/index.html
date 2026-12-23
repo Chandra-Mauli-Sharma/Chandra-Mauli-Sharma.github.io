@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowlight: a careful desktop client for SQL databases</title>
+<meta name="description" content="A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite, on macOS, Windows and Linux.">
+<link rel="canonical" href="https://chandra-mauli-sharma.github.io/rowlight/">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:title" content="Rowlight">
+<meta property="og:description" content="A careful desktop client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chandra-mauli-sharma.github.io/rowlight/">
+<meta property="og:image" content="https://chandra-mauli-sharma.github.io/rowlight/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* The colours of the app and its icon: a deep teal ground, and one row that is lit. */
+:root{color-scheme:light;--deep:#05303a;--teal:#0d6f66;--lit:#ffd98c;--lit-edge:#ffae3b;--mint:#d5efea;--ink:#0d2226;--soft:#47605f;--line:#d9e2e1;--page:#fff}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--page);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+code,pre{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+:focus-visible{outline:3px solid var(--lit-edge);outline-offset:3px;border-radius:6px}
+.in{max-width:1200px;margin:auto;padding-inline:max(20px,4vw)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:640}
+h3{font-size:clamp(23px,2.4vw,30px);font-weight:620}
+
+.top{background:linear-gradient(#0d6f66,var(--deep) 78%);color:#f1fbf8}
+nav{display:flex;align-items:center;gap:28px;min-height:76px}
+nav a{text-decoration:none;padding-block:10px}
+nav a:not(.name):hover{text-decoration:underline;text-underline-offset:5px}
+.name{display:flex;align-items:center;gap:9px;font-weight:650;font-size:20px;margin-right:auto}
+.name img{width:40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 64px;align-items:end;padding-block:clamp(28px,5vw,64px) clamp(36px,4vw,56px)}
+h1 span{display:block}
+h1{font-size:clamp(40px,5.6vw,70px);font-weight:660;letter-spacing:-.04em;line-height:1}
+.hero p{font-size:19px;color:#cbe6e0;max-width:34em}
+.run{display:flex;align-items:center;margin-top:22px;background:linear-gradient(100deg,#fff8e1,var(--lit) 50%,var(--lit-edge));color:#2b1c02;border-radius:14px;max-width:440px}
+.run code{flex:1;padding:16px 0 16px 20px;font-size:17px;font-weight:560;overflow-x:auto;white-space:nowrap}
+.run button{font:600 15px Geist,system-ui,sans-serif;color:inherit;background:none;border:0;min-height:56px;padding-inline:20px;cursor:pointer}
+.run button:hover{text-decoration:underline;text-underline-offset:4px}
+.hero .needs{font-size:15px;margin-top:12px;color:#a9d0c8}
+.shot{border-radius:14px;box-shadow:0 0 0 1px #0b2a2e1f,0 24px 60px -18px #04252d66}
+.big{position:relative;padding-bottom:0}
+.big::before{content:"";position:absolute;inset:auto 0 0;height:44%;background:var(--page)}
+.big::after{content:"";position:absolute;left:12%;right:12%;top:-6px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#ffb34799,#ffb34700)}
+.big img{position:relative;z-index:1;width:100%}
+
+section{padding-block:clamp(60px,8vw,112px)}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pair+.pair{margin-top:clamp(56px,7vw,104px)}
+.pair p{color:var(--soft);margin-top:14px;max-width:32em}
+.pair.flip{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.pair.flip>div{order:2}
+
+.all{background:#eaeff0}
+.grid{margin-top:32px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{background:#f3f6f6;font-weight:620;font-size:15px}
+tbody th{font-weight:600;width:29%}
+tbody td{color:var(--soft)}
+.n{width:62px;font:14px/1.8 "Geist Mono",monospace;color:#6b8080;text-align:right}
+tbody tr:hover>*{background:#fff0cf;color:#2b1c02}
+
+.safe{background:var(--deep);color:#f1fbf8}
+.safe dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;margin-top:44px}
+.safe dt{font-weight:620;font-size:21px;letter-spacing:-.01em}
+.safe dd{color:#b9d8d2;margin-top:6px;max-width:34em}
+
+.ai .pair{align-items:start}
+pre{background:#eaeff0;border-radius:14px;padding:20px 22px;overflow-x:auto;font-size:15px;line-height:1.7}
+.ai ul{margin-top:22px;padding-left:20px;color:var(--soft)}
+.ai li+li{margin-top:8px}
+.ai li::marker{color:var(--teal)}
+
+.end{background:linear-gradient(100deg,#fff8e1,var(--lit) 50%,var(--lit-edge));color:#2b1c02}
+.end section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.end .run{background:var(--deep);color:#f1fbf8;margin:0}
+.end p{margin-top:12px;max-width:32em}
+footer{background:var(--deep);color:#a9d0c8;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:26px}
+footer span{margin-right:auto}
+footer a{padding-block:8px}
+@media(max-width:820px){
+  .hero,.pair,.pair.flip,.end section{grid-template-columns:minmax(0,1fr)}
+  .pair.flip>div{order:0}
+  .safe dl{grid-template-columns:minmax(0,1fr);gap:26px}
+  nav{gap:20px}nav .far{display:none}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .grid thead{display:none}.grid tr{display:block;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .grid tbody th,.grid td{display:block;width:auto;padding:0;border:0}
+  .grid .n{display:none}
+  .run code{font-size:15.5px;padding-left:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="in">
+    <nav>
+      <a class="name" href="#top"><img src="icon.svg" alt="" width="40" height="40">Rowlight</a>
+      <a class="far" href="#features">Features</a>
+      <a class="far" href="#safety">Safety</a>
+      <a class="far" href="#ai">AI access</a>
+      <a href="#install">Install</a>
+    </nav>
+    <header class="hero" id="top">
+      <h1>Five databases. <span>One careful app.</span></h1>
+      <div>
+        <p>Rowlight is a desktop client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite. It runs on macOS, Windows and Linux, and shows you the SQL before it saves an edit.</p>
+        <div class="run"><code>npx rowlight@latest</code><button type="button">Copy</button></div>
+        <p class="needs">Needs Node.js 20.6 or later. No administrator needed.</p>
+      </div>
+    </header>
+  </div>
+  <div class="big"><div class="in"><img class="shot" src="img/table.webp" width="1920" height="1170" alt="Rowlight with the orders table of a shop database open, and the list of tables beside it"></div></div>
+</div>
+
+<main>
+<section class="in" id="features">
+  <div class="pair">
+    <div><h3>From a query to a chart</h3><p>The editor completes names from your own schema and runs several statements at once. Turn any result into a line or bar chart, split it by a column, and copy it as an image.</p></div>
+    <img class="shot" src="img/chart.webp" width="1920" height="1170" loading="lazy" alt="A query for sales by month and category, with its result as a line chart">
+  </div>
+  <div class="pair flip">
+    <div><h3>Find the slow step</h3><p>Explain lays out the query plan as a tree, with the share of time each step takes. Run the query to compare the rows the server expected with the rows it got.</p></div>
+    <img class="shot" src="img/plan.webp" width="1920" height="1170" loading="lazy" alt="A query plan with the time, expected rows and actual rows of each step">
+  </div>
+  <div class="pair">
+    <div><h3>See how the tables fit together</h3><p>Draw a whole database with its foreign keys. Drag the tables where you want them, or copy the diagram as Mermaid for your documentation.</p></div>
+    <img class="shot" src="img/diagram.webp" width="1920" height="1170" loading="lazy" alt="A diagram of six tables and the keys that link them">
+  </div>
+</section>
+
+<div class="all"><section class="in">
+  <h2>Everything else it does</h2>
+  <div class="grid"><table>
+    <thead><tr><th class="n"></th><th>Feature</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><th>Edit rows</th><td>Change, add and delete rows in a table or a query result, then review the SQL</td></tr>
+      <tr><td class="n">2</td><th>Design tables</th><td>Create and change columns, indexes and foreign keys</td></tr>
+      <tr><td class="n">3</td><th>Compare databases</th><td>See what differs between staging and production, and get the SQL that makes them alike</td></tr>
+      <tr><td class="n">4</td><th>Compare rows</th><td>Find rows that are missing, extra or different in two tables</td></tr>
+      <tr><td class="n">5</td><th>Copy tables</th><td>Move tables between connections, even from MySQL to SQLite</td></tr>
+      <tr><td class="n">6</td><th>Back up and restore</th><td>Save a whole database to a file and bring it back</td></tr>
+      <tr><td class="n">7</td><th>Import and export</th><td>Read CSV, Excel and JSON. Write CSV, JSON and SQL</td></tr>
+      <tr><td class="n">8</td><th>Find a value</th><td>Look for an email or a number in every column of every table</td></tr>
+      <tr><td class="n">9</td><th>Test data</th><td>Fill a table with believable names, prices and dates</td></tr>
+      <tr><td class="n">10</td><th>Users and rights</th><td>Create users and roles, and choose what each may do</td></tr>
+      <tr><td class="n">11</td><th>Server activity</th><td>See what is running and who waits for whom, and stop a query</td></tr>
+      <tr><td class="n">12</td><th>SSH and TLS</th><td>Reach a database through an SSH server, with certificate checks</td></tr>
+    </tbody>
+  </table></div>
+</section></div>
+
+<div class="safe" id="safety"><section class="in">
+  <h2>Careful with your data</h2>
+  <dl>
+    <div><dt>You see the SQL first</dt><dd>Edits to rows and tables show their SQL before anything is saved.</dd></div>
+    <div><dt>Values stay exact</dt><dd>Large numbers, decimals and dates appear as the server sent them. Nothing is rounded.</dd></div>
+    <div><dt>No silent overwrites</dt><dd>If someone changed a row after you opened it, nothing is saved and you are told.</dd></div>
+    <div><dt>Production stands out</dt><dd>Those connections ask before every write, and ask for their name before anything destructive.</dd></div>
+    <div><dt>Passwords are encrypted</dt><dd>The key stays in the keychain of your own system.</dd></div>
+    <div><dt>All or nothing</dt><dd>Row changes and imports run in one transaction. If one row fails, none is saved.</dd></div>
+  </dl>
+</section></div>
+
+<section class="in ai" id="ai">
+  <div class="pair">
+    <div><h2>Let AI tools in, with your approval</h2><p>Rowlight has a built-in MCP server for Claude, Cursor and other AI tools. It stays off until you turn it on.</p></div>
+    <div>
+      <pre><code># Claude Code on a Mac. The app shows the line for your computer.
+claude mcp add --transport stdio --scope user rowlight -- \
+  "$HOME/Applications/Rowlight.app/Contents/MacOS/Rowlight" --mcp</code></pre>
+      <ul>
+        <li>You choose which connections a tool can see.</li>
+        <li>It can change data only after you approve the exact SQL in the app.</li>
+        <li>It never gets your passwords.</li>
+        <li>Rows it reads do go to the AI service behind it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="end" id="install"><section class="in">
+  <div><h2>Install Rowlight</h2><p>Run this in a terminal on macOS, Windows or Linux. Run it again to update. Your connections stay.</p></div>
+  <div class="run"><code>npx rowlight@latest</code><button type="button">Copy</button></div>
+</section></div>
+
+<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="https://www.npmjs.com/package/rowlight">Rowlight on npm</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
+<script>
+for (const button of document.querySelectorAll('.run button')) {
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('npx rowlight@latest'); button.textContent = 'Copied' } catch { button.textContent = 'Select it' }
+    setTimeout(() => { button.textContent = 'Copy' }, 2000)
+  })
+}
+</script>
+</body>
+</html>
