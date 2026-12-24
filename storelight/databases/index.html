@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One client for MongoDB, Redis and SQL databases | Storelight</title>
-<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <meta property="og:title" content="MongoDB, Redis and SQL databases in one app">
-<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -19,7 +19,7 @@
 <body>
 <header>
 <nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../guide/">Guide</a><a href="../databases/" aria-current="page">Databases</a><a href="../mcp/">MCP</a><a href="../#install">Install</a></nav>
-<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
+<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
 </header>
 <main>
 <p>Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.</p>
@@ -31,6 +31,7 @@
 <th>MySQL, MariaDB, PostgreSQL, SQL Server</th>
 <th>SQLite, DuckDB</th>
 <th>ClickHouse</th>
+<th>Cassandra, DynamoDB</th>
 <th>MongoDB</th>
 <th>Elasticsearch, OpenSearch</th>
 <th>Redis, Valkey</th>
@@ -38,6 +39,7 @@
 </thead>
 <tbody><tr>
 <td>Browse and filter</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -53,18 +55,21 @@
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Query language</td>
 <td>SQL</td>
 <td>SQL</td>
 <td>SQL</td>
+<td>CQL, PartiQL</td>
 <td>Commands of its shell</td>
 <td>Requests and SQL</td>
 <td>Commands</td>
 </tr>
 <tr>
 <td>Charts and dashboards</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -80,12 +85,14 @@
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Design tables</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Columns</td>
+<td>With a query</td>
 <td>No</td>
 <td>With a request</td>
 <td>No</td>
@@ -94,6 +101,7 @@
 <td>Diagram</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>No</td>
 <td>No</td>
 <td>No</td>
 <td>No</td>
@@ -107,11 +115,13 @@
 <td>No</td>
 <td>No</td>
 <td>No</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Back up and restore</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>No</td>
 <td>No</td>
 <td>No</td>
 <td>No</td>
@@ -122,12 +132,14 @@
 <td>Yes</td>
 <td>Not needed</td>
 <td>Yes</td>
+<td>No</td>
 <td>Yes</td>
 <td>Tasks</td>
 <td>Clients</td>
 </tr>
 <tr>
 <td>Ask AI and MCP</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -143,6 +155,17 @@
 <p>The result can be charted, exported to Excel or pinned to a dashboard next to one from MySQL.</p>
 <h2 id="redis-and-valkey">Redis and Valkey</h2>
 <p>Keys are grouped by the pattern of their names, such as <code>user:*</code>. A group of hashes shows as a table with a column for every field. Edit values, fields and times to live, and see the commands before they run.</p>
+<h2 id="cassandra-and-scylladb">Cassandra and ScyllaDB</h2>
+<p>Page through tables of any size, edit rows, and see the statement before it runs. An edit is saved only if the value is still the one you saw. Lists, sets, maps and your own types are shown and edited as they are written in a query. A query tab takes CQL, batches included, and explains when a query would read the whole table:</p>
+<pre><code class="language-sql">SELECT customer, count(*) AS orders, sum(total) AS spent
+FROM orders
+GROUP BY customer;
+</code></pre>
+<h2 id="dynamodb">DynamoDB</h2>
+<p>Enter a region such as <code>ap-south-1</code> and sign in with an access key, or with a profile of the AWS command line tool. Items show as rows, with a column for every attribute, and you can edit them like any other table. A query tab takes PartiQL, and every operation of DynamoDB with its JSON:</p>
+<pre><code class="language-sql">SELECT * FROM &quot;orders&quot; WHERE &quot;customer&quot; = &#39;Asha Rao&#39; AND &quot;total&quot; &gt; 100
+</code></pre>
+<p>AWS charges for what is read, so filter by the partition key of the table or of an index where you can. Without one, a query reads the whole table.</p>
 <h2 id="elasticsearch-and-opensearch">Elasticsearch and OpenSearch</h2>
 <p>Browse indices, aliases and data streams as tables, filter with words such as <code>status:paid AND total:&gt;100</code>, and edit documents. A query tab takes requests as the console of Kibana does, and also SQL and ES|QL:</p>
 <pre><code>GET /orders/_search
