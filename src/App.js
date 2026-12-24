@@ -69,7 +69,7 @@ const PROJECTS = [{
   badge: 'Live on npm',
   kicker: 'a careful client for your databases',
   description:
-    'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Elasticsearch and Redis. Query and chart data, ask for a query in plain words, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
+    'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis. Query and chart data, ask for a query in plain words, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
   tags: ['TypeScript', 'Electron', 'React', 'SQL', 'MongoDB', 'Redis', 'AI', 'MCP'],
   highlights: [
     { k: 'Eight databases', v: 'One app for all of them' },
