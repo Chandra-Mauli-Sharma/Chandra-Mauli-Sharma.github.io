@@ -43,6 +43,9 @@
 <p>MCP is off until you turn it on. Open its page with the plug button at the top of the sidebar, choose what each connection allows, and add Storelight to Claude Desktop, Cursor or VS Code with one click. The page also shows what AI tools ran. For Claude Code, run this once:</p>
 <pre><code class="language-sh">claude mcp add --transport stdio --scope user storelight -- &quot;/Applications/Storelight.app/Contents/MacOS/Storelight&quot; --mcp
 </code></pre>
+<p>This one works on every system, and installs Storelight first if it is not there yet:</p>
+<pre><code class="language-sh">claude mcp add --transport stdio --scope user storelight -- npx -y @cmsdev/storelight@latest --mcp
+</code></pre>
 <p>Storelight must be open while the tool uses it.</p>
 <div class="wide"><table>
 <thead>
