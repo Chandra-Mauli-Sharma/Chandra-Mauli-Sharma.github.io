@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight</title>
+<meta name="description" content="Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, SQLite, MariaDB, ClickHouse, MongoDB and Redis, and change data only after you approve it.">
+<link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/mcp/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<meta property="og:title" content="Connect Claude, Cursor and VS Code to your database">
+<meta property="og:description" content="Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, SQLite, MariaDB, ClickHouse, MongoDB and Redis, and change data only after you approve it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/mcp/">
+<meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Storelight","item":"https://chandra-mauli-sharma.github.io/storelight/"},{"@type":"ListItem","position":2,"name":"MCP","item":"https://chandra-mauli-sharma.github.io/storelight/mcp/"}]}</script>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<header>
+<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../guide/">Guide</a><a href="../databases/">Databases</a><a href="../mcp/" aria-current="page">MCP</a><a href="../#install">Install</a></nav>
+<div><h1>Connect Claude, Cursor and VS Code to your database</h1><p>Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, SQLite, MariaDB, ClickHouse, MongoDB and Redis, and change data only after you approve it.</p></div>
+</header>
+<main>
+<h2 id="set-it-up">Set it up</h2>
+<ol>
+<li>Install Storelight with <code>npx storelight@latest</code>. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.</li>
+<li>Add your database as a connection, and check that you can open it.</li>
+<li>Open the MCP page with the plug button at the top of the sidebar, and turn MCP on.</li>
+<li>Choose what each connection allows: nothing, reading only, or changes that you approve.</li>
+<li>Press <em>Add</em> beside Claude Desktop, Cursor or VS Code, and restart that app.</li>
+</ol>
+<p>Then ask it something, such as <em>which customers have not ordered since June?</em></p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/mcp.webp" alt="The MCP page of Storelight, with a shared connection and buttons that add it to AI tools"></p>
+<h2 id="why-use-a-database-client-for-this">Why use a database client for this</h2>
+<p>One MCP server covers all your connections, whatever kind of database they are. The passwords stay encrypted in the app instead of in a settings file of the AI tool, and you see each change before it happens.</p>
+<ul>
+<li><strong>You see the change first.</strong> A statement that writes opens a question in the app, with the exact SQL, how many rows it reaches and the first of them.</li>
+<li><strong>You can take it back.</strong> Rows that an AI tool changed or deleted in a SQL database can be put back, up to 200 at a time.</li>
+<li><strong>You decide what it sees.</strong> Hide columns such as <code>email</code> or whole tables, cap the rows and the time of a query, and turn off tools you do not want.</li>
+</ul>
+<h2 id="the-tools-and-their-limits">The tools and their limits</h2>
+<p>MCP is off until you turn it on. Open its page with the plug button at the top of the sidebar, choose what each connection allows, and add Storelight to Claude Desktop, Cursor or VS Code with one click. The page also shows what AI tools ran. For Claude Code, run this once:</p>
+<pre><code class="language-sh">claude mcp add --transport stdio --scope user storelight -- &quot;/Applications/Storelight.app/Contents/MacOS/Storelight&quot; --mcp
+</code></pre>
+<p>Storelight must be open while the tool uses it.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list_connections</code>, <code>list_schemas</code>, <code>list_tables</code>, <code>describe_table</code></td>
+<td>Look around</td>
+</tr>
+<tr>
+<td><code>get_schema</code></td>
+<td>Shows every table with its columns and links in one answer. Also offered as a resource</td>
+</tr>
+<tr>
+<td><code>summarize_column</code></td>
+<td>Counts what a column holds: empty, different, lowest, highest and the most common values</td>
+</tr>
+<tr>
+<td><code>check_database</code></td>
+<td>Finds missing keys, unused indexes and columns that run out of numbers</td>
+</tr>
+<tr>
+<td><code>saved_queries</code></td>
+<td>Reads the queries you saved for shared connections</td>
+</tr>
+<tr>
+<td><code>create_dashboard</code></td>
+<td>Makes a dashboard in the app from queries that read, and opens it</td>
+</tr>
+<tr>
+<td><code>create_notebook</code></td>
+<td>Makes a notebook in the app from Markdown with queries, and opens it. Runs none of them</td>
+</tr>
+<tr>
+<td><code>run_query</code></td>
+<td>Runs one read, with a 30 second limit</td>
+</tr>
+<tr>
+<td><code>explain_query</code></td>
+<td>Shows how the server would run a query, without running it</td>
+</tr>
+<tr>
+<td><code>find_value</code></td>
+<td>Looks for a value in every table, for up to 50 seconds</td>
+</tr>
+<tr>
+<td><code>execute_statement</code></td>
+<td>Runs one change, after you approve the exact SQL in the app</td>
+</tr>
+<tr>
+<td><code>open_query_in_app</code></td>
+<td>Puts SQL in a tab for you to check and run</td>
+</tr>
+</tbody></table></div>
+<p>There are four ready-made prompts, <code>explore</code>, <code>check-up</code>, <code>faster-query</code> and <code>dashboard</code>. In Claude Code they are commands such as <code>/mcp__storelight__explore</code>.</p>
+<ul>
+<li><strong>Keep parts private</strong> on the MCP page hides columns, such as <code>email</code> or <code>salary</code>, and whole tables from AI tools, and from the queries that Ask AI runs by itself. It goes by name: a statement that mentions a private name is refused, and so is one that asks for all columns. A view that shows the column under another name is not covered until you add that name. For the strongest protection, connect with a database account that cannot read them. Redis has no such names.</li>
+<li><strong>Set limits</strong> on the MCP page caps the rows in one answer and the time of one query, and turns off tools that you do not want, such as looking for a value in every table.</li>
+<li>When you approve a small change, you can also let the next small ones from the same AI tool through for 15 minutes. It never applies to production, to statements of more than 100 rows, or to anything that changes the structure or runs without a WHERE. The MCP page shows until when, with a button to stop it.</li>
+<li><strong>Undo</strong> beside a change on the MCP page puts back the rows that an UPDATE or DELETE of an AI tool changed, up to 200 rows, until you close the app. New rows and MongoDB, Redis and ClickHouse are not covered.</li>
+<li>Before you approve a change, you see how many rows it reaches and the first of them, when that can be told from the statement.</li>
+<li>A connection is hidden from AI tools until you share it, and passwords are never sent to them.</li>
+<li>Reads run in a transaction that is always rolled back, and that is read-only except on SQL Server, which has no such thing. Functions known to reach files or other sessions are refused. That list cannot be complete, so share a database account with few rights when the data matters.</li>
+<li>Rows that a tool reads go to the AI service behind it.</li>
+<li>Everything a tool runs, or was refused, appears in History under its name.</li>
+<li>The app listens on a socket file that only your user account can open. It opens no network port. Any program running as you can use it while MCP is on.</li>
+</ul>
+<h2>Install Storelight</h2>
+<pre><code>npx storelight@latest</code></pre>
+<p>Needs Node.js 20.6 or later. Run it again to update.</p>
+</main>
+<footer><div><a href="../">Storelight</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a><a href="https://www.npmjs.com/package/storelight">npm</a><a href="/">Chandra Mauli Sharma</a></div></footer>
+</body>
+</html>

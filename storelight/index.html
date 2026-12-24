@@ -117,7 +117,8 @@ footer a{padding-block:8px}
       <a class="name" href="#top"><img src="icon.svg" alt="" width="40" height="40">Storelight</a>
       <a class="far" href="#features">Features</a>
       <a class="far" href="#safety">Safety</a>
-      <a class="far" href="#ai">AI</a>
+      <a class="far" href="mcp/">MCP</a>
+      <a class="far" href="guide/">Guide</a>
       <a href="#install">Install</a>
     </nav>
     <header class="hero" id="top">
@@ -179,6 +180,11 @@ footer a{padding-block:8px}
       <tr><td class="n">16</td><th>Check-up</th><td>Find missing keys, and missing, duplicate and unused indexes, with the SQL for the indexes</td></tr>
       <tr><td class="n">17</td><th>Snippets</th><td>Give a saved query a short name, and type it to insert the query</td></tr>
       <tr><td class="n">18</td><th>Dashboards as PDF</th><td>Save a whole dashboard as one sheet to send around</td></tr>
+      <tr><td class="n">19</td><th>Undo after saving</th><td>Put rows back as they were, even after you saved the change</td></tr>
+      <tr><td class="n">20</td><th>Scheduled queries</th><td>Run a query every morning, save its rows as Excel or CSV, or hear when a number is too high</td></tr>
+      <tr><td class="n">21</td><th>Notebooks</th><td>Keep text, queries and results on one page, and run it again</td></tr>
+      <tr><td class="n">22</td><th>Table descriptions</th><td>Write what tables and columns mean, or let AI write a first version</td></tr>
+      <tr><td class="n">23</td><th>Side by side</th><td>Look at two tabs at once</td></tr>
     </tbody>
   </table></div>
 </section></div>
@@ -201,18 +207,15 @@ footer a{padding-block:8px}
     <img class="shot" src="img/ask.webp" width="1920" height="1172" loading="lazy" alt="The question which countries visit most, answered with a query that is in the editor with its result below">
   </div>
   <div class="pair">
-    <div><h2>Let AI tools in, with your approval</h2><p>Storelight has a built-in MCP server for Claude, Cursor and other AI tools. It stays off until you turn it on.</p></div>
-    <div>
-      <pre><code># Claude Code on a Mac. The app shows the line for your computer.
-claude mcp add --transport stdio --scope user storelight -- \
-  "$HOME/Applications/Storelight.app/Contents/MacOS/Storelight" --mcp</code></pre>
+    <div><h2>Your databases, inside Claude and Cursor</h2><p>Storelight has a built-in MCP server. Turn it on, share a connection, and add it to Claude Desktop, Cursor or VS Code with one click. Then ask what is in your database, have a dashboard built that opens in Storelight, or let the AI find missing indexes and slow queries.</p>
       <ul>
         <li>You choose which connections a tool can see.</li>
         <li>It can change data only after you approve the exact statement in the app.</li>
         <li>It never gets your passwords.</li>
+        <li>You see every statement it ran.</li>
         <li>Rows it reads do go to the AI service behind it.</li>
-      </ul>
-    </div>
+      </ul><p><a href="mcp/">How to connect an AI tool to your database</a></p></div>
+    <img class="shot" src="img/mcp.webp" width="1920" height="1176" loading="lazy" alt="The MCP page of Storelight, with a shared connection and buttons that add it to Claude Desktop, Cursor and VS Code">
   </div>
 </section>
 </main>
@@ -222,7 +225,7 @@ claude mcp add --transport stdio --scope user storelight -- \
   <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
 </section></div>
 
-<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="https://www.npmjs.com/package/@cmsdev/storelight">Storelight on npm</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
+<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="guide/">Guide</a><a href="mcp/">MCP server</a><a href="databases/">MongoDB, Redis and SQL</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a><a href="https://www.npmjs.com/package/@cmsdev/storelight">npm</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
 <script>
 for (const button of document.querySelectorAll('.run button')) {
   button.addEventListener('click', async () => {
