@@ -24,7 +24,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, SQLite, MariaDB, ClickHouse, MongoDB and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, SQLite, DuckDB, MariaDB, ClickHouse, MongoDB, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -52,24 +52,24 @@ ${part('MCP for AI tools')}`,
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server | SQLite | ClickHouse | MongoDB | Redis, Valkey |
-|---|---|---|---|---|---|
-| Browse and filter | Yes | Yes | Yes | Yes | Yes |
-| Edit rows or documents | Yes | Yes | With a query | Yes | Yes |
-| Query language | SQL | SQL | SQL | Commands of its shell | Commands |
-| Charts and dashboards | Yes | Yes | Yes | Yes | Yes |
-| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes |
-| Design tables | Yes | Yes | Columns | No | No |
-| Diagram | Yes | Yes | No | No | No |
-| Compare two databases | Yes | Yes | No | No | No |
-| Back up and restore | Yes | Yes | No | No | No |
-| Server activity | Yes | Not needed | Yes | Yes | Clients |
-| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes |
+| | MySQL, MariaDB, PostgreSQL, SQL Server | SQLite, DuckDB | ClickHouse | MongoDB | Elasticsearch, OpenSearch | Redis, Valkey |
+|---|---|---|---|---|---|---|
+| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes |
+| Edit rows or documents | Yes | Yes | With a query | Yes | Yes | Yes |
+| Query language | SQL | SQL | SQL | Commands of its shell | Requests and SQL | Commands |
+| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes |
+| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes |
+| Design tables | Yes | Yes | Columns | No | With a request | No |
+| Diagram | Yes | Yes | No | No | No | No |
+| Compare two databases | Yes | Yes | No | No | No | No |
+| Back up and restore | Yes | Yes | No | No | No | No |
+| Server activity | Yes | Not needed | Yes | Yes | Tasks | Clients |
+| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes |
 
 ## MongoDB
 
@@ -84,6 +84,21 @@ The result can be charted, exported to Excel or pinned to a dashboard next to on
 ## Redis and Valkey
 
 Keys are grouped by the pattern of their names, such as \`user:*\`. A group of hashes shows as a table with a column for every field. Edit values, fields and times to live, and see the commands before they run.
+
+## Elasticsearch and OpenSearch
+
+Browse indices, aliases and data streams as tables, filter with words such as \`status:paid AND total:>100\`, and edit documents. A query tab takes requests as the console of Kibana does, and also SQL and ES|QL:
+
+\`\`\`
+GET /orders/_search
+{ "size": 0, "aggs": { "city": { "terms": { "field": "city" } } } }
+\`\`\`
+
+Aggregations come back as rows, so you can chart them, export them or pin them to a dashboard.
+
+## DuckDB and data files
+
+Open a \`.duckdb\` file, or open CSV, Excel and JSON files straight as tables. A query can read Parquet files too, with \`SELECT * FROM 'sales/*.parquet'\`.
 
 ## SQL databases
 
