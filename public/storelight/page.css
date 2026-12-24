@@ -33,7 +33,7 @@ th,td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px sol
 tr:last-child td,tr:last-child th{border-bottom:0}
 thead th{background:#f3f6f6;font-weight:620;font-size:15px}
 thead:not(:has(th:not(:empty))){display:none}
-table:has(th:nth-child(7)){font-size:14.5px}table:has(th:nth-child(7)) thead th{font-size:14px}table:has(th:nth-child(7)) :is(th,td){padding:9px}
+table:has(th:nth-child(8)){font-size:13.5px}table:has(th:nth-child(8)) thead th{font-size:13px}table:has(th:nth-child(8)) :is(th,td){padding:8px}
 .shot{margin-top:28px;border-radius:12px;box-shadow:0 0 0 1px #0b2a2e1f,0 24px 60px -18px #04252d66}
 footer{background:var(--deep);color:#a9d0c8;font-size:15px}
 footer>div{display:flex;flex-wrap:wrap;gap:6px 26px;padding-block:26px}

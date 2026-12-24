@@ -24,7 +24,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, SQLite, DuckDB, MariaDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -52,24 +52,24 @@ ${part('MCP for AI tools')}`,
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server | SQLite, DuckDB | ClickHouse | Cassandra, DynamoDB | MongoDB | Elasticsearch, OpenSearch | Redis, Valkey |
-|---|---|---|---|---|---|---|---|
-| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Edit rows or documents | Yes | Yes | With a query | Yes | Yes | Yes | Yes |
-| Query language | SQL | SQL | SQL | CQL, PartiQL | Commands of its shell | Requests and SQL | Commands |
-| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Design tables | Yes | Yes | Columns | With a query | No | With a request | No |
-| Diagram | Yes | Yes | No | No | No | No | No |
-| Compare two databases | Yes | Yes | No | No | No | No | No |
-| Back up and restore | Yes | Yes | No | No | No | No | No |
-| Server activity | Yes | Not needed | Yes | No | Yes | Tasks | Clients |
-| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| | MySQL, MariaDB, PostgreSQL, SQL Server | Oracle | SQLite, DuckDB | ClickHouse | Cassandra, DynamoDB | MongoDB | Elasticsearch, OpenSearch | Redis, Valkey |
+|---|---|---|---|---|---|---|---|---|
+| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Edit rows or documents | Yes | Yes | Yes | With a query | Yes | Yes | Yes | Yes |
+| Query language | SQL | SQL, PL/SQL | SQL | SQL | CQL, PartiQL | Commands of its shell | Requests and SQL | Commands |
+| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Design tables | Yes | Yes | Yes | Columns | With a query | No | With a request | No |
+| Diagram | Yes | Yes | Yes | No | No | No | No | No |
+| Compare two databases | Yes | Rows | Yes | No | No | No | No | No |
+| Back up and restore | Yes | No | Yes | No | No | No | No | No |
+| Server activity | Yes | Yes | Not needed | Yes | No | Yes | Tasks | Clients |
+| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 
 ## MongoDB
 
@@ -115,6 +115,10 @@ GET /orders/_search
 \`\`\`
 
 Aggregations come back as rows, so you can chart them, export them or pin them to a dashboard.
+
+## Oracle
+
+Connect to Oracle 12.1 or later without installing its client. Edit rows, design tables, and write PL/SQL blocks, procedures, packages and triggers. What a block prints shows below it, and a routine that does not compile says on which line and why.
 
 ## DuckDB and data files
 
