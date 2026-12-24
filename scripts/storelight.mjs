@@ -66,8 +66,8 @@ ${part('MCP for AI tools')}`,
 | Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | Design tables | Yes | Yes | Yes | Columns | With a query | No | With a request | No |
 | Diagram | Yes | Yes | Yes | No | No | No | No | No |
-| Compare two databases | Yes | Rows | Yes | No | No | No | No | No |
-| Back up and restore | Yes | No | Yes | No | No | No | No | No |
+| Compare two databases | Yes | Yes | Yes | No | No | No | No | No |
+| Back up and restore | Yes | Yes | Yes | No | No | No | No | No |
 | Server activity | Yes | Yes | Not needed | Yes | No | Yes | Tasks | Clients |
 | Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 
@@ -118,7 +118,7 @@ Aggregations come back as rows, so you can chart them, export them or pin them t
 
 ## Oracle
 
-Connect to Oracle 12.1 or later without installing its client. Edit rows, design tables, and write PL/SQL blocks, procedures, packages and triggers. What a block prints shows below it, and a routine that does not compile says on which line and why.
+Connect to Oracle 12.1 or later without installing its client. Edit rows, design tables, and write PL/SQL blocks, procedures, packages and triggers. What a block prints shows below it, and a routine that does not compile says on which line and why. Manage users and their rights, compare two schemas, and save a schema as one SQL file that can be restored under another name.
 
 ## DuckDB and data files
 
