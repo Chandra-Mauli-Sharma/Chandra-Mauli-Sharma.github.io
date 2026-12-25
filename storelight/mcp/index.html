@@ -115,6 +115,7 @@
 <li><strong>Undo</strong> beside a change on the MCP page puts back the rows that an AI tool changed or deleted, and takes out the ones it added, up to 1,000 for each statement, until you close the app. Changes that were made together are put back together. Rows that an INSERT takes from a query, and MongoDB, Cassandra, DynamoDB, Elasticsearch, Redis and ClickHouse are not covered.</li>
 <li>Before you approve a change, you see how many rows it reaches and the first of them, when that can be told from the statement. For an <code>UPDATE</code> in an SQL database you see the old and the new value of each cell. They are worked out by a query, so nothing is changed yet. A trigger can still make something else of them.</li>
 <li>A connection is hidden from AI tools until you share it, and passwords are never sent to them.</li>
+<li>When a query names a table or column that does not exist, the AI tool is told which name was most likely meant. Names that you keep private are never suggested.</li>
 <li>Reads run in a transaction that is always rolled back, and that is read-only except on SQL Server, which has no such thing. Functions known to reach files or other sessions are refused. That list cannot be complete, so share a database account with few rights when the data matters.</li>
 <li>Rows that a tool reads go to the AI service behind it.</li>
 <li>Everything a tool runs, or was refused, appears in History under its name.</li>
