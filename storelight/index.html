@@ -148,11 +148,11 @@ footer a{padding-block:8px}
     <div><h2>AI does the work. You keep control.</h2><p>Connect Claude, Cursor or another AI tool, and Storelight stands between it and your data.</p>
       <ul>
         <li><strong>It sees only what you share.</strong> Connections are hidden until you share them. Keep columns such as email or salary private.</li>
-        <li><strong>It asks before a change.</strong> You see the exact statement and the rows it reaches, then allow or decline it.</li>
+        <li><strong>It asks before a change.</strong> You see the exact statement, and each old value beside the new one. Then you allow or decline it.</li>
         <li><strong>You can take it back.</strong> Undo puts back up to 200 rows that it changed or deleted in most SQL databases.</li>
         <li><strong>You see what it did.</strong> Every statement it ran, or was refused, is in the history.</li>
       </ul></div>
-    <img class="shot" src="img/approve.webp" width="1800" height="1066" loading="lazy" alt="Claude Code asks to change three orders. Storelight shows its reason, the UPDATE statement and the three rows, with the buttons Decline and Allow">
+    <img class="shot" src="img/approve.webp" width="1800" height="1066" loading="lazy" alt="Claude Code asks to change three orders. Storelight shows its reason, the UPDATE statement, and the three rows with the old status crossed out beside the new one">
   </div>
   <dl>
     <div><dt>Free, also at work</dt><dd>MIT licensed, with no account to make and no paid edition. The code is <a href="https://github.com/Chandra-Mauli-Sharma/storelight">on GitHub</a>.</dd></div>
@@ -170,14 +170,18 @@ footer a{padding-block:8px}
     <img class="shot" src="img/chart.webp" width="1920" height="1170" loading="lazy" alt="A query for sales by month and category, with its result as a line chart">
   </div>
   <div class="pair flip">
+    <div><h3>Pivot any result</h3><p>Group rows by one column, put the values of another across the top, and see the totals. Dates group by day, month or year. Save the table as an Excel file.</p></div>
+    <img class="shot" src="img/pivot.webp" width="1920" height="1253" loading="lazy" alt="Sales by month and category as a pivot table with totals, below the query it comes from">
+  </div>
+  <div class="pair">
     <div><h3>Your numbers on one page</h3><p>Pin the result of any query to a dashboard as a number, a chart or a table. One page can mix all your databases, and it refreshes by itself. Filter every card at once, or be told when a number crosses a limit. Or say what you want to see, and AI writes the cards.</p></div>
     <img class="shot" src="img/dashboard.webp" width="1920" height="1170" loading="lazy" alt="A dashboard with sales and orders as numbers, sales by month and by city as charts, and the newest orders as a table">
   </div>
-  <div class="pair">
+  <div class="pair flip">
     <div><h3>Find the slow step</h3><p>Explain lays out the query plan as a tree, with the share of time each step takes. Run the query to compare the rows the server expected with the rows it got.</p></div>
     <img class="shot" src="img/plan.webp" width="1920" height="1170" loading="lazy" alt="A query plan with the time, expected rows and actual rows of each step">
   </div>
-  <div class="pair flip">
+  <div class="pair">
     <div><h3>See how the tables fit together</h3><p>Draw a whole database with its foreign keys. Drag the tables where you want them, or copy the diagram as Mermaid for your documentation.</p></div>
     <img class="shot" src="img/diagram.webp" width="1920" height="1170" loading="lazy" alt="A diagram of six tables and the keys that link them">
   </div>
@@ -211,6 +215,9 @@ footer a{padding-block:8px}
       <tr><td class="n">21</td><th>Notebooks</th><td>Keep text, queries and results on one page, and run it again</td></tr>
       <tr><td class="n">22</td><th>Table descriptions</th><td>Write what tables and columns mean, or let AI write a first version</td></tr>
       <tr><td class="n">23</td><th>Side by side</th><td>Look at two tabs at once</td></tr>
+      <tr><td class="n">24</td><th>Compare results</th><td>Run a query again, or on another server, and see which rows are new, gone or different</td></tr>
+      <tr><td class="n">25</td><th>Live messages</th><td>Watch what programs send through Redis and PostgreSQL, and each change in MongoDB, as it happens</td></tr>
+      <tr><td class="n">26</td><th>Bring connections over</th><td>Add the ones you have in DBeaver, TablePlus, DataGrip, MySQL Workbench or pgAdmin</td></tr>
     </tbody>
   </table></div>
 </section></div>
