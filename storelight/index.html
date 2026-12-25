@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storelight: database client for MySQL, PostgreSQL, MongoDB, Redis and more</title>
-<meta name="description" content="A universal database client and SQL editor for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, with AI help and an MCP server. macOS, Windows and Linux.">
+<meta name="description" content="A free, universal database client and SQL editor for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, with an MCP server that asks before AI changes anything. Free, for macOS, Windows and Linux.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelight","description":"A universal database client and SQL editor for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, with AI help and an MCP server.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","url":"https://chandra-mauli-sharma.github.io/storelight/","image":"https://chandra-mauli-sharma.github.io/storelight/og-image.png","screenshot":"https://chandra-mauli-sharma.github.io/storelight/img/table.webp","installUrl":"https://www.npmjs.com/package/@cmsdev/storelight","author":{"@type":"Person","name":"Chandra Mauli Sharma","url":"https://chandra-mauli-sharma.github.io/"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelight","description":"A universal database client and SQL editor for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, with AI help and an MCP server.","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","operatingSystem":"macOS, Windows, Linux","url":"https://chandra-mauli-sharma.github.io/storelight/","image":"https://chandra-mauli-sharma.github.io/storelight/og-image.png","screenshot":"https://chandra-mauli-sharma.github.io/storelight/img/table.webp","installUrl":"https://www.npmjs.com/package/@cmsdev/storelight","author":{"@type":"Person","name":"Chandra Mauli Sharma","url":"https://chandra-mauli-sharma.github.io/"}}
 </script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:title" content="Storelight">
-<meta property="og:description" content="A careful desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis.">
+<meta property="og:description" content="Let AI work with your database, without giving it the keys. A free desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -64,6 +64,14 @@ section{padding-block:clamp(60px,8vw,112px)}
 .pair.flip{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
 .pair.flip>div{order:2}
 
+.why{padding-bottom:0}
+.why ul{margin-top:22px;padding:0;list-style:none;color:var(--soft)}
+.why li+li{margin-top:14px}
+.why li strong{display:block;color:var(--ink);font-weight:620}
+.why dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 48px;margin-top:clamp(48px,6vw,80px);padding-top:32px;border-top:1px solid var(--line)}
+.why dt{font-weight:620;font-size:21px;letter-spacing:-.01em}
+.why dd{color:var(--soft);margin-top:6px}
+
 .all{background:#eaeff0}
 .grid{margin-top:32px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 table{border-collapse:collapse;width:100%}
@@ -97,7 +105,7 @@ footer a{padding-block:8px}
 @media(max-width:820px){
   .hero,.pair,.pair.flip,.end section{grid-template-columns:minmax(0,1fr)}
   .pair.flip>div{order:0}
-  .safe dl{grid-template-columns:minmax(0,1fr);gap:26px}
+  .safe dl,.why dl{grid-template-columns:minmax(0,1fr);gap:26px}
   nav{gap:20px}nav .far{display:none}
 }
 @media(max-width:560px){
@@ -115,6 +123,7 @@ footer a{padding-block:8px}
   <div class="in">
     <nav>
       <a class="name" href="#top"><img src="icon.svg" alt="" width="40" height="40">Storelight</a>
+      <a class="far" href="#why">Why Storelight</a>
       <a class="far" href="#features">Features</a>
       <a class="far" href="#safety">Safety</a>
       <a class="far" href="mcp/">MCP</a>
@@ -122,11 +131,11 @@ footer a{padding-block:8px}
       <a href="#install">Install</a>
     </nav>
     <header class="hero" id="top">
-      <h1>Eight databases. <span>One careful app.</span></h1>
+      <h1>Let AI work with your database, <span>without giving it the keys.</span></h1>
       <div>
-        <p>Storelight is a desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis. It runs on macOS, Windows and Linux, and shows you every change before it saves it.</p>
+        <p>Storelight is a free, open-source desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis. You choose what AI can see, and you approve each change it wants to make.</p>
         <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
-        <p class="needs">Needs Node.js 20.6 or later. No administrator needed.</p>
+        <p class="needs">For macOS, Windows and Linux. Needs Node.js 20.6 or later, and no administrator.</p>
       </div>
     </header>
   </div>
@@ -134,6 +143,23 @@ footer a{padding-block:8px}
 </div>
 
 <main>
+<section class="in why" id="why">
+  <div class="pair flip">
+    <div><h2>AI does the work. You keep control.</h2><p>Connect Claude, Cursor or another AI tool, and Storelight stands between it and your data.</p>
+      <ul>
+        <li><strong>It sees only what you share.</strong> Connections are hidden until you share them. Keep columns such as email or salary private.</li>
+        <li><strong>It asks before a change.</strong> You see the exact statement and the rows it reaches, then allow or decline it.</li>
+        <li><strong>You can take it back.</strong> Undo puts back up to 200 rows that it changed or deleted in most SQL databases.</li>
+        <li><strong>You see what it did.</strong> Every statement it ran, or was refused, is in the history.</li>
+      </ul></div>
+    <img class="shot" src="img/approve.webp" width="1800" height="1066" loading="lazy" alt="Claude Code asks to change three orders. Storelight shows its reason, the UPDATE statement and the three rows, with the buttons Decline and Allow">
+  </div>
+  <dl>
+    <div><dt>Free, also at work</dt><dd>MIT licensed, with no account to make and no paid edition. The code is <a href="https://github.com/Chandra-Mauli-Sharma/storelight">on GitHub</a>.</dd></div>
+    <div><dt>One app for all of them</dt><dd>SQL databases, documents, keys and search indexes, with the same shortcuts and the same care.</dd></div>
+    <div><dt>More than a query window</dt><dd>Dashboards across your databases, notebooks, scheduled queries and alerts are built in.</dd></div>
+  </dl>
+</section>
 <section class="in" id="features">
   <div class="pair flip">
     <div><h3>SQL that writes itself</h3><p>The editor suggests your own tables, columns, functions and enum values, going by where the cursor is. After JOIN it writes the whole condition from your foreign keys.</p></div>
@@ -208,13 +234,7 @@ footer a{padding-block:8px}
   </div>
   <div class="pair">
     <div><h2>Your databases, inside Claude and Cursor</h2><p>Storelight has a built-in MCP server. Turn it on, share a connection, and add it to Claude Desktop, Cursor or VS Code with one click. Then ask what is in your database, have a dashboard built that opens in Storelight, or let the AI find missing indexes and slow queries.</p>
-      <ul>
-        <li>You choose which connections a tool can see.</li>
-        <li>It can change data only after you approve the exact statement in the app.</li>
-        <li>It never gets your passwords.</li>
-        <li>You see every statement it ran.</li>
-        <li>Rows it reads do go to the AI service behind it.</li>
-      </ul><p><a href="mcp/">How to connect an AI tool to your database</a></p></div>
+      <p>It never gets your passwords. The rows it reads do go to the AI service behind it.</p><p><a href="mcp/">How to connect an AI tool to your database</a></p></div>
     <img class="shot" src="img/mcp.webp" width="1920" height="1176" loading="lazy" alt="The MCP page of Storelight, with a shared connection and buttons that add it to Claude Desktop, Cursor and VS Code">
   </div>
 </section>
