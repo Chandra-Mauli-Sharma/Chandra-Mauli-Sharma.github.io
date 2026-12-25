@@ -67,12 +67,12 @@ const PROJECTS = [{
 }, {
   title: 'Storelight',
   badge: 'Live on npm',
-  kicker: 'a careful client for your databases',
+  kicker: 'let AI work with your database, without giving it the keys',
   description:
     'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis. Query and chart data, ask for a query in plain words, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
   tags: ['TypeScript', 'Electron', 'React', 'SQL', 'MongoDB', 'Redis', 'AI', 'MCP'],
   highlights: [
-    { k: 'Eight databases', v: 'One app for all of them' },
+    { k: 'Thirteen databases', v: 'One free app for all of them' },
     { k: 'You see every change first', v: 'Review a change before it is saved' },
     { k: 'Built-in AI access', v: 'MCP server, with your approval for changes' },
     { k: 'One command to install', v: 'npx storelight@latest' },
