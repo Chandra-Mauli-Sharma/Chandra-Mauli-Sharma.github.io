@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Storelight for macOS, Windows and Linux</title>
+<meta name="description" content="The free database client for macOS, Windows and Linux. Install it with one command, or download a file that needs nothing else.">
+<link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/download/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<meta property="og:title" content="Download Storelight">
+<meta property="og:description" content="The free database client for macOS, Windows and Linux. Install it with one command, or download a file that needs nothing else.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/download/">
+<meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Storelight","item":"https://chandra-mauli-sharma.github.io/storelight/"},{"@type":"ListItem","position":2,"name":"Download","item":"https://chandra-mauli-sharma.github.io/storelight/download/"}]}</script>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<header>
+<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../guide/">Guide</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../compare/">Compare</a><a href="../news/">What’s new</a><a href="../download/" aria-current="page">Download</a></nav>
+<div><h1>Download Storelight</h1><p>The free database client for macOS, Windows and Linux. Install it with one command, or download a file that needs nothing else.</p></div>
+</header>
+<main>
+<h2 id="with-nodejs">With Node.js</h2>
+<pre><code class="language-sh">npx storelight@latest
+</code></pre>
+<p>This is the easiest way when you have <a href="https://nodejs.org">Node.js</a> 20.6 or later. It installs and opens the app without an administrator and without a warning. Run it again to update.</p>
+<h2 id="without-nodejs">Without Node.js</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mac with Apple silicon</strong> (M1 and later)</td>
+<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-mac-arm64.dmg">Storelight-mac-arm64.dmg</a></td>
+</tr>
+<tr>
+<td><strong>Mac with Intel</strong></td>
+<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-mac-x64.dmg">Storelight-mac-x64.dmg</a></td>
+</tr>
+<tr>
+<td><strong>Windows</strong></td>
+<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-win-x64.exe">Storelight-win-x64.exe</a></td>
+</tr>
+<tr>
+<td><strong>Windows on ARM</strong></td>
+<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-win-arm64.exe">Storelight-win-arm64.exe</a></td>
+</tr>
+<tr>
+<td><strong>Debian and Ubuntu</strong></td>
+<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-amd64.deb">Storelight-linux-amd64.deb</a></td>
+</tr>
+<tr>
+<td><strong>Debian and Ubuntu on ARM</strong></td>
+<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-arm64.deb">Storelight-linux-arm64.deb</a></td>
+</tr>
+<tr>
+<td><strong>Other Linux</strong></td>
+<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-x86_64.AppImage">Storelight-linux-x86_64.AppImage</a></td>
+</tr>
+<tr>
+<td><strong>Other Linux on ARM</strong></td>
+<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-arm64.AppImage">Storelight-linux-arm64.AppImage</a></td>
+</tr>
+</tbody></table></div>
+<p>To update, download the new file and install it over the old one. Your connections and queries stay.</p>
+<h2 id="your-system-asks-before-it-opens-it">Your system asks before it opens it</h2>
+<p>Apple and Microsoft charge for a certificate that says who made an app, and Storelight has none yet. To be sure that a file is the right one, compare it with <a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>. Every file is built <a href="https://github.com/Chandra-Mauli-Sharma/storelight/actions/workflows/release.yml">in the open</a>, from the code that you can read.</p>
+<ul>
+<li><strong>macOS:</strong> drag Storelight to Applications and open it once. After the warning, go to System Settings, Privacy &amp; Security, and press <em>Open Anyway</em>.</li>
+<li><strong>Windows:</strong> when SmartScreen appears, choose <em>More info</em>, then <em>Run anyway</em>. It installs for you alone, without an administrator.</li>
+<li><strong>Debian and Ubuntu:</strong> <code>sudo apt install ./Storelight-linux-amd64.deb</code></li>
+<li><strong>Other Linux:</strong> <code>chmod +x</code> the AppImage and open it.</li>
+</ul>
+<h2 id="first-steps">First steps</h2>
+<ol>
+<li>Choose <em>Try sample data</em> to look around in a small shop, or paste the address of your database.</li>
+<li><em>Bring over connections</em> adds the ones you have in DBeaver, TablePlus, DataGrip, MySQL Workbench or pgAdmin.</li>
+<li>The <a href="../guide/">guide</a> has everything else.</li>
+</ol>
+<h2 id="remove-it">Remove it</h2>
+<p>Delete the app, or on Windows use Settings, Apps. Your connections and queries are in <a href="../guide/#where-your-data-is">a folder of their own</a>, which you can delete too.</p>
+
+</main>
+<footer><div><a href="../">Storelight</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a><a href="https://www.npmjs.com/package/storelight">npm</a><a href="/">Chandra Mauli Sharma</a></div></footer>
+</body>
+</html>
