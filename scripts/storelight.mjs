@@ -6,6 +6,8 @@ import { marked } from 'marked'
 
 const base = 'https://chandra-mauli-sharma.github.io/storelight/'
 const guide = readFileSync(join(process.argv[2], 'docs/GUIDE.md'), 'utf8')
+const news = readFileSync(join(process.argv[2], 'CHANGELOG.md'), 'utf8')
+const file = 'https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-'
 const attribute = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().replaceAll(' ', '-')
 const html = (markdown) => marked.parse(markdown)
@@ -66,7 +68,7 @@ ${part('MCP for AI tools')}`,
 | Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | Design tables | Yes | Yes | Yes | Columns | With a query | No | With a request | No |
 | Diagram | Yes | Yes | Yes | No | No | No | No | No |
-| Compare two databases | Yes | Yes | Yes | No | No | No | No | No |
+| Compare two databases | Yes | Yes | Rows of tables | No | No | No | No | No |
 | Back up and restore | Yes | Yes | Yes | No | No | No | No | No |
 | Server activity | Yes | Yes | Not needed | Yes | No | Yes | Tasks | Clients |
 | Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
@@ -134,8 +136,94 @@ ${part('Limits')}
 
 The [guide](../guide/) has the details of every feature.`,
   },
+  compare: {
+    title: 'Storelight compared with TablePlus, DBeaver, DataGrip and Beekeeper Studio',
+    heading: 'How Storelight compares',
+    about: 'A free database client beside TablePlus, DBeaver, DataGrip and Beekeeper Studio: prices, licences, databases, MCP, and when another one suits you better.',
+    body: `Checked on 26 December 2026, on the pages linked below. Prices leave out tax.
+
+| | Storelight | TablePlus | DBeaver | DataGrip | Beekeeper Studio |
+|---|---|---|---|---|---|
+| **Price at work** | Free | $99 once for one computer. Free with two tabs and two windows | Community is free. PRO from $113 a year | Needs a subscription | Community is free for small companies. Paid from $108 a year |
+| **Open source** | Yes, MIT | No | Community, yes | No | Community, yes |
+| **MongoDB without paying** | Yes | Yes, with two tabs | No | Only for non-commercial use | No |
+| **Redis without paying** | Yes | Yes, with two tabs | No | Only for non-commercial use | Yes |
+| **MCP server for AI tools** | Yes, free | With a licence | With PRO | Yes | Not listed |
+| **BigQuery** | No | Yes | Yes | Yes | Yes |
+
+Sources: [TablePlus](https://www.tableplus.com/pricing), [DBeaver editions](https://dbeaver.com/edition/) and [what PRO adds](https://dbeaver.com/switch-to-dbeaver-pro), [DataGrip](https://www.jetbrains.com/datagrip/) and [its free licence](https://blog.jetbrains.com/datagrip/2025/10/01/datagrip-is-now-free-for-non-commercial-use/), [Beekeeper Studio](https://beekeeperstudio.io/pricing). Something out of date? [Say so](https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose), and it gets fixed.
+
+## Why Storelight
+
+- **AI asks first.** An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.
+- **One app, and all of it free.** SQL databases, MongoDB, Redis, Cassandra, DynamoDB and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
+- **Databases together.** Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.
+
+## When another one suits you better
+
+- **You use BigQuery or Snowflake.** Storelight cannot open them. DBeaver and DataGrip can.
+- **You write SQL in an IDE all day.** DataGrip comes from the makers of IntelliJ, and its editor does more for long scripts.
+- **You want an app that starts at once and runs on an iPhone.** TablePlus is built for each system, and has an app for iOS.
+- **You need years behind it.** Storelight is new and made by one person. The others are older, sign their apps, and have companies that answer support mail.
+
+You can try it without giving anything up: [install it](../download/), and *Bring over connections* adds the ones you have in DBeaver, TablePlus and DataGrip. Passwords stay where they are.`,
+  },
+  news: {
+    title: 'What is new in Storelight',
+    heading: 'What is new in Storelight',
+    about: 'Every version of the Storelight database client and what it added, newest first.',
+    body: news.slice(news.indexOf('## ')),
+  },
+  download: {
+    title: 'Download Storelight for macOS, Windows and Linux',
+    heading: 'Download Storelight',
+    about: 'The free database client for macOS, Windows and Linux. Install it with one command, or download a file that needs nothing else.',
+    body: `## With Node.js
+
+\`\`\`sh
+npx storelight@latest
+\`\`\`
+
+This is the easiest way when you have [Node.js](https://nodejs.org) 20.6 or later. It installs and opens the app without an administrator and without a warning. Run it again to update.
+
+## Without Node.js
+
+| System | File |
+|---|---|
+| **Mac with Apple silicon** (M1 and later) | [Storelight-mac-arm64.dmg](${file}mac-arm64.dmg) |
+| **Mac with Intel** | [Storelight-mac-x64.dmg](${file}mac-x64.dmg) |
+| **Windows** | [Storelight-win-x64.exe](${file}win-x64.exe) |
+| **Windows on ARM** | [Storelight-win-arm64.exe](${file}win-arm64.exe) |
+| **Debian and Ubuntu** | [Storelight-linux-amd64.deb](${file}linux-amd64.deb) |
+| **Debian and Ubuntu on ARM** | [Storelight-linux-arm64.deb](${file}linux-arm64.deb) |
+| **Other Linux** | [Storelight-linux-x86_64.AppImage](${file}linux-x86_64.AppImage) |
+| **Other Linux on ARM** | [Storelight-linux-arm64.AppImage](${file}linux-arm64.AppImage) |
+
+To update, download the new file and install it over the old one. Your connections and queries stay.
+
+## Your system asks before it opens it
+
+Apple and Microsoft charge for a certificate that says who made an app, and Storelight has none yet. To be sure that a file is the right one, compare it with [SHA256SUMS.txt](https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/SHA256SUMS.txt). Every file is built [in the open](https://github.com/Chandra-Mauli-Sharma/storelight/actions/workflows/release.yml), from the code that you can read.
+
+- **macOS:** drag Storelight to Applications and open it once. After the warning, go to System Settings, Privacy & Security, and press *Open Anyway*.
+- **Windows:** when SmartScreen appears, choose *More info*, then *Run anyway*. It installs for you alone, without an administrator.
+- **Debian and Ubuntu:** \`sudo apt install ./Storelight-linux-amd64.deb\`
+- **Other Linux:** \`chmod +x\` the AppImage and open it.
+
+## First steps
+
+1. Choose *Try sample data* to look around in a small shop, or paste the address of your database.
+2. *Bring over connections* adds the ones you have in DBeaver, TablePlus, DataGrip, MySQL Workbench or pgAdmin.
+3. The [guide](../guide/) has everything else.
+
+## Remove it
+
+Delete the app, or on Windows use Settings, Apps. Your connections and queries are in [a folder of their own](../guide/#where-your-data-is), which you can delete too.`,
+  },
 }
-const names = { guide: 'Guide', databases: 'Databases', mcp: 'MCP' }
+/** The parts of a long page, as links. */
+const contents = (body) => `<nav class="contents" aria-label="On this page">${body.split('\n').filter((l) => /^##+ /.test(l)).map((l) => { const name = l.replace(/^#+ /, ''); return `<a${l.startsWith('### ') ? ' class="sub"' : ''} href="#${slug(name)}">${name}</a>` }).join('')}</nav>\n`
+const names = { guide: 'Guide', databases: 'Databases', mcp: 'MCP', compare: 'Compare', news: 'What’s new', download: 'Download' }
 for (const [path, page] of Object.entries(pages)) {
   const url = `${base}${path}/`
   const data = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Storelight', item: base }, { '@type': 'ListItem', position: 2, name: names[path], item: url }] }
@@ -160,14 +248,14 @@ for (const [path, page] of Object.entries(pages)) {
 </head>
 <body>
 <header>
-<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>${Object.entries(names).map(([p, name]) => `<a href="../${p}/"${p === path ? ' aria-current="page"' : ''}>${name}</a>`).join('')}<a href="../#install">Install</a></nav>
+<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>${Object.entries(names).map(([p, name]) => `<a href="../${p}/"${p === path ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
 <div><h1>${page.heading}</h1><p>${page.about}</p></div>
 </header>
-<main>
-${html(page.body).replaceAll('<img src="../img/mcp.webp"', '<img class="shot" loading="lazy" width="1920" height="1176" src="../img/mcp.webp"').trim()}
-<h2>Install Storelight</h2>
+<main${path === 'guide' ? ' class="long"' : ''}>
+${path === 'guide' ? contents(page.body) + '<div>' : ''}${html(page.body).replaceAll('<img src="../img/mcp.webp"', '<img class="shot" loading="lazy" width="1920" height="1176" src="../img/mcp.webp"').trim()}
+${path === 'download' ? '' : `<h2>Install Storelight</h2>
 <pre><code>npx storelight@latest</code></pre>
-<p>Needs Node.js 20.6 or later. Run it again to update.</p>
+<p>Needs Node.js 20.6 or later. Without it, <a href="../download/">download the app</a>.</p>`}${path === 'guide' ? '</div>' : ''}
 </main>
 <footer><div><a href="../">Storelight</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a><a href="https://www.npmjs.com/package/storelight">npm</a><a href="/">Chandra Mauli Sharma</a></div></footer>
 </body>

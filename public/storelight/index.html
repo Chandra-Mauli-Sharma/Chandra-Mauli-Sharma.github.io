@@ -127,15 +127,16 @@ footer a{padding-block:8px}
       <a class="far" href="#features">Features</a>
       <a class="far" href="#safety">Safety</a>
       <a class="far" href="mcp/">MCP</a>
-      <a class="far" href="guide/">Guide</a>
-      <a href="#install">Install</a>
+      <a class="far" href="compare/">Compare</a>
+      <a href="guide/">Guide</a>
+      <a href="download/">Download</a>
     </nav>
     <header class="hero" id="top">
       <h1>Let AI work with your database, <span>without giving it the keys.</span></h1>
       <div>
         <p>Storelight is a free, open-source desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis. You choose what AI can see, and you approve each change it wants to make.</p>
         <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
-        <p class="needs">For macOS, Windows and Linux. Needs Node.js 20.6 or later, and no administrator.</p>
+        <p class="needs">For macOS, Windows and Linux, with Node.js 20.6 or later. Without it, <a href="download/">download the app</a>.</p>
       </div>
     </header>
   </div>
@@ -156,7 +157,7 @@ footer a{padding-block:8px}
   </div>
   <dl>
     <div><dt>Free, also at work</dt><dd>MIT licensed, with no account to make and no paid edition. The code is <a href="https://github.com/Chandra-Mauli-Sharma/storelight">on GitHub</a>.</dd></div>
-    <div><dt>One app for all of them</dt><dd>SQL databases, documents, keys and search indexes, with the same shortcuts and the same care.</dd></div>
+    <div><dt>One app for all of them</dt><dd>SQL databases, documents, keys and search indexes. Join a MySQL table with a MongoDB collection in one query.</dd></div>
     <div><dt>More than a query window</dt><dd>Dashboards across your databases, notebooks, scheduled queries and alerts are built in.</dd></div>
   </dl>
 </section>
@@ -204,7 +205,7 @@ footer a{padding-block:8px}
       <tr><td class="n">10</td><th>Test data</th><td>Fill a table with believable names, prices and dates</td></tr>
       <tr><td class="n">11</td><th>Users and rights</th><td>Create users and roles, and choose what each may do</td></tr>
       <tr><td class="n">12</td><th>Server activity</th><td>See what is running and who waits for whom, and stop a query</td></tr>
-      <tr><td class="n">13</td><th>SSH and TLS</th><td>Reach a database through an SSH server, with certificate checks</td></tr>
+      <tr><td class="n">13</td><th>Ways to connect</th><td>Through SSH, a proxy or TLS with certificate checks, or with AWS IAM instead of a password</td></tr>
       <tr><td class="n">14</td><th>Column summary</th><td>See empty and different values, the range, and the most common ones</td></tr>
       <tr><td class="n">15</td><th>Repeat a query</th><td>Run it again every few seconds, with what changed marked</td></tr>
       <tr><td class="n">16</td><th>Check-up</th><td>Find missing keys, and missing, duplicate and unused indexes, with the SQL for the indexes</td></tr>
@@ -248,11 +249,11 @@ footer a{padding-block:8px}
 </main>
 
 <div class="end" id="install"><section class="in">
-  <div><h2>Install Storelight</h2><p>Run this in a terminal on macOS, Windows or Linux. Run it again to update. Your connections stay.</p></div>
+  <div><h2>Install Storelight</h2><p>Run this in a terminal on macOS, Windows or Linux. Run it again to update. Your connections stay. No Node.js? <a href="download/">Download the app</a>.</p></div>
   <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
 </section></div>
 
-<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="guide/">Guide</a><a href="mcp/">MCP server</a><a href="databases/">MongoDB, Redis and SQL</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a><a href="https://www.npmjs.com/package/@cmsdev/storelight">npm</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
+<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="guide/">Guide</a><a href="mcp/">MCP server</a><a href="compare/">Compare</a><a href="news/">What’s new</a><a href="databases/">MongoDB, Redis and SQL</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a><a href="https://www.npmjs.com/package/@cmsdev/storelight">npm</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
 <script>
 for (const button of document.querySelectorAll('.run button')) {
   button.addEventListener('click', async () => {
