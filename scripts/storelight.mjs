@@ -68,7 +68,7 @@ ${part('MCP for AI tools')}`,
 | Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | Design tables | Yes | Yes | Yes | Columns | With a query | No | With a request | No |
 | Diagram | Yes | Yes | Yes | No | No | No | No | No |
-| Compare two databases | Yes | Yes | Rows of tables | No | No | No | No | No |
+| Compare two databases | Yes | Yes | SQLite; rows of tables in DuckDB | No | No | No | No | No |
 | Back up and restore | Yes | Yes | Yes | No | No | No | No | No |
 | Server activity | Yes | Yes | Not needed | Yes | No | Yes | Tasks | Clients |
 | Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
