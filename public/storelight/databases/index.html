@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One client for MongoDB, Redis and SQL databases | Storelight</title>
-<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <meta property="og:title" content="MongoDB, Redis and SQL databases in one app">
-<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -19,11 +19,12 @@
 </head>
 <body>
 <header>
-<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../guide/">Guide</a><a href="../databases/" aria-current="page">Databases</a><a href="../mcp/">MCP</a><a href="../compare/">Compare</a><a href="../news/">What’s new</a><a href="../download/">Download</a></nav>
-<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
+<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../features/">Features</a><a href="../databases/" aria-current="page">Databases</a><a href="../mcp/">MCP</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../download/">Download</a><a href="../try/" class="try">Try it</a></nav>
+<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
 </header>
-<main>
-<p>Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.</p>
+<main class="long">
+<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite">SQLite</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
+<div class="text"><p>Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.</p>
 <h2 id="what-works-where">What works where</h2>
 <div class="wide"><table>
 <thead>
@@ -32,7 +33,7 @@
 <th>MySQL, MariaDB, PostgreSQL, SQL Server</th>
 <th>Oracle</th>
 <th>SQLite, DuckDB</th>
-<th>ClickHouse, BigQuery</th>
+<th>ClickHouse, BigQuery, Snowflake</th>
 <th>Cassandra, DynamoDB</th>
 <th>MongoDB</th>
 <th>Elasticsearch, OpenSearch</th>
@@ -161,6 +162,13 @@
 <td>Yes</td>
 </tr>
 </tbody></table></div>
+<h2 id="mysql-and-mariadb">MySQL and MariaDB</h2>
+<p>Paste an address such as <code>mysql://user@host:3306/shop</code>, or fill in the form. Edit rows, design tables, and create views, routines, triggers and events. See who waits for whom on the server, manage users, compare staging with production, and save a database as one SQL file. On Amazon RDS and Aurora you can sign in with AWS instead of a password.</p>
+<h2 id="postgresql">PostgreSQL</h2>
+<p>Paste a <code>postgres://</code> address. Schemas, arrays, JSON, enums and PostGIS places show as they are. <em>Explain</em> lays the plan out as a tree and marks the slowest step, the check-up finds missing and unused indexes, and <em>Live messages</em> shows what programs send with <code>NOTIFY</code>. Backups use PostgreSQL&#39;s own <code>pg_dump</code>, which must be installed.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/plan.webp" alt="A query plan with the time, expected rows and actual rows of each step"></p>
+<h2 id="sql-server">SQL Server</h2>
+<p>T-SQL scripts with <code>GO</code> and variables, tables, views, routines and triggers. Sign in with a SQL Server user, a Windows account or Microsoft Entra. For a named instance, write <code>host\INSTANCE</code>. The Windows and Entra sign-ins are new and were tested against a server of our own, not yet against a real domain or Azure.</p>
 <h2 id="mongodb">MongoDB</h2>
 <p>Connect to a server, a replica set or Atlas with a <code>mongodb://</code> or <code>mongodb+srv://</code> address. Documents show as rows, with a column for every field. Edit values and lists in place, and review the commands before they are saved. A query tab takes the commands you know from the shell:</p>
 <pre><code class="language-js">db.orders.aggregate([{ $group: { _id: &quot;$status&quot;, total: { $sum: &quot;$amount&quot; } } }])
@@ -187,25 +195,44 @@ GROUP BY customer;
 <p>Aggregations come back as rows, so you can chart them, export them or pin them to a dashboard.</p>
 <h2 id="oracle">Oracle</h2>
 <p>Connect to Oracle 12.1 or later without installing its client. Edit rows, design tables, and write PL/SQL blocks, procedures, packages and triggers. What a block prints shows below it, and a routine that does not compile says on which line and why. Manage users and their rights, compare two schemas, and save a schema as one SQL file that can be restored under another name.</p>
+<h2 id="sqlite">SQLite</h2>
+<p>Open a file, or make a new one. Nothing has to be installed. Compare two files and get the SQL that makes them alike. The <a href="../try/">page to try Storelight</a> runs on SQLite too, in your browser.</p>
 <h2 id="duckdb-and-data-files">DuckDB and data files</h2>
 <p>Open a <code>.duckdb</code> file, or open CSV, Excel and JSON files straight as tables. A query can read Parquet files too, with <code>SELECT * FROM &#39;sales/*.parquet&#39;</code>.</p>
-<h2 id="sql-databases">SQL databases</h2>
+<h2 id="clickhouse">ClickHouse</h2>
+<p>Connect over HTTP, on port 8123 or 8443. Browse and filter tables, import files, change columns, read query plans, and stop what the server is running. Rows are changed with a query, because ClickHouse tables have no unique keys.</p>
+<h2 id="bigquery">BigQuery</h2>
+<p>Sign in with a key file, or with the Google sign-in of your computer. Google charges by what a query reads, so each connection has a limit of 10 GB, which you can change. A query that would read more is not run, and <em>Explain</em> says what one would read. This is new, and was tested against a server of our own, not yet against Google&#39;s.</p>
+<h2 id="snowflake">Snowflake</h2>
+<p>Enter your account, and sign in with an access token or a private key. Browse databases and schemas, run scripts, read plans, make tables and import files. Rows are changed with a query. This is new too, and not yet tested against Snowflake&#39;s own service. <a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Tell us</a> what does not work.</p>
+<h2 id="what-all-sql-databases-share">What all SQL databases share</h2>
 <p>The editor suggests your own tables and columns, and writes joins from your foreign keys. Compare staging with production, copy tables from one kind of database to another, read query plans as a tree, and find missing indexes with a check-up.</p>
 <h2 id="what-it-cannot-do-yet">What it cannot do yet</h2>
-<p>SQL Server is reached with a user name and password of its own. Windows and Microsoft Entra sign-in, and instances that are only known by name, are not supported, so give the port. SSL certificates issued to an IP address cannot be checked for MySQL, so use a host name with the strictest encryption setting. For Oracle, binary values of more than 2,000 bytes can be read but not written, and signing in with a wallet or with Kerberos is not supported. The table designer cannot change the primary key of an existing table, and MySQL and Oracle cannot undo a structure change that fails part of the way. DuckDB takes foreign keys only when a table is created, and cannot change the columns of a table that others refer to. SQLite cannot change the type or default of a column that exists, so the designer does not offer it. Encrypted SQLite files cannot be opened. A backup leaves out user accounts, their rights and server settings, and restoring one never replaces tables that exist. For MongoDB there is no diagram, comparison, copy between connections, test data, user management or backup yet, and commands are read by Storelight, so JavaScript such as variables and functions does not work. Redis has none of these either, and no search in every value. It connects to one server at a time, so in a cluster you see the keys of that server only, and commands that listen, such as <code>SUBSCRIBE</code> and <code>MONITOR</code>, are not supported. Sorting or filtering by what keys hold looks at the first 10,000 of a group. Collections of more than 1,000 parts and streams can be looked at, but only be changed with a command. ClickHouse has no users, comparison, diagram, copy between connections, test data or backup here yet, and an import that fails part of the way keeps the rows before it. On a MongoDB server without a replica set, several changes are saved one after the other, and the app says so before you save. There is no automatic update.</p>
+<ul>
+<li><strong>SQL Server:</strong> a Windows account needs its password typed, because Storelight cannot use the one you are signed in to Windows with by itself. The port of a named instance is asked from SQL Server Browser over UDP 1434, which does not work through an SSH tunnel or a proxy, so give the port there. Windows and Microsoft Entra sign-in were tested against a server of our own, and not yet against a real domain or an Azure database.</li>
+<li><strong>MySQL:</strong> SSL certificates issued to an IP address cannot be checked, so use a host name with the strictest encryption setting. A structure change that fails part of the way cannot be undone, as on Oracle.</li>
+<li><strong>Oracle:</strong> binary values of more than 2,000 bytes can be read but not written, and signing in with a wallet or with Kerberos is not supported.</li>
+<li><strong>DuckDB:</strong> takes foreign keys only when a table is created, and cannot change the columns of a table that others refer to.</li>
+<li><strong>SQLite:</strong> cannot change the type or default of a column that exists, so the designer does not offer it. Encrypted files cannot be opened.</li>
+<li><strong>MongoDB:</strong> no diagram, comparison, copy between connections, test data, user management or backup yet. Commands are read by Storelight, so JavaScript such as variables and functions does not work. On a server without a replica set, several changes are saved one after the other, and the app says so before you save.</li>
+<li><strong>Redis:</strong> has none of these either, and no search in every value. Storelight connects to one server at a time, so in a cluster you see the keys of that server only. Commands that listen, such as <code>SUBSCRIBE</code> and <code>MONITOR</code>, do not work in a query tab. Sorting or filtering by what keys hold looks at the first 10,000 of a group. Collections of more than 1,000 parts and streams can be looked at, but only be changed with a command.</li>
+<li><strong>ClickHouse:</strong> no users, comparison, diagram, copy between connections, test data or backup here yet, and an import that fails part of the way keeps the rows before it.</li>
+<li><strong>Tables:</strong> the designer cannot change the primary key of an existing table.</li>
+<li><strong>Backups:</strong> leave out user accounts, their rights and server settings, and restoring one never replaces tables that exist.</li>
+<li><strong>Updates:</strong> there is no automatic update.</li>
+</ul>
 <p>The <a href="../guide/">guide</a> has the details of every feature.</p>
-<h2>Install Storelight</h2>
-<pre><code>npx storelight@latest</code></pre>
-<p>Needs Node.js 20.6 or later. Without it, <a href="../download/">download the app</a>.</p>
+<div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
+<p class="onward"><a href="../compare/">Compare it with other clients</a></p></div></div>
 </main>
 <footer class="foot"><div>
 <div class="foot-top">
 <div class="foot-about"><a class="foot-name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>
 <p>One free app for all your databases, on macOS, Windows and Linux.</p>
 <a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
-<div><h2>Storelight</h2><ul><li><a href="../download/">Download</a></li><li><a href="../news/">What’s new</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../compare/">Compare</a></li></ul></div>
-<div><h2>Help</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/#ask-ai">Set up Ask AI</a></li><li><a href="../guide/#shortcuts">Shortcuts</a></li><li><a href="../guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
-<div><h2>Your data</h2><ul><li><a href="../guide/#how-it-protects-your-data">How it is protected</a></li><li><a href="../guide/#where-your-data-is">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
+<div><h2>Storelight</h2><ul><li><a href="../try/">Try it in your browser</a></li><li><a href="../download/">Download</a></li><li><a href="../features/">Features</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../compare/">Compare</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../news/">What’s new</a></li><li><a href="../ask-ai/">Ask AI</a></li><li><a href="../guide/#shortcuts">Shortcuts</a></li><li><a href="../guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
+<div><h2>Your data</h2><ul><li><a href="../safety/">How it is protected</a></li><li><a href="../safety/#where-it-is-kept">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
 <div><h2>Open source</h2><ul><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a></li><li><a href="https://www.npmjs.com/package/storelight">npm</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases">Releases</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a></li></ul></div>
 </div>
 <div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>

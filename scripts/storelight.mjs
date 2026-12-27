@@ -1,18 +1,24 @@
 // Writes the pages beside the Storelight page: the guide, and one for MCP and for the databases.
-// node scripts/storelight.mjs <folder of the storelight repository>
+// node scripts/storelight.mjs <folder of the storelight repository> [newest version that is out]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { marked } from 'marked'
 
 const base = 'https://chandra-mauli-sharma.github.io/storelight/'
 const guide = readFileSync(join(process.argv[2], 'docs/GUIDE.md'), 'utf8')
-const news = readFileSync(join(process.argv[2], 'CHANGELOG.md'), 'utf8')
+/** The newest version that people can install, when the repository is ahead of it. */
+const released = process.argv[3]
+let ahead = Boolean(released)
+const news = readFileSync(join(process.argv[2], 'CHANGELOG.md'), 'utf8').replace(/^## (\S+) \(.*\)$/gm, (line, version) => { ahead &&= version !== released; return ahead ? `## ${version} (on its way)` : line })
 const file = 'https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-'
 const attribute = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().replaceAll(' ', '-')
 const html = (markdown) => marked.parse(markdown)
   .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, ''))}">${text}</h${n}>`)
   .replaceAll('<table>', '<div class="wide"><table>').replaceAll('</table>', '</table></div>')
+const sizes = { mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
+/** Pictures load when they come near, and hold their place until then. */
+const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
 /** One part of the guide, without its heading. */
 const part = (name) => { const found = guide.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim() }
 
@@ -26,7 +32,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -39,17 +45,58 @@ Then ask it something, such as *which customers have not ordered since June?*
 
 ![The MCP page of Storelight, with a shared connection and buttons that add it to AI tools](../img/mcp.webp)
 
+## Things to ask
+
+- *Which customers have not ordered since June, and what did they buy last?*
+- *Why did sales fall in March? Look at the orders and tell me what changed.*
+- *Is an index missing for this query? Show me the plan first.*
+- *Set the status of these three orders to shipped.* This one asks you first.
+- *Build a dashboard with sales by city, and open it in Storelight.*
+
+## What a change looks like
+
+![Claude Code asks to change three orders. Storelight shows its reason, the UPDATE statement, and the three rows with the old status crossed out beside the new one](../img/approve.webp)
+
+The AI tool waits until you answer. Press *Allow* and the statement runs. Press *Decline* and the tool is told so. [Try it here](../try/) with a pretend AI tool and a sample shop, without installing anything.
+
 ## Why use a database client for this
 
 One MCP server covers all your connections, whatever kind of database they are. The passwords stay encrypted in the app instead of in a settings file of the AI tool, and you see each change before it happens.
 
 - **You see the change first.** A statement that writes opens a question in the app, with the exact SQL, how many rows it reaches and the first of them.
-- **You can take it back.** Rows that an AI tool changed or deleted in a SQL database can be put back, up to 200 at a time.
+- **You can take it back.** Rows that an AI tool changed or deleted in a SQL database can be put back, up to 1,000 of them.
 - **You decide what it sees.** Hide columns such as \`email\` or whole tables, cap the rows and the time of a query, and turn off tools you do not want.
 
 ## The tools and their limits
 
 ${part('MCP for AI tools')}
+
+## Add it by hand
+
+Any app that speaks MCP over standard input can use it. This is what most of them take in their settings:
+
+\`\`\`json
+{
+  "mcpServers": {
+    "storelight": {
+      "command": "npx",
+      "args": ["storelight@latest", "--mcp"]
+    }
+  }
+}
+\`\`\`
+
+Storelight has to be open while the AI tool uses it.
+
+## Questions
+
+**Does the AI see my passwords?** No. It asks Storelight for a query, and Storelight connects.
+
+**Do my rows leave my computer?** The rows that an AI tool reads go to the service behind it, such as Anthropic or OpenAI. Hide columns or tables that should not. Storelight itself sends them nowhere.
+
+**Can it change production?** Only if you let it for that connection, and it asks you each time.
+
+**What does it cost?** Storelight is free. The AI tool has its own price.
 
 ## Where it is listed
 
@@ -58,12 +105,12 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server | Oracle | SQLite, DuckDB | ClickHouse, BigQuery | Cassandra, DynamoDB | MongoDB | Elasticsearch, OpenSearch | Redis, Valkey |
+| | MySQL, MariaDB, PostgreSQL, SQL Server | Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake | Cassandra, DynamoDB | MongoDB | Elasticsearch, OpenSearch | Redis, Valkey |
 |---|---|---|---|---|---|---|---|---|
 | Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | Edit rows or documents | Yes | Yes | Yes | With a query | Yes | Yes | Yes | Yes |
@@ -76,6 +123,20 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
 | Back up and restore | Yes | Yes | Yes | No | No | No | No | No |
 | Server activity | Yes | Yes | Not needed | Yes | No | Yes | Tasks | Clients |
 | Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+
+## MySQL and MariaDB
+
+Paste an address such as \`mysql://user@host:3306/shop\`, or fill in the form. Edit rows, design tables, and create views, routines, triggers and events. See who waits for whom on the server, manage users, compare staging with production, and save a database as one SQL file. On Amazon RDS and Aurora you can sign in with AWS instead of a password.
+
+## PostgreSQL
+
+Paste a \`postgres://\` address. Schemas, arrays, JSON, enums and PostGIS places show as they are. *Explain* lays the plan out as a tree and marks the slowest step, the check-up finds missing and unused indexes, and *Live messages* shows what programs send with \`NOTIFY\`. Backups use PostgreSQL's own \`pg_dump\`, which must be installed.
+
+![A query plan with the time, expected rows and actual rows of each step](../img/plan.webp)
+
+## SQL Server
+
+T-SQL scripts with \`GO\` and variables, tables, views, routines and triggers. Sign in with a SQL Server user, a Windows account or Microsoft Entra. For a named instance, write \`host\\INSTANCE\`. The Windows and Entra sign-ins are new and were tested against a server of our own, not yet against a real domain or Azure.
 
 ## MongoDB
 
@@ -126,11 +187,27 @@ Aggregations come back as rows, so you can chart them, export them or pin them t
 
 Connect to Oracle 12.1 or later without installing its client. Edit rows, design tables, and write PL/SQL blocks, procedures, packages and triggers. What a block prints shows below it, and a routine that does not compile says on which line and why. Manage users and their rights, compare two schemas, and save a schema as one SQL file that can be restored under another name.
 
+## SQLite
+
+Open a file, or make a new one. Nothing has to be installed. Compare two files and get the SQL that makes them alike. The [page to try Storelight](../try/) runs on SQLite too, in your browser.
+
 ## DuckDB and data files
 
 Open a \`.duckdb\` file, or open CSV, Excel and JSON files straight as tables. A query can read Parquet files too, with \`SELECT * FROM 'sales/*.parquet'\`.
 
-## SQL databases
+## ClickHouse
+
+Connect over HTTP, on port 8123 or 8443. Browse and filter tables, import files, change columns, read query plans, and stop what the server is running. Rows are changed with a query, because ClickHouse tables have no unique keys.
+
+## BigQuery
+
+Sign in with a key file, or with the Google sign-in of your computer. Google charges by what a query reads, so each connection has a limit of 10 GB, which you can change. A query that would read more is not run, and *Explain* says what one would read. This is new, and was tested against a server of our own, not yet against Google's.
+
+## Snowflake
+
+Enter your account, and sign in with an access token or a private key. Browse databases and schemas, run scripts, read plans, make tables and import files. Rows are changed with a query. This is new too, and not yet tested against Snowflake's own service. [Tell us](https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose) what does not work.
+
+## What all SQL databases share
 
 The editor suggests your own tables and columns, and writes joins from your foreign keys. Compare staging with production, copy tables from one kind of database to another, read query plans as a tree, and find missing indexes with a check-up.
 
@@ -153,24 +230,195 @@ The [guide](../guide/) has the details of every feature.`,
 | **MongoDB without paying** | Yes | Yes, with two tabs | No | Only for non-commercial use | No |
 | **Redis without paying** | Yes | Yes, with two tabs | No | Only for non-commercial use | Yes |
 | **MCP server for AI tools** | Yes, free | With a licence | With PRO | Yes | Not listed |
-| **BigQuery** | No | Yes | Yes | Yes | Yes |
+| **BigQuery** | Yes, since December 2026 | Yes | Yes | Yes | Yes |
 
 Sources: [TablePlus](https://www.tableplus.com/pricing), [DBeaver editions](https://dbeaver.com/edition/) and [what PRO adds](https://dbeaver.com/switch-to-dbeaver-pro), [DataGrip](https://www.jetbrains.com/datagrip/) and [its free licence](https://blog.jetbrains.com/datagrip/2025/10/01/datagrip-is-now-free-for-non-commercial-use/), [Beekeeper Studio](https://beekeeperstudio.io/pricing). Something out of date? [Say so](https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose), and it gets fixed.
 
 ## Why Storelight
 
 - **AI asks first.** An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.
+- **You can try it now.** [Open it in your browser](../try/) with a sample shop. Nothing to install and no account.
 - **One app, and all of it free.** SQL databases, MongoDB, Redis, Cassandra, DynamoDB and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
 - **Databases together.** Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.
 
+![Storelight shows the change that an AI tool wants to make, with the old values beside the new ones](../img/approve.webp)
+
 ## When another one suits you better
 
-- **You use BigQuery or Snowflake.** Storelight cannot open them. DBeaver and DataGrip can.
+- **You live in BigQuery or Snowflake.** Storelight opens both, but that is new and not yet tested against the real services. DBeaver and DataGrip have done it for years.
 - **You write SQL in an IDE all day.** DataGrip comes from the makers of IntelliJ, and its editor does more for long scripts.
 - **You want an app that starts at once and runs on an iPhone.** TablePlus is built for each system, and has an app for iOS.
 - **You need years behind it.** Storelight is new and made by one person. The others are older, sign their apps, and have companies that answer support mail.
 
 You can try it without giving anything up: [install it](../download/), and *Bring over connections* adds the ones you have in DBeaver, TablePlus and DataGrip. Passwords stay where they are.`,
+  },
+  features: {
+    title: 'Features of Storelight, a free client for SQL and NoSQL databases',
+    heading: 'What you can do with Storelight',
+    about: 'A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.',
+    body: `Everything on this page is in the free app. Most of it also works on the [page where you can try it](../try/).
+
+## Look at your data
+
+Open a table and sort, filter and page through it. Filter from the right-click menu, follow a foreign key to the row it points at, and see a column's empty, different and most common values without a query.
+
+![The customers table, with a summary of the city column beside it: 120 rows, none empty, and how many customers each city has](../img/summary.webp)
+
+- **See rows your way:** as a table, as cards, side by side to compare a few of them, or as JSON, YAML and other text.
+- **Read any value:** the value panel shows long texts, JSON and pictures, and says what a time in a number, a UUID or a token means.
+- **Keep columns in sight** at the left while the others scroll.
+
+## Find a value anywhere
+
+You have an email address or an order number, and don't know which table it is in. *Find* looks through every column of every table.
+
+![A search for Tanaka in the whole database, with the two columns it is in and how many rows match](../img/find.webp)
+
+## Change rows without surprises
+
+Edit in the table or in a form. Nothing is saved until you have seen the exact SQL. If someone else changed the row in the meantime, nothing is saved and you are told.
+
+![One edited city, and the UPDATE statement that will be saved, which also checks that the old value is still there](../img/save.webp)
+
+- **Take it back:** undo puts rows back after saving, and also after an UPDATE or DELETE that you ran yourself.
+- **All or nothing:** changes that you save together are saved together, or not at all, where the database can do that.
+
+## Copy it to where you need it
+
+Copy cells into a spreadsheet and they arrive as a real table. Or choose one of 19 formats and see the result before you copy: CSV, Markdown, JSON, YAML, SQL inserts, updates and deletes, Python, JavaScript, PHP and more.
+
+![The Copy as window with its list of formats, showing 120 customers as a text table](../img/copy.webp)
+
+## Write queries faster
+
+The editor knows your tables, columns and foreign keys. It writes whole joins, offers the values of an enum, and underlines names that do not exist. When a query fails over a typing mistake, one click corrects it and runs it again.
+
+![A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name](../img/fix.webp)
+
+- **Build by clicking:** choose tables and columns, and watch the SQL being written.
+- **Snippets and saved queries:** give a query a short name and type it anywhere.
+- **See before it runs:** a risky statement shows how many rows it would change.
+- **Ask AI:** have a query written, explained or fixed. [How that works](../ask-ai/).
+
+## Turn results into something to show
+
+![A query for sales by month and category, with its result as a line chart](../img/chart.webp)
+
+- **Charts, maps and pivot tables** from any result.
+- **Dashboards** with cards from all your databases, filters, and alerts when a number crosses a limit.
+- **Notebooks** that keep text, queries and results on one page.
+- **Schedules** that run a query every morning and save its rows as Excel or CSV.
+
+## Design and compare
+
+Create and change tables, draw a whole database with its keys, and compare staging with production to get the SQL that makes them alike.
+
+![A diagram of six tables and the keys that link them](../img/diagram.webp)
+
+- **Compare rows** of two tables to see which are missing, extra or different.
+- **Copy tables** between databases, even from MySQL to SQLite.
+- **Join different databases:** put a MySQL table and a MongoDB collection into one query.
+
+## Fill a table with test data
+
+Storelight reads the names, types and links of the columns, and suggests believable names, prices and dates. You see examples before anything is added.
+
+![The window that fills the customers table, with a kind of value and two examples for each column](../img/testdata.webp)
+
+## Look after a server
+
+The check-up reads what the server knows about its tables and finds missing keys, missing and duplicate indexes, and columns that run out of numbers. It writes the SQL, and you decide.
+
+![A check-up of the sample shop that found one foreign key without an index, with a button that shows the SQL](../img/checkup.webp)
+
+- **Server activity:** see what runs and who waits for whom, and stop a query.
+- **Back up and restore** a whole database.
+- **Users and rights:** create users and choose what each may do.
+
+Not every database can do all of this. [What works where](../databases/#what-works-where) has the table, and the [guide](../guide/) has the details.`,
+  },
+  'ask-ai': {
+    title: 'Ask AI for SQL: Claude, OpenAI or a local model with Ollama | Storelight',
+    heading: 'Ask for a query in plain words',
+    about: 'Have SQL written, explained, fixed and made faster in the Storelight database client, with Claude, OpenAI or a model on your own computer. You choose what it may see.',
+    body: `![The question which countries visit most, answered with a query that is in the editor with its result below](../img/ask.webp)
+
+## What it is good at
+
+- **Write:** *sales by city for the last three months*, as a query that uses your own tables.
+- **Explain:** what a long query from someone else does, step by step.
+- **Fix:** press *Fix with AI* below an error.
+- **Make faster:** it reads the plan, suggests a better query or an index, and you can measure both.
+- **More than queries:** let it write filters, dashboards, notebooks, and descriptions of your tables.
+
+## Which AI
+
+| | What you need | Where your question goes |
+|---|---|---|
+| **Claude** | A key from Anthropic | To Anthropic |
+| **OpenAI** | A key from OpenAI | To OpenAI |
+| **Ollama** | Ollama and a model on your computer | It stays on your computer |
+| **Another service** | Its address, if it works like OpenAI's | To that service |
+
+Keys are encrypted like your passwords. The service charges you for what you use, and Storelight adds nothing.
+
+## The details
+
+${part('Ask AI')}
+
+Do you already use Claude, Cursor or another AI tool? Then you may not need a key at all: [connect it to Storelight](../mcp/).`,
+  },
+  safety: {
+    title: 'How Storelight protects your data and your passwords',
+    heading: 'Careful with your data',
+    about: 'What the Storelight database client does before it changes something, where passwords are kept, what leaves your computer, and what the app does not protect you from.',
+    body: `## What leaves your computer
+
+- **To your databases:** the queries you run, straight from your computer. No server of ours is in between, because there is none.
+- **To an AI service:** only when you set up Ask AI or share a connection with an AI tool. You choose what it may see.
+- **To npm:** a question whether there is a newer version. You can turn it off in Settings.
+- **Nothing else.** There is no account, and Storelight does not report how you use it.
+
+## Before something changes
+
+![One edited city, and the UPDATE statement that will be saved](../img/save.webp)
+
+${part('How it protects your data')}
+
+## Where it is kept
+
+${part('Where your data is')}
+
+## What to know before you trust it
+
+- **The app is not signed** by Apple or Microsoft, so your system warns you the first time. [How to check a download](../download/#your-system-asks-before-it-opens-it).
+- **It is young, and made by one person.** Try it on a copy or with a read-only connection first.
+- **You can read all of it.** The code is [on GitHub](https://github.com/Chandra-Mauli-Sharma/storelight), and every file you download is built there in the open.
+
+Found a hole? [Report it privately](https://github.com/Chandra-Mauli-Sharma/storelight/security/policy).`,
+  },
+  try: {
+    title: 'Try Storelight in your browser: a free SQL client with sample data',
+    heading: 'Try Storelight here',
+    about: 'This is the real app, with a made-up shop of 120 customers and 1,500 orders. It runs inside this page, so change what you like. Nothing is sent anywhere.',
+    raw: () => `<div class="small"><h2>This needs a bigger screen</h2>
+<p>Storelight is an app for computers. Open this page on one, and you can try it without installing anything.</p>
+<button type="button">Copy the link</button>
+<img class="shot" src="../img/table.webp" width="1920" height="1170" alt="Storelight with the orders table of a shop database open"></div>
+<div class="tasks"><h2>Things to try</h2><p class="left" role="status">Or look around on your own.</p>
+<ol>${[
+    ['open', 'Open a table', 'Click <b>customers</b> in the list at the left of the app.'],
+    ['filter', 'Find who lives in Pune', 'Press <b>Filter</b> above the rows. Choose <b>city</b>, write Pune and press <b>Apply</b>.'],
+    ['edit', 'Change a value', 'Double-click a city and write another. Press <b>Review and save</b> to see the SQL first.'],
+    ['copy', 'Copy rows', 'Press <b>Copy</b> below the rows, then <b>More ways to copy</b>. Paste them into a spreadsheet.'],
+    ['run', 'Run a query and draw it', 'Go to the tab <b>Sales by category</b>, press <b>Run</b>, then <b>Chart</b> (the small bars) below the result.'],
+    ['mistake', 'Make a mistake', 'This query asks for a column that does not exist. Run it, then press the button below the error.', ['mistake', 'Open the query']],
+    ['ai', 'Let an AI ask you', 'A pretend AI tool wants to raise prices. Look at the change, then allow or decline it.', ['ai', 'Send the request']],
+  ].map(([id, name, how, button], i) => `<li data-task="${id}"><details name="task"${i ? '' : ' open'}><summary>${name}</summary><p>${how}</p>${button ? `<button type="button" data-ask="${button[0]}">${button[1]}</button>` : ''}</details></li>`).join('')}</ol>
+<div class="finish" hidden><strong>That was the tour.</strong><p>Now try it with a database of your own.</p><a href="../download/">Get Storelight</a></div></div>
+<div><div class="app"><iframe title="Storelight with a sample shop" allow="clipboard-read; clipboard-write; fullscreen"></iframe></div>
+<div class="bar"><p>Other databases, files and AI need <a href="../download/">the app</a>, which is free.</p><button type="button" class="again">Start again</button><button type="button" class="full">Full screen</button></div></div>
+<script src="try.js"></script>`,
   },
   news: {
     title: 'What is new in Storelight',
@@ -182,7 +430,9 @@ You can try it without giving anything up: [install it](../download/), and *Brin
     title: 'Download Storelight for macOS, Windows and Linux',
     heading: 'Download Storelight',
     about: 'The free database client for macOS, Windows and Linux. Install it with one command, or download a file that needs nothing else.',
-    body: `## With Node.js
+    body: `<div class="yours" hidden><p>For your computer</p><a class="button" href="#without-nodejs"></a><p class="which"></p></div>
+
+## With Node.js
 
 \`\`\`sh
 npx storelight@latest
@@ -216,7 +466,7 @@ Apple and Microsoft charge for a certificate that says who made an app, and Stor
 
 ## First steps
 
-1. Choose *Try sample data* to look around in a small shop, or paste the address of your database.
+1. Choose *Try sample data* to look around in a small shop, or paste the address of your database. You can also [try that shop in your browser](../try/) first.
 2. *Bring over connections* adds the ones you have in DBeaver, TablePlus, DataGrip, MySQL Workbench or pgAdmin.
 3. The [guide](../guide/) has everything else.
 
@@ -226,14 +476,15 @@ Delete the app, or on Windows use Settings, Apps. Your connections and queries a
   },
 }
 /** The parts of a long page, as links. */
-const contents = (body) => `<nav class="contents" aria-label="On this page">${body.split('\n').filter((l) => /^##+ /.test(l)).map((l) => { const name = l.replace(/^#+ /, ''); return `<a${l.startsWith('### ') ? ' class="sub"' : ''} href="#${slug(name)}">${name}</a>` }).join('')}</nav>\n`
+const contents = (body) => `<nav class="contents" aria-label="On this page">${body.split('```').filter((_, i) => i % 2 === 0).join('').split('\n').filter((l) => /^##+ /.test(l)).map((l) => { const name = l.replace(/^#+ /, ''); return `<a${l.startsWith('### ') ? ' class="sub"' : ''} href="#${slug(name)}">${name.replace(/ \(.*\)$/, '')}</a>` }).join('')}</nav>\n`
+const scripts = { guide: 'search', news: 'search', download: 'yours' }
 const repository = 'https://github.com/Chandra-Mauli-Sharma/storelight'
 /** The foot of every page. `to` leads from the page to the first one. */
 const foot = (to) => {
   const columns = {
-    Storelight: [['Download', `${to}download/`], ['What’s new', `${to}news/`], ['Databases', `${to}databases/`], ['MCP server', `${to}mcp/`], ['Compare', `${to}compare/`]],
-    Help: [['Guide', `${to}guide/`], ['Set up Ask AI', `${to}guide/#ask-ai`], ['Shortcuts', `${to}guide/#shortcuts`], ['Limits', `${to}guide/#limits`], ['Report a problem', `${repository}/issues/new/choose`]],
-    'Your data': [['How it is protected', `${to}guide/#how-it-protects-your-data`], ['Where it is kept', `${to}guide/#where-your-data-is`], ['Report a safety problem', `${repository}/security/policy`]],
+    Storelight: [['Try it in your browser', `${to}try/`], ['Download', `${to}download/`], ['Features', `${to}features/`], ['Databases', `${to}databases/`], ['MCP server', `${to}mcp/`], ['Compare', `${to}compare/`]],
+    Help: [['Guide', `${to}guide/`], ['What’s new', `${to}news/`], ['Ask AI', `${to}ask-ai/`], ['Shortcuts', `${to}guide/#shortcuts`], ['Limits', `${to}guide/#limits`], ['Report a problem', `${repository}/issues/new/choose`]],
+    'Your data': [['How it is protected', `${to}safety/`], ['Where it is kept', `${to}safety/#where-it-is-kept`], ['Report a safety problem', `${repository}/security/policy`]],
     'Open source': [['GitHub', repository], ['npm', 'https://www.npmjs.com/package/storelight'], ['Releases', `${repository}/releases`], ['Contribute', `${repository}/blob/main/CONTRIBUTING.md`], ['MIT License', `${repository}/blob/main/LICENSE`]],
   }
   return `<footer class="foot"><div>
@@ -246,7 +497,11 @@ ${Object.entries(columns).map(([name, links]) => `<div><h2>${name}</h2><ul>${lin
 <div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>
 </div></footer>`
 }
-const names = { guide: 'Guide', databases: 'Databases', mcp: 'MCP', compare: 'Compare', news: 'What’s new', download: 'Download' }
+const names = { features: 'Features', databases: 'Databases', mcp: 'MCP', 'ask-ai': 'Ask AI', safety: 'Safety', compare: 'Compare', guide: 'Guide', news: 'What’s new', download: 'Download', try: 'Try it' }
+/** What the top of every page leads to. The rest is in its foot. */
+const menu = (to, here) => ['features', 'databases', 'mcp', 'compare', 'guide', 'download', 'try'].map((p) => `<a href="${to}${p}/"${p === 'try' ? ' class="try"' : ''}${p === here ? ' aria-current="page"' : ''}>${names[p]}</a>`).join('')
+/** The one page that goes on well from each. */
+const onward = { features: ['databases', 'See what works with your database'], databases: ['compare', 'Compare it with other clients'], mcp: ['ask-ai', 'Ask AI inside Storelight'], 'ask-ai': ['mcp', 'Use Claude or Cursor instead'], safety: ['guide', 'Read the whole guide'], compare: ['features', 'See what it can do'], guide: ['news', 'See what is new'], news: ['guide', 'Read the guide'] }
 for (const [path, page] of Object.entries(pages)) {
   const url = `${base}${path}/`
   const data = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Storelight', item: base }, { '@type': 'ListItem', position: 2, name: names[path], item: url }] }
@@ -268,18 +523,17 @@ for (const [path, page] of Object.entries(pages)) {
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data)}</script>
 <link rel="stylesheet" href="../page.css">
-<link rel="stylesheet" href="../foot.css">
+<link rel="stylesheet" href="../foot.css">${path === 'try' ? '\n<link rel="stylesheet" href="try.css">' : ''}${scripts[path] ? `\n<script type="module" src="../${scripts[path]}.js"></script>` : ''}
 </head>
 <body>
 <header>
-<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>${Object.entries(names).map(([p, name]) => `<a href="../${p}/"${p === path ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
+<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>${menu('../', path)}</nav>
 <div><h1>${page.heading}</h1><p>${page.about}</p></div>
 </header>
-<main${path === 'guide' ? ' class="long"' : ''}>
-${path === 'guide' ? contents(page.body) + '<div>' : ''}${html(page.body).replaceAll('<img src="../img/mcp.webp"', '<img class="shot" loading="lazy" width="1920" height="1176" src="../img/mcp.webp"').trim()}
-${path === 'download' ? '' : `<h2>Install Storelight</h2>
-<pre><code>npx storelight@latest</code></pre>
-<p>Needs Node.js 20.6 or later. Without it, <a href="../download/">download the app</a>.</p>`}${path === 'guide' ? '</div>' : ''}
+<main${page.raw || path === 'download' ? '' : ' class="long"'}>
+${page.raw ? page.raw() : `${path === 'download' ? '' : contents(page.body)}<div class="text">${pictures(html(page.body)).trim()}
+${path === 'download' ? '' : `<div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
+<p class="onward"><a href="../${onward[path][0]}/">${onward[path][1]}</a></p></div>`}</div>`}
 </main>
 ${foot('../')}
 </body>
@@ -293,4 +547,11 @@ ${['https://chandra-mauli-sharma.github.io/', base, ...Object.keys(pages).map((p
 `)
 
 const first = 'public/storelight/index.html'
-writeFileSync(first, readFileSync(first, 'utf8').replace(/<footer[\s\S]*<\/footer>/, () => foot('./')))
+const [version, ...lines] = news.slice(news.indexOf('## ') + 3).split(/^## /m)[0].trim().split('\n').filter(Boolean)
+const fresh = `<!--new--><h2>${version.includes('on its way') ? 'On its way in' : 'New in'} ${version.split(' ')[0]}</h2>
+${marked.parse(lines.slice(0, 4).join('\n')).trim()}
+<p><a href="news/">Every version and what it added</a></p><!--/new-->`
+writeFileSync(first, readFileSync(first, 'utf8')
+  .replace(/<!--new-->[\s\S]*<!--\/new-->/, () => fresh)
+  .replace(/<!--menu-->[\s\S]*<!--\/menu-->/, () => `<!--menu-->${menu('')}<!--/menu-->`)
+  .replace(/<footer[\s\S]*<\/footer>/, () => foot('./')))
