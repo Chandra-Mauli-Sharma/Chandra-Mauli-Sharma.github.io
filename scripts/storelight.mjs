@@ -53,9 +53,7 @@ ${part('MCP for AI tools')}
 
 ## Where it is listed
 
-You can also find it in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=Chandra-Mauli-Sharma/storelight&version=latest) and on [Serverdex](https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight).
-
-<a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a>`,
+You can also find it in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=Chandra-Mauli-Sharma/storelight&version=latest), on [Serverdex](https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight) and on [mcprush](https://mcprush.com/chandra-mauli-sharma/storelight-mcp).`,
   },
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
@@ -229,6 +227,25 @@ Delete the app, or on Windows use Settings, Apps. Your connections and queries a
 }
 /** The parts of a long page, as links. */
 const contents = (body) => `<nav class="contents" aria-label="On this page">${body.split('\n').filter((l) => /^##+ /.test(l)).map((l) => { const name = l.replace(/^#+ /, ''); return `<a${l.startsWith('### ') ? ' class="sub"' : ''} href="#${slug(name)}">${name}</a>` }).join('')}</nav>\n`
+const repository = 'https://github.com/Chandra-Mauli-Sharma/storelight'
+/** The foot of every page. `to` leads from the page to the first one. */
+const foot = (to) => {
+  const columns = {
+    Storelight: [['Download', `${to}download/`], ['What’s new', `${to}news/`], ['Databases', `${to}databases/`], ['MCP server', `${to}mcp/`], ['Compare', `${to}compare/`]],
+    Help: [['Guide', `${to}guide/`], ['Set up Ask AI', `${to}guide/#ask-ai`], ['Shortcuts', `${to}guide/#shortcuts`], ['Limits', `${to}guide/#limits`], ['Report a problem', `${repository}/issues/new/choose`]],
+    'Your data': [['How it is protected', `${to}guide/#how-it-protects-your-data`], ['Where it is kept', `${to}guide/#where-your-data-is`], ['Report a safety problem', `${repository}/security/policy`]],
+    'Open source': [['GitHub', repository], ['npm', 'https://www.npmjs.com/package/storelight'], ['Releases', `${repository}/releases`], ['Contribute', `${repository}/blob/main/CONTRIBUTING.md`], ['MIT License', `${repository}/blob/main/LICENSE`]],
+  }
+  return `<footer class="foot"><div>
+<div class="foot-top">
+<div class="foot-about"><a class="foot-name" href="${to}"><img src="${to}icon.svg" alt="" width="40" height="40">Storelight</a>
+<p>One free app for all your databases, on macOS, Windows and Linux.</p>
+<a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
+${Object.entries(columns).map(([name, links]) => `<div><h2>${name}</h2><ul>${links.map(([text, url]) => `<li><a href="${url}">${text}</a></li>`).join('')}</ul></div>`).join('\n')}
+</div>
+<div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>
+</div></footer>`
+}
 const names = { guide: 'Guide', databases: 'Databases', mcp: 'MCP', compare: 'Compare', news: 'What’s new', download: 'Download' }
 for (const [path, page] of Object.entries(pages)) {
   const url = `${base}${path}/`
@@ -251,6 +268,7 @@ for (const [path, page] of Object.entries(pages)) {
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data)}</script>
 <link rel="stylesheet" href="../page.css">
+<link rel="stylesheet" href="../foot.css">
 </head>
 <body>
 <header>
@@ -263,7 +281,7 @@ ${path === 'download' ? '' : `<h2>Install Storelight</h2>
 <pre><code>npx storelight@latest</code></pre>
 <p>Needs Node.js 20.6 or later. Without it, <a href="../download/">download the app</a>.</p>`}${path === 'guide' ? '</div>' : ''}
 </main>
-<footer><div><a href="../">Storelight</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a><a href="https://www.npmjs.com/package/storelight">npm</a><a href="/">Chandra Mauli Sharma</a></div></footer>
+${foot('../')}
 </body>
 </html>
 `)
@@ -273,3 +291,6 @@ writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${['https://chandra-mauli-sharma.github.io/', base, ...Object.keys(pages).map((p) => `${base}${p}/`)].map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
 `)
+
+const first = 'public/storelight/index.html'
+writeFileSync(first, readFileSync(first, 'utf8').replace(/<footer[\s\S]*<\/footer>/, () => foot('./')))

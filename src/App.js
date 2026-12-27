@@ -15,6 +15,12 @@ const SOCIALS = [
   { href: 'https://twitter.com/Chandra65827611', img: twitter, alt: 'Twitter' },
 ];
 
+const FOOTER = [
+  { h: 'This page', links: [['About', '#about'], ['Experience', '#experience'], ['Skills', '#skills'], ['Work', '#work']] },
+  { h: 'Projects', links: [['Storelight', '/storelight/'], ['Storelight MCP server', '/storelight/mcp/'], ['EdgeLM', '/EdgeLM/']] },
+  { h: 'Contact', links: [['Email', 'mailto:chandramaulisharma26@gmail.com'], ...SOCIALS.map(({ alt, href }) => [alt, href])] },
+];
+
 const STATS = [
   { n: 'SDE 1', label: 'backend engineer @ Purplle.com' },
   { n: '1', label: 'app live on Google Play' },
@@ -306,12 +312,22 @@ function App() {
 
       <footer className="footer">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} Chandra Mauli Sharma</span>
-          <span className="flinks">
-            <a href="#work">Work</a>
-            <a href="#skills">Skills</a>
-            <a href="mailto:chandramaulisharma26@gmail.com">Contact</a>
-          </span>
+          <div className="fgrid">
+            <div>
+              <a className="fname" href="#top">Chandra Mauli Sharma</a>
+              <p>Backend engineer who also makes Android apps, games and developer tools.</p>
+            </div>
+            {FOOTER.map(({ h, links }) => (
+              <div key={h}>
+                <h3>{h}</h3>
+                <ul>{links.map(([text, url]) => <li key={text}><a href={url}>{text}</a></li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <div className="fend">
+            <span>© {new Date().getFullYear()} Chandra Mauli Sharma</span>
+            <a href="#top">Back to top</a>
+          </div>
         </div>
       </footer>
     </div>

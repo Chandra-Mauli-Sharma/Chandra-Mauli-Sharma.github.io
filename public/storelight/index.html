@@ -98,10 +98,6 @@ pre{background:#eaeff0;border-radius:14px;padding:20px 22px;overflow-x:auto;font
 .end section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
 .end .run{background:var(--deep);color:#f1fbf8;margin:0}
 .end p{margin-top:12px;max-width:32em}
-footer{background:var(--deep);color:#a9d0c8;font-size:15px}
-footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:26px}
-footer span{margin-right:auto}
-footer a{padding-block:8px}
 @media(max-width:820px){
   .hero,.pair,.pair.flip,.end section{grid-template-columns:minmax(0,1fr)}
   .pair.flip>div{order:0}
@@ -117,6 +113,7 @@ footer a{padding-block:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="foot.css">
 </head>
 <body>
 <div class="top">
@@ -253,7 +250,18 @@ footer a{padding-block:8px}
   <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
 </section></div>
 
-<footer><div class="in"><span>Made by <a href="/">Chandra Mauli Sharma</a></span><a href="guide/">Guide</a><a href="mcp/">MCP server</a><a href="compare/">Compare</a><a href="news/">What’s new</a><a href="databases/">MongoDB, Redis and SQL</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a><a href="https://www.npmjs.com/package/@cmsdev/storelight">npm</a><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a><a href="/EdgeLM/">EdgeLM</a></div></footer>
+<footer class="foot"><div>
+<div class="foot-top">
+<div class="foot-about"><a class="foot-name" href="./"><img src="./icon.svg" alt="" width="40" height="40">Storelight</a>
+<p>One free app for all your databases, on macOS, Windows and Linux.</p>
+<a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
+<div><h2>Storelight</h2><ul><li><a href="./download/">Download</a></li><li><a href="./news/">What’s new</a></li><li><a href="./databases/">Databases</a></li><li><a href="./mcp/">MCP server</a></li><li><a href="./compare/">Compare</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="./guide/">Guide</a></li><li><a href="./guide/#ask-ai">Set up Ask AI</a></li><li><a href="./guide/#shortcuts">Shortcuts</a></li><li><a href="./guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
+<div><h2>Your data</h2><ul><li><a href="./guide/#how-it-protects-your-data">How it is protected</a></li><li><a href="./guide/#where-your-data-is">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
+<div><h2>Open source</h2><ul><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a></li><li><a href="https://www.npmjs.com/package/storelight">npm</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases">Releases</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a></li></ul></div>
+</div>
+<div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>
+</div></footer>
 <script>
 for (const button of document.querySelectorAll('.run button')) {
   button.addEventListener('click', async () => {
