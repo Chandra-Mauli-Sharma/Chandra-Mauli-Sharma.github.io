@@ -57,11 +57,15 @@ main .next h2{margin:0;font-size:27px}
   .contents a{padding-block:4px}
   .contents .sub{padding-left:14px}
 }
+@media(max-width:1020px){header>nav a[href="../compare/"]:not([aria-current]){display:none}}
+@media(max-width:950px){
+  body>header>nav{column-gap:18px}
+  header>nav .name{flex:1 0 calc(100% - 120px);font-size:20px}
+  header>nav a{order:2}header>nav :is(.name,.try){order:1}header>nav .try{font-size:16px}
+}
 @media(max-width:560px){
   body>header>nav{gap:0 14px;padding-top:12px}
   header>nav a{font-size:15px}
-  header>nav .name{flex:1 0 calc(100% - 120px);font-size:20px}
-  header>nav a{order:2}header>nav :is(.name,.try){order:1}header>nav .try{font-size:16px}
   header>nav a:is([href="../compare/"],[href="../features/"]):not([aria-current]){display:none}
   .contents{grid-template-columns:1fr 1fr;font-size:15.5px}
   .search{grid-column:1/-1}

@@ -120,7 +120,7 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   .hero,.pair,.pair.flip,.end section{grid-template-columns:minmax(0,1fr)}
   .pair.flip>div{order:0}
   .safe dl,.why dl{grid-template-columns:minmax(0,1fr);gap:26px}
-  nav{gap:6px 20px}nav a:is([href="features/"],[href="databases/"],[href="mcp/"],[href="compare/"]){display:none}
+  nav{gap:6px 20px}nav a:is([href="features/"],[href="databases/"],[href="mcp/"],[href="teams/"],[href="compare/"]){display:none}
 }
 @media(max-width:560px){
   body{font-size:16px}
@@ -140,7 +140,7 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   <div class="in">
     <nav>
       <a class="name" href="#top"><img src="icon.svg" alt="" width="40" height="40">Storelight</a>
-      <!--menu--><a href="features/">Features</a><a href="databases/">Databases</a><a href="mcp/">MCP</a><a href="compare/">Compare</a><a href="guide/">Guide</a><a href="download/">Download</a><a href="try/" class="try">Try it</a><!--/menu-->
+      <!--menu--><a href="features/">Features</a><a href="databases/">Databases</a><a href="mcp/">MCP</a><a href="teams/">Teams</a><a href="compare/">Compare</a><a href="guide/">Guide</a><a href="download/">Download</a><a href="try/" class="try">Try it</a><!--/menu-->
     </nav>
     <header class="hero" id="top">
       <h1>Let AI work with your database, <span>without giving it the keys.</span></h1>
@@ -173,7 +173,7 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
     <img class="shot" src="img/approve.webp" width="1800" height="1066" loading="lazy" alt="Claude Code asks to change three orders. Storelight shows its reason, the UPDATE statement, and the three rows with the old status crossed out beside the new one">
   </div>
   <dl>
-    <div><dt>Free, also at work</dt><dd>MIT licensed, with no account to make and no paid edition. The code is <a href="https://github.com/Chandra-Mauli-Sharma/storelight">on GitHub</a>.</dd></div>
+    <div><dt>Free, also at work</dt><dd>MIT licensed, with no account to make and no paid edition. The code is <a href="https://github.com/Chandra-Mauli-Sharma/storelight">on GitHub</a>. <a href="teams/">Run it on a server</a> to share databases with your team.</dd></div>
     <div><dt>One app for all of them</dt><dd>SQL databases, documents, keys and search indexes. Join a MySQL table with a MongoDB collection in one query.</dd></div>
     <div><dt>More than a query window</dt><dd>Dashboards across your databases, notebooks, scheduled queries and alerts are built in.</dd></div>
   </dl>
@@ -251,12 +251,12 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   </table></div>
 </section></div>
 
-<div class="in"><section class="fresh"><!--new--><h2>New in 1.66</h2>
+<div class="in"><section class="fresh"><!--new--><h2>New in 1.68</h2>
 <ul>
-<li>If you close the prompt of the keychain, Storelight now lets it come up again when a saved password is needed, and you can type the password instead. Until now it showed an error until you restarted the app</li>
-<li>Find databases: lists the database servers that run on this computer or in Docker, and opens one with a click. For a container, the user and password are the ones it was started with</li>
-<li>Copy a small piece of a database: take the newest 500 orders with their customers, products and items into a test database. Every row that they point at comes along, and personal data is replaced</li>
-<li>Where a column comes from: right-click a column of a result to follow it through queries and views to the tables, with every calculation on the way</li>
+<li>Storelight for teams: a server that you run with Docker, which everyone opens in a browser. You add the databases once, and nobody else needs a password. Say for each person who may read, who may change, who has to ask first, and which tables and columns stay hidden</li>
+<li>Changes that need a second person: a change runs once and is taken back, and someone else sees the reason and every row before and after. A yes saves exactly that, or nothing if the data has changed since</li>
+<li>A record of who ran what, why, and who said yes, with a way to take a change back. Queries, dashboards and notebooks are shared by the team. The <a href="docs/TEAMS.md">guide</a> says how to start it</li>
+<li>Forms for people who don&#39;t write SQL: an administrator of a team writes a query with a name such as :city for each value, and others fill it in, also without any right to the database. A form that changes something shows every row before and after first, and can wait for a yes from someone else</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section></div>
 
@@ -308,7 +308,7 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
 <div class="foot-about"><a class="foot-name" href="./"><img src="./icon.svg" alt="" width="40" height="40">Storelight</a>
 <p>One free app for all your databases, on macOS, Windows and Linux.</p>
 <a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
-<div><h2>Storelight</h2><ul><li><a href="./try/">Try it in your browser</a></li><li><a href="./download/">Download</a></li><li><a href="./features/">Features</a></li><li><a href="./databases/">Databases</a></li><li><a href="./mcp/">MCP server</a></li><li><a href="./compare/">Compare</a></li></ul></div>
+<div><h2>Storelight</h2><ul><li><a href="./try/">Try it in your browser</a></li><li><a href="./download/">Download</a></li><li><a href="./features/">Features</a></li><li><a href="./databases/">Databases</a></li><li><a href="./mcp/">MCP server</a></li><li><a href="./teams/">For teams</a></li><li><a href="./compare/">Compare</a></li></ul></div>
 <div><h2>Help</h2><ul><li><a href="./guide/">Guide</a></li><li><a href="./news/">What’s new</a></li><li><a href="./ask-ai/">Ask AI</a></li><li><a href="./guide/#shortcuts">Shortcuts</a></li><li><a href="./guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
 <div><h2>Your data</h2><ul><li><a href="./safety/">How it is protected</a></li><li><a href="./safety/#where-it-is-kept">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
 <div><h2>Open source</h2><ul><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a></li><li><a href="https://www.npmjs.com/package/storelight">npm</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases">Releases</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a></li></ul></div>
