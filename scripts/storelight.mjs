@@ -26,7 +26,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -58,12 +58,12 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server | Oracle | SQLite, DuckDB | ClickHouse | Cassandra, DynamoDB | MongoDB | Elasticsearch, OpenSearch | Redis, Valkey |
+| | MySQL, MariaDB, PostgreSQL, SQL Server | Oracle | SQLite, DuckDB | ClickHouse, BigQuery | Cassandra, DynamoDB | MongoDB | Elasticsearch, OpenSearch | Redis, Valkey |
 |---|---|---|---|---|---|---|---|---|
 | Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | Edit rows or documents | Yes | Yes | Yes | With a query | Yes | Yes | Yes | Yes |
