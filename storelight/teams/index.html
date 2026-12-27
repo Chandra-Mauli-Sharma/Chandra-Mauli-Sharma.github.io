@@ -23,13 +23,15 @@
 <div><h1>One place for your team’s databases</h1><p>Run Storelight on your own server and open it in a browser. Nobody needs a database password, and changes can wait for a yes from a second person.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#start-it">Start it</a><a href="#share-a-database">Share a database</a><a href="#changes-that-need-a-second-person">Changes that need a second person</a><a href="#forms-for-people-who-dont-write-sql">Forms for people who don't write SQL</a><a href="#the-record">The record</a><a href="#put-it-on-the-internet-or-a-network">Put it on the internet or a network</a><a href="#settings">Settings</a><a href="#good-to-know">Good to know</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#start-it">Start it</a><a href="#share-a-database">Share a database</a><a href="#changes-that-need-a-second-person">Changes that need a second person</a><a href="#forms-for-people-who-dont-write-sql">Forms for people who don't write SQL</a><a href="#ai-tools">AI tools</a><a href="#on-a-phone">On a phone</a><a href="#the-record">The record</a><a href="#put-it-on-the-internet-or-a-network">Put it on the internet or a network</a><a href="#settings">Settings</a><a href="#good-to-know">Good to know</a></nav>
 <div class="text"><p><img class="shot" loading="lazy" width="1920" height="734" src="../img/team.webp" alt="A change of one customer that waits for an answer, with the old and new city, and buttons to decline or save it"></p>
 <ul>
 <li><strong>No passwords to pass around.</strong> They stay encrypted on the server and are never sent to a browser.</li>
 <li><strong>You say who may do what.</strong> Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.</li>
 <li><strong>A second person says yes.</strong> They see every row before and after, and a yes saves exactly that.</li>
 <li><strong>Forms for everyone else.</strong> Write a query once, and people who don&#39;t write SQL fill in a form.</li>
+<li><strong>AI tools, each in one person&#39;s name.</strong> Claude or Cursor can never do more than the person whose key it uses.</li>
+<li><strong>It fits on a phone.</strong> Answer a change from wherever you are.</li>
 <li><strong>You can look back.</strong> The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.</li>
 </ul>
 <p>It is free, with the same MIT licence as the app, and there is no limit on people. It runs on your server, and nothing is sent to us.</p>
@@ -85,7 +87,19 @@ docker logs storelight
 <li><strong>Forms that change something</strong> show every row before and after, and save it only then. Tick <em>someone else says yes first</em> to have a second person look at it. Someone without a right to the table sees the first column and what changes, and not the rest of the row.</li>
 <li><strong>A link</strong> opens a form directly, for whoever may use it.</li>
 </ul>
-<h2 id="the-record">The record</h2>
+<h2 id="ai-tools">AI tools</h2>
+<p>Claude, Cursor and other tools that speak MCP can work with the databases of the team, each in the name of one person. They can never do more than that person, and hidden tables and columns stay hidden from them too.</p>
+<ol>
+<li>An administrator ticks <em>People may let their AI tools use it</em> for a connection, under <em>Who may use it</em>. It is off at first.</li>
+<li>Each person chooses <em>Team</em>, <em>You</em>, <em>Connect an AI tool</em>, and gets a key and the command to copy, such as:</li>
+</ol>
+<pre><code>claude mcp add --transport http storelight-team https://db.example.com/mcp --header &quot;Authorization: Bearer sl_…&quot;
+</code></pre>
+<p>A tool reads, or also asks for changes. A person says yes to each change after seeing every row before and after: the person whose tool it is, if they may make changes alone, and otherwise someone else. A tool can fill in forms as well, and makes dashboards and notebooks for the team.</p>
+<p>The record says which tool did what. The rows that a tool reads go to the service behind it, such as Anthropic or OpenAI. A key is shown once, and stops working when it is removed or when the person may no longer sign in.</p>
+<h2 id="on-a-phone">On a phone</h2>
+<p>Open the address of the server in the browser of a phone and sign in. Everything is there: answer a change after seeing every row, fill in a form, look at tables, dashboards and the record. <em>Add to home screen</em> in the browser gives it an icon and a window of its own. A phone outside your network needs the server behind https or a VPN, see below.</p>
+<img class="shot" loading="lazy" height="536" src="../img/phone.webp" width="320" alt="A change on a phone, with the reason, the row before and after, and the buttons Decline and Yes, save it"><h2 id="the-record">The record</h2>
 <p><em>Team</em>, <em>Record</em> lists who ran what, when, why and who said yes. A change of up to 1,000 rows can be undone from there. Administrators see everything, and others see what they did and what they may answer.</p>
 <h2 id="put-it-on-the-internet-or-a-network">Put it on the internet or a network</h2>
 <p>Passwords must not travel unprotected, so put something with https before it, such as Caddy, nginx or a tunnel, and say which address people type:</p>
@@ -130,7 +144,7 @@ docker logs storelight
 <li>Back up the data folder. If you lose the key, the passwords have to be typed again.</li>
 <li>Statements in the record are plain text in the data folder, with passwords in them hidden. The rows that a change touched are encrypted.</li>
 <li>Saved queries, dashboards and notebooks belong to the team. A person only sees those of connections that they may use.</li>
-<li>SQLite and DuckDB files, Ask AI, MCP, schedules, imports and backups are only in the app for now.</li>
+<li>SQLite and DuckDB files, Ask AI, schedules, imports and backups are only in the app for now.</li>
 <li>For someone with hidden columns, <code>SELECT *</code>, diagrams and check-ups are not offered, because they would give the columns away.</li>
 </ul>
 <div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
@@ -141,7 +155,7 @@ docker logs storelight
 <div class="foot-about"><a class="foot-name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>
 <p>One free app for all your databases, on macOS, Windows and Linux.</p>
 <a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
-<div><h2>Storelight</h2><ul><li><a href="../try/">Try it in your browser</a></li><li><a href="../download/">Download</a></li><li><a href="../features/">Features</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../teams/">For teams</a></li><li><a href="../compare/">Compare</a></li></ul></div>
+<div><h2>Storelight</h2><ul><li><a href="../try/">Try it in your browser</a></li><li><a href="../download/">Download</a></li><li><a href="../features/">Features</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../teams/">For teams</a></li><li><a href="../check/">Check pull requests</a></li><li><a href="../compare/">Compare</a></li></ul></div>
 <div><h2>Help</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../news/">What’s new</a></li><li><a href="../ask-ai/">Ask AI</a></li><li><a href="../guide/#shortcuts">Shortcuts</a></li><li><a href="../guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
 <div><h2>Your data</h2><ul><li><a href="../safety/">How it is protected</a></li><li><a href="../safety/#where-it-is-kept">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
 <div><h2>Open source</h2><ul><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a></li><li><a href="https://www.npmjs.com/package/storelight">npm</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases">Releases</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a></li></ul></div>
