@@ -23,7 +23,7 @@
 <div><h1>What you can do with Storelight</h1><p>A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#design-and-compare">Design and compare</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#see-mistakes-before-the-server-does">See mistakes before the server does</a><a href="#know-that-your-data-is-right">Know that your data is right</a><a href="#test-with-real-data-without-the-risk">Test with real data, without the risk</a><a href="#know-where-a-number-comes-from">Know where a number comes from</a><a href="#share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#design-and-compare">Design and compare</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
 <div class="text"><p>Everything on this page is in the free app. Most of it also works on the <a href="../try/">page where you can try it</a>.</p>
 <h2 id="look-at-your-data">Look at your data</h2>
 <p>Open a table and sort, filter and page through it. Filter from the right-click menu, follow a foreign key to the row it points at, and see a column&#39;s empty, different and most common values without a query.</p>
@@ -50,11 +50,25 @@
 <p>The editor knows your tables, columns and foreign keys. It writes whole joins, offers the values of an enum, and underlines names that do not exist. When a query fails over a typing mistake, one click corrects it and runs it again.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/fix.webp" alt="A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name"></p>
 <ul>
+<li><strong>Vim keys,</strong> if your fingers know them.</li>
 <li><strong>Build by clicking:</strong> choose tables and columns, and watch the SQL being written.</li>
 <li><strong>Snippets and saved queries:</strong> give a query a short name and type it anywhere.</li>
 <li><strong>See before it runs:</strong> a risky statement shows how many rows it would change.</li>
 <li><strong>Ask AI:</strong> have a query written, explained or fixed. <a href="../ask-ai/">How that works</a>.</li>
 </ul>
+<h2 id="see-mistakes-before-the-server-does">See mistakes before the server does</h2>
+<p>Some queries run without an error and still give the wrong answer. Storelight underlines the usual ones while you write, says why, and changes most of them with one click. <em>Review</em> also finds large tables without a fitting index.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/review.webp" alt="A review of a query that says that WHERE undoes the LEFT JOIN, and that nothing is ever unequal to NULL"></p>
+<h2 id="know-that-your-data-is-right">Know that your data is right</h2>
+<p>Say what should always be true of a table, such as that every order has a customer. Storelight suggests checks from the rows you have, counts what breaks them, and looks again on a schedule.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1250" src="../img/checks.webp" alt="Nine checks of an orders table. Two fail: one order has no customer, and two have no email address"></p>
+<h2 id="test-with-real-data-without-the-risk">Test with real data, without the risk</h2>
+<p>Copy a small piece of a database, such as the newest 500 orders, into a test database. Their customers, products and items come along, so nothing points nowhere, and names and email addresses can be replaced with made-up ones.</p>
+<h2 id="know-where-a-number-comes-from">Know where a number comes from</h2>
+<p>Right-click a column of a result to follow it through queries and views down to the tables, with every calculation on the way. Right-click a table to see the views, routines, dashboards and schedules that use it, before you change it.</p>
+<h2 id="share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</h2>
+<p>One switch covers names, email addresses, phone numbers and the like, everywhere in the app. Exports and copied tables can get made-up values in their place.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/veil.webp" alt="The customers table with names and email addresses covered, and cities and dates still shown"></p>
 <h2 id="turn-results-into-something-to-show">Turn results into something to show</h2>
 <p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/chart.webp" alt="A query for sales by month and category, with its result as a line chart"></p>
 <ul>
