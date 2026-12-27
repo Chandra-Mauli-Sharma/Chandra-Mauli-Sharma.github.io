@@ -49,7 +49,11 @@ One MCP server covers all your connections, whatever kind of database they are. 
 
 ## The tools and their limits
 
-${part('MCP for AI tools')}`,
+${part('MCP for AI tools')}
+
+## Where it is listed
+
+You can also find it in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=Chandra-Mauli-Sharma/storelight&version=latest) and on [Serverdex](https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight).`,
   },
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
