@@ -19,11 +19,12 @@
 </head>
 <body>
 <header>
-<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../guide/">Guide</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../compare/" aria-current="page">Compare</a><a href="../news/">What’s new</a><a href="../download/">Download</a></nav>
+<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../compare/" aria-current="page">Compare</a><a href="../guide/">Guide</a><a href="../download/">Download</a><a href="../try/" class="try">Try it</a></nav>
 <div><h1>How Storelight compares</h1><p>A free database client beside TablePlus, DBeaver, DataGrip and Beekeeper Studio: prices, licences, databases, MCP, and when another one suits you better.</p></div>
 </header>
-<main>
-<p>Checked on 26 December 2026, on the pages linked below. Prices leave out tax.</p>
+<main class="long">
+<nav class="contents" aria-label="On this page"><a href="#why-storelight">Why Storelight</a><a href="#when-another-one-suits-you-better">When another one suits you better</a></nav>
+<div class="text"><p>Checked on 26 December 2026, on the pages linked below. Prices leave out tax.</p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -77,7 +78,7 @@
 </tr>
 <tr>
 <td><strong>BigQuery</strong></td>
-<td>No</td>
+<td>Yes, since December 2026</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -88,29 +89,30 @@
 <h2 id="why-storelight">Why Storelight</h2>
 <ul>
 <li><strong>AI asks first.</strong> An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.</li>
+<li><strong>You can try it now.</strong> <a href="../try/">Open it in your browser</a> with a sample shop. Nothing to install and no account.</li>
 <li><strong>One app, and all of it free.</strong> SQL databases, MongoDB, Redis, Cassandra, DynamoDB and Elasticsearch, with dashboards, notebooks, schedules and comparing included.</li>
 <li><strong>Databases together.</strong> Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.</li>
 </ul>
+<p><img class="shot" loading="lazy" width="1800" height="1066" src="../img/approve.webp" alt="Storelight shows the change that an AI tool wants to make, with the old values beside the new ones"></p>
 <h2 id="when-another-one-suits-you-better">When another one suits you better</h2>
 <ul>
-<li><strong>You use BigQuery or Snowflake.</strong> Storelight cannot open them. DBeaver and DataGrip can.</li>
+<li><strong>You live in BigQuery or Snowflake.</strong> Storelight opens both, but that is new and not yet tested against the real services. DBeaver and DataGrip have done it for years.</li>
 <li><strong>You write SQL in an IDE all day.</strong> DataGrip comes from the makers of IntelliJ, and its editor does more for long scripts.</li>
 <li><strong>You want an app that starts at once and runs on an iPhone.</strong> TablePlus is built for each system, and has an app for iOS.</li>
 <li><strong>You need years behind it.</strong> Storelight is new and made by one person. The others are older, sign their apps, and have companies that answer support mail.</li>
 </ul>
 <p>You can try it without giving anything up: <a href="../download/">install it</a>, and <em>Bring over connections</em> adds the ones you have in DBeaver, TablePlus and DataGrip. Passwords stay where they are.</p>
-<h2>Install Storelight</h2>
-<pre><code>npx storelight@latest</code></pre>
-<p>Needs Node.js 20.6 or later. Without it, <a href="../download/">download the app</a>.</p>
+<div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
+<p class="onward"><a href="../features/">See what it can do</a></p></div></div>
 </main>
 <footer class="foot"><div>
 <div class="foot-top">
 <div class="foot-about"><a class="foot-name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>
 <p>One free app for all your databases, on macOS, Windows and Linux.</p>
 <a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
-<div><h2>Storelight</h2><ul><li><a href="../download/">Download</a></li><li><a href="../news/">What’s new</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../compare/">Compare</a></li></ul></div>
-<div><h2>Help</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/#ask-ai">Set up Ask AI</a></li><li><a href="../guide/#shortcuts">Shortcuts</a></li><li><a href="../guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
-<div><h2>Your data</h2><ul><li><a href="../guide/#how-it-protects-your-data">How it is protected</a></li><li><a href="../guide/#where-your-data-is">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
+<div><h2>Storelight</h2><ul><li><a href="../try/">Try it in your browser</a></li><li><a href="../download/">Download</a></li><li><a href="../features/">Features</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../compare/">Compare</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../news/">What’s new</a></li><li><a href="../ask-ai/">Ask AI</a></li><li><a href="../guide/#shortcuts">Shortcuts</a></li><li><a href="../guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
+<div><h2>Your data</h2><ul><li><a href="../safety/">How it is protected</a></li><li><a href="../safety/#where-it-is-kept">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
 <div><h2>Open source</h2><ul><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a></li><li><a href="https://www.npmjs.com/package/storelight">npm</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases">Releases</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a></li></ul></div>
 </div>
 <div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>

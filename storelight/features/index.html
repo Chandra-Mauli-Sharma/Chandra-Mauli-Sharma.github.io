@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features of Storelight, a free client for SQL and NoSQL databases</title>
+<meta name="description" content="A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.">
+<link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/features/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<meta property="og:title" content="What you can do with Storelight">
+<meta property="og:description" content="A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/features/">
+<meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Storelight","item":"https://chandra-mauli-sharma.github.io/storelight/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://chandra-mauli-sharma.github.io/storelight/features/"}]}</script>
+<link rel="stylesheet" href="../page.css">
+<link rel="stylesheet" href="../foot.css">
+</head>
+<body>
+<header>
+<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../features/" aria-current="page">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../download/">Download</a><a href="../try/" class="try">Try it</a></nav>
+<div><h1>What you can do with Storelight</h1><p>A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.</p></div>
+</header>
+<main class="long">
+<nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#design-and-compare">Design and compare</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
+<div class="text"><p>Everything on this page is in the free app. Most of it also works on the <a href="../try/">page where you can try it</a>.</p>
+<h2 id="look-at-your-data">Look at your data</h2>
+<p>Open a table and sort, filter and page through it. Filter from the right-click menu, follow a foreign key to the row it points at, and see a column&#39;s empty, different and most common values without a query.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/summary.webp" alt="The customers table, with a summary of the city column beside it: 120 rows, none empty, and how many customers each city has"></p>
+<ul>
+<li><strong>See rows your way:</strong> as a table, as cards, side by side to compare a few of them, or as JSON, YAML and other text.</li>
+<li><strong>Read any value:</strong> the value panel shows long texts, JSON and pictures, and says what a time in a number, a UUID or a token means.</li>
+<li><strong>Keep columns in sight</strong> at the left while the others scroll.</li>
+</ul>
+<h2 id="find-a-value-anywhere">Find a value anywhere</h2>
+<p>You have an email address or an order number, and don&#39;t know which table it is in. <em>Find</em> looks through every column of every table.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/find.webp" alt="A search for Tanaka in the whole database, with the two columns it is in and how many rows match"></p>
+<h2 id="change-rows-without-surprises">Change rows without surprises</h2>
+<p>Edit in the table or in a form. Nothing is saved until you have seen the exact SQL. If someone else changed the row in the meantime, nothing is saved and you are told.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/save.webp" alt="One edited city, and the UPDATE statement that will be saved, which also checks that the old value is still there"></p>
+<ul>
+<li><strong>Take it back:</strong> undo puts rows back after saving, and also after an UPDATE or DELETE that you ran yourself.</li>
+<li><strong>All or nothing:</strong> changes that you save together are saved together, or not at all, where the database can do that.</li>
+</ul>
+<h2 id="copy-it-to-where-you-need-it">Copy it to where you need it</h2>
+<p>Copy cells into a spreadsheet and they arrive as a real table. Or choose one of 19 formats and see the result before you copy: CSV, Markdown, JSON, YAML, SQL inserts, updates and deletes, Python, JavaScript, PHP and more.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/copy.webp" alt="The Copy as window with its list of formats, showing 120 customers as a text table"></p>
+<h2 id="write-queries-faster">Write queries faster</h2>
+<p>The editor knows your tables, columns and foreign keys. It writes whole joins, offers the values of an enum, and underlines names that do not exist. When a query fails over a typing mistake, one click corrects it and runs it again.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/fix.webp" alt="A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name"></p>
+<ul>
+<li><strong>Build by clicking:</strong> choose tables and columns, and watch the SQL being written.</li>
+<li><strong>Snippets and saved queries:</strong> give a query a short name and type it anywhere.</li>
+<li><strong>See before it runs:</strong> a risky statement shows how many rows it would change.</li>
+<li><strong>Ask AI:</strong> have a query written, explained or fixed. <a href="../ask-ai/">How that works</a>.</li>
+</ul>
+<h2 id="turn-results-into-something-to-show">Turn results into something to show</h2>
+<p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/chart.webp" alt="A query for sales by month and category, with its result as a line chart"></p>
+<ul>
+<li><strong>Charts, maps and pivot tables</strong> from any result.</li>
+<li><strong>Dashboards</strong> with cards from all your databases, filters, and alerts when a number crosses a limit.</li>
+<li><strong>Notebooks</strong> that keep text, queries and results on one page.</li>
+<li><strong>Schedules</strong> that run a query every morning and save its rows as Excel or CSV.</li>
+</ul>
+<h2 id="design-and-compare">Design and compare</h2>
+<p>Create and change tables, draw a whole database with its keys, and compare staging with production to get the SQL that makes them alike.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/diagram.webp" alt="A diagram of six tables and the keys that link them"></p>
+<ul>
+<li><strong>Compare rows</strong> of two tables to see which are missing, extra or different.</li>
+<li><strong>Copy tables</strong> between databases, even from MySQL to SQLite.</li>
+<li><strong>Join different databases:</strong> put a MySQL table and a MongoDB collection into one query.</li>
+</ul>
+<h2 id="fill-a-table-with-test-data">Fill a table with test data</h2>
+<p>Storelight reads the names, types and links of the columns, and suggests believable names, prices and dates. You see examples before anything is added.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/testdata.webp" alt="The window that fills the customers table, with a kind of value and two examples for each column"></p>
+<h2 id="look-after-a-server">Look after a server</h2>
+<p>The check-up reads what the server knows about its tables and finds missing keys, missing and duplicate indexes, and columns that run out of numbers. It writes the SQL, and you decide.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/checkup.webp" alt="A check-up of the sample shop that found one foreign key without an index, with a button that shows the SQL"></p>
+<ul>
+<li><strong>Server activity:</strong> see what runs and who waits for whom, and stop a query.</li>
+<li><strong>Back up and restore</strong> a whole database.</li>
+<li><strong>Users and rights:</strong> create users and choose what each may do.</li>
+</ul>
+<p>Not every database can do all of this. <a href="../databases/#what-works-where">What works where</a> has the table, and the <a href="../guide/">guide</a> has the details.</p>
+<div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
+<p class="onward"><a href="../databases/">See what works with your database</a></p></div></div>
+</main>
+<footer class="foot"><div>
+<div class="foot-top">
+<div class="foot-about"><a class="foot-name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>
+<p>One free app for all your databases, on macOS, Windows and Linux.</p>
+<a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
+<div><h2>Storelight</h2><ul><li><a href="../try/">Try it in your browser</a></li><li><a href="../download/">Download</a></li><li><a href="../features/">Features</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../compare/">Compare</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../news/">What’s new</a></li><li><a href="../ask-ai/">Ask AI</a></li><li><a href="../guide/#shortcuts">Shortcuts</a></li><li><a href="../guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
+<div><h2>Your data</h2><ul><li><a href="../safety/">How it is protected</a></li><li><a href="../safety/#where-it-is-kept">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
+<div><h2>Open source</h2><ul><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a></li><li><a href="https://www.npmjs.com/package/storelight">npm</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases">Releases</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a></li></ul></div>
+</div>
+<div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>
+</div></footer>
+</body>
+</html>
