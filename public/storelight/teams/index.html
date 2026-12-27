@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A self-hosted database client for teams, with approval of changes | Storelight</title>
+<meta name="description" content="Run Storelight on your own server and open it in a browser. Nobody needs a database password, and changes can wait for a yes from a second person.">
+<link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/teams/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<meta property="og:title" content="One place for your team’s databases">
+<meta property="og:description" content="Run Storelight on your own server and open it in a browser. Nobody needs a database password, and changes can wait for a yes from a second person.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/teams/">
+<meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Storelight","item":"https://chandra-mauli-sharma.github.io/storelight/"},{"@type":"ListItem","position":2,"name":"Teams","item":"https://chandra-mauli-sharma.github.io/storelight/teams/"}]}</script>
+<link rel="stylesheet" href="../page.css">
+<link rel="stylesheet" href="../foot.css">
+</head>
+<body>
+<header>
+<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../teams/" aria-current="page">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../download/">Download</a><a href="../try/" class="try">Try it</a></nav>
+<div><h1>One place for your team’s databases</h1><p>Run Storelight on your own server and open it in a browser. Nobody needs a database password, and changes can wait for a yes from a second person.</p></div>
+</header>
+<main class="long">
+<nav class="contents" aria-label="On this page"><a href="#start-it">Start it</a><a href="#share-a-database">Share a database</a><a href="#changes-that-need-a-second-person">Changes that need a second person</a><a href="#the-record">The record</a><a href="#put-it-on-the-internet-or-a-network">Put it on the internet or a network</a><a href="#settings">Settings</a><a href="#good-to-know">Good to know</a></nav>
+<div class="text"><p><img class="shot" loading="lazy" width="1920" height="734" src="../img/team.webp" alt="A change of one customer that waits for an answer, with the old and new city, and buttons to decline or save it"></p>
+<ul>
+<li><strong>No passwords to pass around.</strong> They stay encrypted on the server and are never sent to a browser.</li>
+<li><strong>You say who may do what.</strong> Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.</li>
+<li><strong>A second person says yes.</strong> They see every row before and after, and a yes saves exactly that.</li>
+<li><strong>You can look back.</strong> The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.</li>
+</ul>
+<p>It is free, with the same MIT licence as the app, and there is no limit on people. It runs on your server, and nothing is sent to us.</p>
+<h2 id="start-it">Start it</h2>
+<pre><code>docker run -d --name storelight -p 127.0.0.1:8420:8420 -v storelight:/data --restart unless-stopped ghcr.io/chandra-mauli-sharma/storelight
+docker logs storelight
+</code></pre>
+<p>The log shows a link. Open it to choose the password of the first administrator, then sign in as <code>admin@localhost</code>. It works once, within 7 days. There is a <a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/compose.yml">compose.yml</a> too.</p>
+<p>A database on the same computer is not at <code>127.0.0.1</code> for a container. Use <code>host.docker.internal</code>, and on Linux also add <code>--add-host host.docker.internal:host-gateway</code> to the command.</p>
+<p>Without Docker, it runs on Node.js 22 or newer: <code>npm ci &amp;&amp; npm run build:server &amp;&amp; node out/server/start.mjs</code>.</p>
+<h2 id="share-a-database">Share a database</h2>
+<p><img class="shot" loading="lazy" width="1920" height="1214" src="../img/access.webp" alt="A window with three people and what each may do with the database Shop, and the column email hidden from one of them"></p>
+<ol>
+<li>Choose <em>Add a connection</em>, and fill in the server as in the app. The password is encrypted on the server and never sent to a browser.</li>
+<li>Choose <em>Team</em>, <em>People</em>, <em>Invite someone</em>. You get a link to send. Nothing is emailed.</li>
+<li>In <em>Connections</em>, choose <em>Who may use it</em>:</li>
+</ol>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Reads</th>
+<th>Runs a change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Read</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Read, and ask for changes</td>
+<td>yes</td>
+<td>after someone else says yes</td>
+</tr>
+<tr>
+<td>Read and change</td>
+<td>yes</td>
+<td>at once</td>
+</tr>
+</tbody></table></div>
+<p><em>Says yes to others</em> lets a person answer changes. Nobody can answer their own. <em>Hide some</em> keeps tables and columns from a person, also in queries, exports and the record.</p>
+<p>Give Storelight a database user that can do no more than the team needs. The rules here come on top of the rights of that user, and not in place of them.</p>
+<h2 id="changes-that-need-a-second-person">Changes that need a second person</h2>
+<p>Someone runs an <code>UPDATE</code>, <code>INSERT</code>, <code>DELETE</code> or <code>MERGE</code> as always, and Storelight asks why. The change then runs once and is taken back, so that the person who answers sees every row before and after, also in tables that foreign keys and triggers reach. A yes saves exactly that. If the data has changed in the meantime, nothing is saved and the new outcome is shown.</p>
+<p>A change of a table itself, such as <code>ALTER TABLE</code>, cannot be tried first. It runs when someone says yes.</p>
+<h2 id="the-record">The record</h2>
+<p><em>Team</em>, <em>Record</em> lists who ran what, when, why and who said yes. A change of up to 1,000 rows can be undone from there. Administrators see everything, and others see what they did and what they may answer.</p>
+<h2 id="put-it-on-the-internet-or-a-network">Put it on the internet or a network</h2>
+<p>Passwords must not travel unprotected, so put something with https before it, such as Caddy, nginx or a tunnel, and say which address people type:</p>
+<pre><code>docker run -d -e STORELIGHT_URL=https://db.example.com …
+</code></pre>
+<p>With Caddy, this is the whole configuration:</p>
+<pre><code>db.example.com {
+  reverse_proxy 127.0.0.1:8420
+}
+</code></pre>
+<h2 id="settings">Settings</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>STORELIGHT_URL</code></td>
+<td>The address that people type. Needed behind a proxy</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_KEY</code></td>
+<td>Encrypts the passwords. Without it, a key is made and kept in the data folder, next to what it protects</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_RESET</code></td>
+<td>An email address. A new link for that person is shown in the log at the start, for an administrator who forgot the password. Remove it afterwards</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_DATA</code></td>
+<td>The folder for everything it keeps. <code>/data</code> in the image</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_HOST</code>, <code>STORELIGHT_PORT</code></td>
+<td>Where it listens</td>
+</tr>
+</tbody></table></div>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Back up the data folder. If you lose the key, the passwords have to be typed again.</li>
+<li>Statements in the record are plain text in the data folder, with passwords in them hidden. The rows that a change touched are encrypted.</li>
+<li>Saved queries, dashboards and notebooks belong to the team. A person only sees those of connections that they may use.</li>
+<li>SQLite and DuckDB files, Ask AI, MCP, schedules, imports and backups are only in the app for now.</li>
+<li>For someone with hidden columns, <code>SELECT *</code>, diagrams and check-ups are not offered, because they would give the columns away.</li>
+</ul>
+<div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
+<p class="onward"><a href="../safety/">See how your data is protected</a></p></div></div>
+</main>
+<footer class="foot"><div>
+<div class="foot-top">
+<div class="foot-about"><a class="foot-name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>
+<p>One free app for all your databases, on macOS, Windows and Linux.</p>
+<a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
+<div><h2>Storelight</h2><ul><li><a href="../try/">Try it in your browser</a></li><li><a href="../download/">Download</a></li><li><a href="../features/">Features</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../teams/">For teams</a></li><li><a href="../compare/">Compare</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../news/">What’s new</a></li><li><a href="../ask-ai/">Ask AI</a></li><li><a href="../guide/#shortcuts">Shortcuts</a></li><li><a href="../guide/#limits">Limits</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Report a problem</a></li></ul></div>
+<div><h2>Your data</h2><ul><li><a href="../safety/">How it is protected</a></li><li><a href="../safety/#where-it-is-kept">Where it is kept</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/security/policy">Report a safety problem</a></li></ul></div>
+<div><h2>Open source</h2><ul><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight">GitHub</a></li><li><a href="https://www.npmjs.com/package/storelight">npm</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases">Releases</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/LICENSE">MIT License</a></li></ul></div>
+</div>
+<div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>
+</div></footer>
+</body>
+</html>

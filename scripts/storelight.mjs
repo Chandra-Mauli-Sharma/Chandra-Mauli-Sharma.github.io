@@ -6,6 +6,9 @@ import { marked } from 'marked'
 
 const base = 'https://chandra-mauli-sharma.github.io/storelight/'
 const guide = readFileSync(join(process.argv[2], 'docs/GUIDE.md'), 'utf8')
+const teams = readFileSync(join(process.argv[2], 'docs/TEAMS.md'), 'utf8')
+/** One part of the guide for teams, whose links lead into the repository. */
+const team = (name) => { const found = teams.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim().replaceAll('](../', '](https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/') }
 /** The newest version that people can install, when the repository is ahead of it. */
 const released = process.argv[3]?.replace(/\.0$/, '')
 let ahead = Boolean(released)
@@ -430,6 +433,49 @@ ${part('Ask AI')}
 
 Do you already use Claude, Cursor or another AI tool? Then you may not need a key at all: [connect it to Storelight](../mcp/).`,
   },
+  teams: {
+    title: 'A self-hosted database client for teams, with approval of changes | Storelight',
+    heading: 'One place for your team’s databases',
+    about: 'Run Storelight on your own server and open it in a browser. Nobody needs a database password, and changes can wait for a yes from a second person.',
+    body: `![A change of one customer that waits for an answer, with the old and new city, and buttons to decline or save it](../img/team.webp)
+
+- **No passwords to pass around.** They stay encrypted on the server and are never sent to a browser.
+- **You say who may do what.** Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.
+- **A second person says yes.** They see every row before and after, and a yes saves exactly that.
+- **You can look back.** The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.
+
+It is free, with the same MIT licence as the app, and there is no limit on people. It runs on your server, and nothing is sent to us.
+
+## Start it
+
+${team('Start it')}
+
+## Share a database
+
+![A window with three people and what each may do with the database Shop, and the column email hidden from one of them](../img/access.webp)
+
+${team('Share a database')}
+
+## Changes that need a second person
+
+${team('Changes that need a second person')}
+
+## The record
+
+${team('The record')}
+
+## Put it on the internet or a network
+
+${team('Put it on the internet or a network')}
+
+## Settings
+
+${team('Settings')}
+
+## Good to know
+
+${team('Good to know')}`,
+  },
   safety: {
     title: 'How Storelight protects your data and your passwords',
     heading: 'Careful with your data',
@@ -544,7 +590,7 @@ const repository = 'https://github.com/Chandra-Mauli-Sharma/storelight'
 /** The foot of every page. `to` leads from the page to the first one. */
 const foot = (to) => {
   const columns = {
-    Storelight: [['Try it in your browser', `${to}try/`], ['Download', `${to}download/`], ['Features', `${to}features/`], ['Databases', `${to}databases/`], ['MCP server', `${to}mcp/`], ['Compare', `${to}compare/`]],
+    Storelight: [['Try it in your browser', `${to}try/`], ['Download', `${to}download/`], ['Features', `${to}features/`], ['Databases', `${to}databases/`], ['MCP server', `${to}mcp/`], ['For teams', `${to}teams/`], ['Compare', `${to}compare/`]],
     Help: [['Guide', `${to}guide/`], ['What’s new', `${to}news/`], ['Ask AI', `${to}ask-ai/`], ['Shortcuts', `${to}guide/#shortcuts`], ['Limits', `${to}guide/#limits`], ['Report a problem', `${repository}/issues/new/choose`]],
     'Your data': [['How it is protected', `${to}safety/`], ['Where it is kept', `${to}safety/#where-it-is-kept`], ['Report a safety problem', `${repository}/security/policy`]],
     'Open source': [['GitHub', repository], ['npm', 'https://www.npmjs.com/package/storelight'], ['Releases', `${repository}/releases`], ['Contribute', `${repository}/blob/main/CONTRIBUTING.md`], ['MIT License', `${repository}/blob/main/LICENSE`]],
@@ -559,11 +605,11 @@ ${Object.entries(columns).map(([name, links]) => `<div><h2>${name}</h2><ul>${lin
 <div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>
 </div></footer>`
 }
-const names = { features: 'Features', databases: 'Databases', mcp: 'MCP', 'ask-ai': 'Ask AI', safety: 'Safety', compare: 'Compare', guide: 'Guide', news: 'What’s new', download: 'Download', try: 'Try it' }
+const names = { features: 'Features', databases: 'Databases', mcp: 'MCP', 'ask-ai': 'Ask AI', safety: 'Safety', teams: 'Teams', compare: 'Compare', guide: 'Guide', news: 'What’s new', download: 'Download', try: 'Try it' }
 /** What the top of every page leads to. The rest is in its foot. */
-const menu = (to, here) => ['features', 'databases', 'mcp', 'compare', 'guide', 'download', 'try'].map((p) => `<a href="${to}${p}/"${p === 'try' ? ' class="try"' : ''}${p === here ? ' aria-current="page"' : ''}>${names[p]}</a>`).join('')
+const menu = (to, here) => ['features', 'databases', 'mcp', 'teams', 'compare', 'guide', 'download', 'try'].map((p) => `<a href="${to}${p}/"${p === 'try' ? ' class="try"' : ''}${p === here ? ' aria-current="page"' : ''}>${names[p]}</a>`).join('')
 /** The one page that goes on well from each. */
-const onward = { features: ['databases', 'See what works with your database'], databases: ['compare', 'Compare it with other clients'], mcp: ['ask-ai', 'Ask AI inside Storelight'], 'ask-ai': ['mcp', 'Use Claude or Cursor instead'], safety: ['guide', 'Read the whole guide'], compare: ['features', 'See what it can do'], guide: ['news', 'See what is new'], news: ['guide', 'Read the guide'] }
+const onward = { features: ['databases', 'See what works with your database'], databases: ['compare', 'Compare it with other clients'], mcp: ['ask-ai', 'Ask AI inside Storelight'], 'ask-ai': ['mcp', 'Use Claude or Cursor instead'], safety: ['guide', 'Read the whole guide'], teams: ['safety', 'See how your data is protected'], compare: ['features', 'See what it can do'], guide: ['news', 'See what is new'], news: ['guide', 'Read the guide'] }
 for (const [path, page] of Object.entries(pages)) {
   const url = `${base}${path}/`
   const data = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Storelight', item: base }, { '@type': 'ListItem', position: 2, name: names[path], item: url }] }
