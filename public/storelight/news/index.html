@@ -24,8 +24,8 @@
 <div><h1>What is new in Storelight</h1><p>Every version of the Storelight database client and what it added, newest first.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#166-on-its-way">1.66</a><a href="#165-on-its-way">1.65</a><a href="#164-on-its-way">1.64</a><a href="#163-on-its-way">1.63</a><a href="#162-on-its-way">1.62</a><a href="#161-on-its-way">1.61</a><a href="#160-on-its-way">1.60</a><a href="#159-on-its-way">1.59</a><a href="#158-on-its-way">1.58</a><a href="#157-on-its-way">1.57</a><a href="#156-on-its-way">1.56</a><a href="#155-on-its-way">1.55</a><a href="#154-on-its-way">1.54</a><a href="#153-on-its-way">1.53</a><a href="#152-on-its-way">1.52</a><a href="#151-on-its-way">1.51</a><a href="#144-to-150-24-december-2026">1.44 to 1.50</a><a href="#143-on-its-way">1.43</a><a href="#142-on-its-way">1.42</a><a href="#141-on-its-way">1.41</a><a href="#135-to-140-23-and-24-december-2026">1.35 to 1.40</a><a href="#before-135-december-2026">Before 1.35</a></nav>
-<div class="text"><h2 id="166-on-its-way">1.66 (on its way)</h2>
+<nav class="contents" aria-label="On this page"><a href="#166-28-december-2026">1.66</a><a href="#165-27-december-2026">1.65</a><a href="#164-27-december-2026">1.64</a><a href="#163-27-december-2026">1.63</a><a href="#162-27-december-2026">1.62</a><a href="#161-27-december-2026">1.61</a><a href="#160-27-december-2026">1.60</a><a href="#159-26-december-2026">1.59</a><a href="#158-26-december-2026">1.58</a><a href="#157-25-december-2026">1.57</a><a href="#156-25-december-2026">1.56</a><a href="#155-25-december-2026">1.55</a><a href="#154-25-december-2026">1.54</a><a href="#153-25-december-2026">1.53</a><a href="#152-25-december-2026">1.52</a><a href="#151-25-december-2026">1.51</a><a href="#144-to-150-24-december-2026">1.44 to 1.50</a><a href="#143-24-december-2026">1.43</a><a href="#142-24-december-2026">1.42</a><a href="#141-24-december-2026">1.41</a><a href="#135-to-140-23-and-24-december-2026">1.35 to 1.40</a><a href="#before-135-december-2026">Before 1.35</a></nav>
+<div class="text"><h2 id="166-28-december-2026">1.66 (28 December 2026)</h2>
 <ul>
 <li>If you close the prompt of the keychain, Storelight now lets it come up again when a saved password is needed, and you can type the password instead. Until now it showed an error until you restarted the app</li>
 <li>Find databases: lists the database servers that run on this computer or in Docker, and opens one with a click. For a container, the user and password are the ones it was started with</li>
@@ -33,7 +33,7 @@
 <li>Where a column comes from: right-click a column of a result to follow it through queries and views to the tables, with every calculation on the way</li>
 <li>Where it is used: right-click a table or one of its columns to see the keys, views, routines, triggers, saved queries, dashboards, notebooks and schedules that read it</li>
 </ul>
-<h2 id="165-on-its-way">1.65 (on its way)</h2>
+<h2 id="165-27-december-2026">1.65 (27 December 2026)</h2>
 <ul>
 <li>CouchDB: see databases as tables, filter and edit documents, write <code>_find</code> and other requests, read views, make indexes, import files, and use it with Ask AI and MCP</li>
 <li>Data checks: right-click a table and choose <em>Check the data…</em> to say what should always be true, such as that every order has a customer. Storelight suggests checks, counts the rows that break one, shows them, and can look again on a schedule and notify you</li>
@@ -41,12 +41,12 @@
 <li>Hide personal data: one switch covers names, email addresses, phone numbers, card numbers and the like in every table, query, chart, dashboard and notebook, for when you share your screen. Exports and copied tables can get made-up values in their place, which are the same for one person everywhere, so tables still fit together. AI tools can get covered rows too</li>
 <li>Neo4j: see nodes and relationships as tables, edit them, write Cypher with suggestions, see how a query runs, and draw any result as a graph. Double-click a node to bring what it is connected to</li>
 </ul>
-<h2 id="164-on-its-way">1.64 (on its way)</h2>
+<h2 id="164-27-december-2026">1.64 (27 December 2026)</h2>
 <ul>
 <li>Trino: browse every catalog, run queries that join several databases, read plans, make and change tables, import files, see and stop what runs, and use it with Ask AI and MCP</li>
 <li>InfluxDB 1, 2 and 3: see measurements as tables with the newest points first, write InfluxQL, Flux or SQL, draw charts, change and import points, and use it with Ask AI and MCP</li>
 </ul>
-<h2 id="163-on-its-way">1.63 (on its way)</h2>
+<h2 id="163-27-december-2026">1.63 (27 December 2026)</h2>
 <ul>
 <li>Use your connections in a terminal, without opening the app: <code>npx storelight query Shop &quot;SELECT …&quot;</code>. It also reads CSV, Excel, JSON, SQLite and DuckDB files, runs saved queries, and writes ten formats</li>
 <li>Run a command before connecting: one that writes the password, such as those of 1Password and Vault, one that starts a VPN, or a tunnel that goes on while you are connected</li>
@@ -54,14 +54,14 @@
 <li>Compare two DuckDB files, or two schemas of one, and get the SQL that makes them alike. Keep the structure of a DuckDB file and see what changed since</li>
 <li>When a server goes away in the middle of a statement, MySQL, MariaDB and PostgreSQL connections say so at once. Before, they could wait forever</li>
 </ul>
-<h2 id="162-on-its-way">1.62 (on its way)</h2>
+<h2 id="162-27-december-2026">1.62 (27 December 2026)</h2>
 <ul>
 <li><em>More ways to copy…</em> shows your rows in 19 formats before you copy them: tab-separated, CSV with the separator you choose, a text table, Markdown, HTML, JSON, JSON Lines, YAML, XML, SQL inserts, updates and deletes, a SQL query of the values, Python, JavaScript, PHP and others</li>
 <li><em>View</em> below the rows shows them as cards, side by side to compare a few of them, or as text in JSON, YAML, CSV and other formats</li>
 <li>Keep columns in sight at the left while the others scroll, and choose taller rows for long values</li>
 <li>The value panel says what a value means: the time in a number, a UUID or an ObjectId, what a token (JWT) holds, and the text in Base64, hex or a web address</li>
 </ul>
-<h2 id="161-on-its-way">1.61 (on its way)</h2>
+<h2 id="161-27-december-2026">1.61 (27 December 2026)</h2>
 <ul>
 <li>Snowflake: browse databases and schemas, run queries and scripts, read plans, make and change tables, import files, and use it with Ask AI and MCP. Sign in with an access token or a private key. It was tested against a server of our own and not yet against Snowflake&#39;s, so please report what does not work</li>
 <li>SQL Server: sign in with a Windows account or with Microsoft Entra, in your browser, with the Azure CLI or as an application, and connect to a named instance without its port. These sign-ins were tested against a server of our own and not yet against a real domain or Azure</li>
@@ -71,12 +71,12 @@
 <li>The result of testing a connection is always in sight</li>
 <li>Large values are copied in full, and a paste from one table to another keeps NULL apart from an empty text</li>
 </ul>
-<h2 id="160-on-its-way">1.60 (on its way)</h2>
+<h2 id="160-27-december-2026">1.60 (27 December 2026)</h2>
 <ul>
 <li>BigQuery: browse datasets, run queries and scripts, import files, make tables, and use it with Ask AI and MCP. Sign in with a key file or with the Google sign-in of your computer. It was tested against a server of our own and not yet against Google&#39;s, so please report what does not work</li>
 <li>A BigQuery query that would read more than your limit is not run, Explain says what a query would read, and every result says what it did read</li>
 </ul>
-<h2 id="159-on-its-way">1.59 (on its way)</h2>
+<h2 id="159-26-december-2026">1.59 (26 December 2026)</h2>
 <ul>
 <li>Compare two SQLite files, get the SQL that makes them alike, and see what changed in a file since you kept its structure</li>
 <li>Choose your own keyboard shortcuts</li>
@@ -84,7 +84,7 @@
 <li>Export as an HTML page, XML or JSON Lines</li>
 <li>Generated passwords always hold small and large letters, digits and a sign, which some servers insist on</li>
 </ul>
-<h2 id="158-on-its-way">1.58 (on its way)</h2>
+<h2 id="158-26-december-2026">1.58 (26 December 2026)</h2>
 <ul>
 <li>Join tables of different databases, such as MySQL with MongoDB, in one query</li>
 <li>Installers for macOS, Windows and Linux that need no Node.js</li>
@@ -96,36 +96,36 @@
 <li>The guide, this list and a way to report a problem are in the Help menu</li>
 <li>Dialogs start where you type, and nothing is cut off in a narrow window</li>
 </ul>
-<h2 id="157-on-its-way">1.57 (on its way)</h2>
+<h2 id="157-25-december-2026">1.57 (25 December 2026)</h2>
 <ul>
 <li>Show the places in a result on a map, without sending them to a map service</li>
 </ul>
-<h2 id="156-on-its-way">1.56 (on its way)</h2>
+<h2 id="156-25-december-2026">1.56 (25 December 2026)</h2>
 <ul>
 <li>Keep the structure of a database, see later what changed, and save the changes as a migration</li>
 <li>Find words in the names of tables and columns, and in the code of views and routines</li>
 <li>Names in the answers of Ask AI are checked against your database</li>
 </ul>
-<h2 id="155-on-its-way">1.55 (on its way)</h2>
+<h2 id="155-25-december-2026">1.55 (25 December 2026)</h2>
 <ul>
 <li>The editor marks tables and columns that your database does not have, and fixes them with one click</li>
 <li>Hold the pointer over a name to see what it stands for</li>
 </ul>
-<h2 id="154-on-its-way">1.54 (on its way)</h2>
+<h2 id="154-25-december-2026">1.54 (25 December 2026)</h2>
 <ul>
 <li>Undo also takes out added rows</li>
 <li>A report of what AI tools did</li>
 </ul>
-<h2 id="153-on-its-way">1.53 (on its way)</h2>
+<h2 id="153-25-december-2026">1.53 (25 December 2026)</h2>
 <ul>
 <li>Undo an <code>UPDATE</code> or <code>DELETE</code> that you ran in a query tab</li>
 <li>Several changes of an AI tool with one approval</li>
 </ul>
-<h2 id="152-on-its-way">1.52 (on its way)</h2>
+<h2 id="152-25-december-2026">1.52 (25 December 2026)</h2>
 <ul>
 <li>Live messages of Redis, PostgreSQL and MongoDB</li>
 </ul>
-<h2 id="151-on-its-way">1.51 (on its way)</h2>
+<h2 id="151-25-december-2026">1.51 (25 December 2026)</h2>
 <ul>
 <li>Bring connections over from DBeaver, TablePlus, DataGrip, MySQL Workbench and pgAdmin</li>
 <li>Pivot tables</li>
@@ -135,18 +135,18 @@
 <ul>
 <li>Oracle, DynamoDB, Cassandra, ScyllaDB, Elasticsearch, OpenSearch and DuckDB</li>
 </ul>
-<h2 id="143-on-its-way">1.43 (on its way)</h2>
+<h2 id="143-24-december-2026">1.43 (24 December 2026)</h2>
 <ul>
 <li>Share queries, notebooks and dashboards through a folder or Git repository</li>
 <li>Build a query by clicking</li>
 <li>Notebooks</li>
 </ul>
-<h2 id="142-on-its-way">1.42 (on its way)</h2>
+<h2 id="142-24-december-2026">1.42 (24 December 2026)</h2>
 <ul>
 <li>Two tabs side by side</li>
 <li>Limits and undo for AI tools, and other MCP tools in Ask AI</li>
 </ul>
-<h2 id="141-on-its-way">1.41 (on its way)</h2>
+<h2 id="141-24-december-2026">1.41 (24 December 2026)</h2>
 <ul>
 <li>Schedules, descriptions of tables, and columns that AI tools cannot see</li>
 <li>Undo after saving</li>

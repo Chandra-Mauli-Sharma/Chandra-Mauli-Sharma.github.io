@@ -7,7 +7,7 @@ import { marked } from 'marked'
 const base = 'https://chandra-mauli-sharma.github.io/storelight/'
 const guide = readFileSync(join(process.argv[2], 'docs/GUIDE.md'), 'utf8')
 /** The newest version that people can install, when the repository is ahead of it. */
-const released = process.argv[3]
+const released = process.argv[3]?.replace(/\.0$/, '')
 let ahead = Boolean(released)
 const news = readFileSync(join(process.argv[2], 'CHANGELOG.md'), 'utf8').replace(/^## (\S+) \(.*\)$/gm, (line, version) => { ahead &&= version !== released; return ahead ? `## ${version} (on its way)` : line })
 const file = 'https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-'
