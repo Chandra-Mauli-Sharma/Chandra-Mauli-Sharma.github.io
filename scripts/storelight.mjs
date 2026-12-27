@@ -16,7 +16,7 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().repl
 const html = (markdown) => marked.parse(markdown)
   .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, ''))}">${text}</h${n}>`)
   .replaceAll('<table>', '<div class="wide"><table>').replaceAll('</table>', '</table></div>')
-const sizes = { mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
+const sizes = { checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
 const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
 /** One part of the guide, without its heading. */
@@ -32,7 +32,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -105,24 +105,24 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server | Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake | Cassandra, DynamoDB | MongoDB | Elasticsearch, OpenSearch | Redis, Valkey |
-|---|---|---|---|---|---|---|---|---|
-| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Edit rows or documents | Yes | Yes | Yes | With a query | Yes | Yes | Yes | Yes |
-| Query language | SQL | SQL, PL/SQL | SQL | SQL | CQL, PartiQL | Commands of its shell | Requests and SQL | Commands |
-| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Design tables | Yes | Yes | Yes | Columns | With a query | No | With a request | No |
-| Diagram | Yes | Yes | Yes | No | No | No | No | No |
-| Compare two databases | Yes | Yes | SQLite; rows of tables in DuckDB | No | No | No | No | No |
-| Back up and restore | Yes | Yes | Yes | No | No | No | No | No |
-| Server activity | Yes | Yes | Not needed | Yes | No | Yes | Tasks | Clients |
-| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake, Trino | InfluxDB | Cassandra, DynamoDB | MongoDB, CouchDB | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
+|---|---|---|---|---|---|---|---|---|---|
+| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Edit rows or documents | Yes | Yes | With a query | Points | Yes | Yes | Yes | Yes | Yes |
+| Query language | SQL | SQL | SQL | InfluxQL, Flux, SQL | CQL, PartiQL | Commands, requests | Cypher | Requests and SQL | Commands |
+| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Design tables | Yes | Yes | Columns | No | With a query | No | With a query | With a request | No |
+| Diagram | Yes | Yes | No | No | No | No | Graph of a result | No | No |
+| Compare two databases | Yes | Yes | No | No | No | No | No | No | No |
+| Back up and restore | Yes | Yes | No | No | No | No | No | No | No |
+| Data checks | Yes | Yes | Yes | No | No | No | No | No | No |
+| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 
 ## MySQL and MariaDB
 
@@ -207,6 +207,24 @@ Sign in with a key file, or with the Google sign-in of your computer. Google cha
 
 Enter your account, and sign in with an access token or a private key. Browse databases and schemas, run scripts, read plans, make tables and import files. Rows are changed with a query. This is new too, and not yet tested against Snowflake's own service. [Tell us](https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose) what does not work.
 
+## Trino
+
+Enter a user name, and a password or a token if the server wants one. Every catalog shows as a database, and one query can join tables of several. Read plans, make tables, import files, and see or stop what runs.
+
+## InfluxDB
+
+Versions 1, 2 and 3. Measurements show as tables with the newest points first. Write InfluxQL, Flux on version 2 or SQL on version 3, and draw the result as a chart. Versions 1, 2 and 3 were tested on real servers, InfluxDB Cloud was not.
+
+## CouchDB
+
+Each database shows as a table with its documents as rows. Edit them, send requests such as \`POST /orders/_find\`, read views and make indexes.
+
+## Neo4j
+
+Each label and each type of relationship shows as a table that you can edit. Write Cypher with suggestions, see how a query runs, and draw the result as a graph. Double-click a node to bring what it is connected to.
+
+![The result of a Cypher query drawn as a graph of films and actors, with one film picked and its properties beside it](../img/graph.webp)
+
 ## What all SQL databases share
 
 The editor suggests your own tables and columns, and writes joins from your foreign keys. Compare staging with production, copy tables from one kind of database to another, read query plans as a tree, and find missing indexes with a check-up.
@@ -238,7 +256,7 @@ Sources: [TablePlus](https://www.tableplus.com/pricing), [DBeaver editions](http
 
 - **AI asks first.** An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.
 - **You can try it now.** [Open it in your browser](../try/) with a sample shop. Nothing to install and no account.
-- **One app, and all of it free.** SQL databases, MongoDB, Redis, Cassandra, DynamoDB and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
+- **One app, and all of it free.** SQL databases, MongoDB, CouchDB, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
 - **Databases together.** Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.
 
 ![Storelight shows the change that an AI tool wants to make, with the old values beside the new ones](../img/approve.webp)
@@ -295,10 +313,37 @@ The editor knows your tables, columns and foreign keys. It writes whole joins, o
 
 ![A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name](../img/fix.webp)
 
+- **Vim keys,** if your fingers know them.
 - **Build by clicking:** choose tables and columns, and watch the SQL being written.
 - **Snippets and saved queries:** give a query a short name and type it anywhere.
 - **See before it runs:** a risky statement shows how many rows it would change.
 - **Ask AI:** have a query written, explained or fixed. [How that works](../ask-ai/).
+
+## See mistakes before the server does
+
+Some queries run without an error and still give the wrong answer. Storelight underlines the usual ones while you write, says why, and changes most of them with one click. *Review* also finds large tables without a fitting index.
+
+![A review of a query that says that WHERE undoes the LEFT JOIN, and that nothing is ever unequal to NULL](../img/review.webp)
+
+## Know that your data is right
+
+Say what should always be true of a table, such as that every order has a customer. Storelight suggests checks from the rows you have, counts what breaks them, and looks again on a schedule.
+
+![Nine checks of an orders table. Two fail: one order has no customer, and two have no email address](../img/checks.webp)
+
+## Test with real data, without the risk
+
+Copy a small piece of a database, such as the newest 500 orders, into a test database. Their customers, products and items come along, so nothing points nowhere, and names and email addresses can be replaced with made-up ones.
+
+## Know where a number comes from
+
+Right-click a column of a result to follow it through queries and views down to the tables, with every calculation on the way. Right-click a table to see the views, routines, dashboards and schedules that use it, before you change it.
+
+## Share your screen without sharing your customers
+
+One switch covers names, email addresses, phone numbers and the like, everywhere in the app. Exports and copied tables can get made-up values in their place.
+
+![The customers table with names and email addresses covered, and cities and dates still shown](../img/veil.webp)
 
 ## Turn results into something to show
 

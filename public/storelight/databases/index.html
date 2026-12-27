@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One client for MongoDB, Redis and SQL databases | Storelight</title>
-<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <meta property="og:title" content="MongoDB, Redis and SQL databases in one app">
-<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -20,22 +20,23 @@
 <body>
 <header>
 <nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../features/">Features</a><a href="../databases/" aria-current="page">Databases</a><a href="../mcp/">MCP</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../download/">Download</a><a href="../try/" class="try">Try it</a></nav>
-<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
+<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite">SQLite</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite">SQLite</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#trino">Trino</a><a href="#influxdb">InfluxDB</a><a href="#couchdb">CouchDB</a><a href="#neo4j">Neo4j</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
 <div class="text"><p>Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.</p>
 <h2 id="what-works-where">What works where</h2>
 <div class="wide"><table>
 <thead>
 <tr>
 <th></th>
-<th>MySQL, MariaDB, PostgreSQL, SQL Server</th>
-<th>Oracle</th>
+<th>MySQL, MariaDB, PostgreSQL, SQL Server, Oracle</th>
 <th>SQLite, DuckDB</th>
-<th>ClickHouse, BigQuery, Snowflake</th>
+<th>ClickHouse, BigQuery, Snowflake, Trino</th>
+<th>InfluxDB</th>
 <th>Cassandra, DynamoDB</th>
-<th>MongoDB</th>
+<th>MongoDB, CouchDB</th>
+<th>Neo4j</th>
 <th>Elasticsearch, OpenSearch</th>
 <th>Redis, Valkey</th>
 </tr>
@@ -50,13 +51,15 @@
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Edit rows or documents</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>Yes</td>
 <td>With a query</td>
+<td>Points</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -65,16 +68,18 @@
 <tr>
 <td>Query language</td>
 <td>SQL</td>
-<td>SQL, PL/SQL</td>
 <td>SQL</td>
 <td>SQL</td>
+<td>InfluxQL, Flux, SQL</td>
 <td>CQL, PartiQL</td>
-<td>Commands of its shell</td>
+<td>Commands, requests</td>
+<td>Cypher</td>
 <td>Requests and SQL</td>
 <td>Commands</td>
 </tr>
 <tr>
 <td>Charts and dashboards</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -94,15 +99,17 @@
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Design tables</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>Yes</td>
 <td>Columns</td>
+<td>No</td>
 <td>With a query</td>
 <td>No</td>
+<td>With a query</td>
 <td>With a request</td>
 <td>No</td>
 </tr>
@@ -110,10 +117,11 @@
 <td>Diagram</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>Yes</td>
 <td>No</td>
 <td>No</td>
 <td>No</td>
+<td>No</td>
+<td>Graph of a result</td>
 <td>No</td>
 <td>No</td>
 </tr>
@@ -121,7 +129,8 @@
 <td>Compare two databases</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>SQLite; rows of tables in DuckDB</td>
+<td>No</td>
+<td>No</td>
 <td>No</td>
 <td>No</td>
 <td>No</td>
@@ -132,7 +141,8 @@
 <td>Back up and restore</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>Yes</td>
+<td>No</td>
+<td>No</td>
 <td>No</td>
 <td>No</td>
 <td>No</td>
@@ -140,18 +150,20 @@
 <td>No</td>
 </tr>
 <tr>
-<td>Server activity</td>
+<td>Data checks</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>Not needed</td>
 <td>Yes</td>
 <td>No</td>
-<td>Yes</td>
-<td>Tasks</td>
-<td>Clients</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Ask AI and MCP</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -205,6 +217,15 @@ GROUP BY customer;
 <p>Sign in with a key file, or with the Google sign-in of your computer. Google charges by what a query reads, so each connection has a limit of 10 GB, which you can change. A query that would read more is not run, and <em>Explain</em> says what one would read. This is new, and was tested against a server of our own, not yet against Google&#39;s.</p>
 <h2 id="snowflake">Snowflake</h2>
 <p>Enter your account, and sign in with an access token or a private key. Browse databases and schemas, run scripts, read plans, make tables and import files. Rows are changed with a query. This is new too, and not yet tested against Snowflake&#39;s own service. <a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Tell us</a> what does not work.</p>
+<h2 id="trino">Trino</h2>
+<p>Enter a user name, and a password or a token if the server wants one. Every catalog shows as a database, and one query can join tables of several. Read plans, make tables, import files, and see or stop what runs.</p>
+<h2 id="influxdb">InfluxDB</h2>
+<p>Versions 1, 2 and 3. Measurements show as tables with the newest points first. Write InfluxQL, Flux on version 2 or SQL on version 3, and draw the result as a chart. Versions 1, 2 and 3 were tested on real servers, InfluxDB Cloud was not.</p>
+<h2 id="couchdb">CouchDB</h2>
+<p>Each database shows as a table with its documents as rows. Edit them, send requests such as <code>POST /orders/_find</code>, read views and make indexes.</p>
+<h2 id="neo4j">Neo4j</h2>
+<p>Each label and each type of relationship shows as a table that you can edit. Write Cypher with suggestions, see how a query runs, and draw the result as a graph. Double-click a node to bring what it is connected to.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1250" src="../img/graph.webp" alt="The result of a Cypher query drawn as a graph of films and actors, with one film picked and its properties beside it"></p>
 <h2 id="what-all-sql-databases-share">What all SQL databases share</h2>
 <p>The editor suggests your own tables and columns, and writes joins from your foreign keys. Compare staging with production, copy tables from one kind of database to another, read query plans as a tree, and find missing indexes with a check-up.</p>
 <h2 id="what-it-cannot-do-yet">What it cannot do yet</h2>
