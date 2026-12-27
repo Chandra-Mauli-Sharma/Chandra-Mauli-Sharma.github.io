@@ -53,7 +53,9 @@ ${part('MCP for AI tools')}
 
 ## Where it is listed
 
-You can also find it in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=Chandra-Mauli-Sharma/storelight&version=latest) and on [Serverdex](https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight).`,
+You can also find it in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=Chandra-Mauli-Sharma/storelight&version=latest) and on [Serverdex](https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight).
+
+<a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a>`,
   },
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
