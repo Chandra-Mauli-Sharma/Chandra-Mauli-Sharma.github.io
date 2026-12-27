@@ -8,7 +8,8 @@ const base = 'https://chandra-mauli-sharma.github.io/storelight/'
 const guide = readFileSync(join(process.argv[2], 'docs/GUIDE.md'), 'utf8')
 const teams = readFileSync(join(process.argv[2], 'docs/TEAMS.md'), 'utf8')
 /** One part of the guide for teams, whose links lead into the repository. */
-const team = (name) => { const found = teams.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim().replaceAll('](../', '](https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/').replace(/\]\(images\/team-(\w+)\.png\)/g, '](../img/$1.webp)') }
+const team = (name) => { const found = teams.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim().replaceAll('](../', '](https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/').replace(/\]\(images\/team-(\w+)\.png\)/g, '](../img/$1.webp)').replace(/src="images\/team-(\w+)\.png"/g, 'src="../img/$1.webp"') }
+const check = readFileSync(join(process.argv[2], 'docs/CHECK.md'), 'utf8').replace(/^# .*\n/, '').trim().replaceAll('](../', '](https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/')
 /** The newest version that people can install, when the repository is ahead of it. */
 const released = process.argv[3]?.replace(/\.0$/, '')
 let ahead = Boolean(released)
@@ -21,7 +22,7 @@ const html = (markdown) => marked.parse(markdown)
   .replaceAll('<table>', '<div class="wide"><table>').replaceAll('</table>', '</table></div>')
 const sizes = { form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
-const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
+const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => name === 'phone' ? `<img class="shot" loading="lazy" height="536"${all.slice(4)}` : `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
 /** One part of the guide, without its heading. */
 const part = (name) => { const found = guide.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim() }
 
@@ -382,6 +383,8 @@ Create and change tables, draw a whole database with its keys, and compare stagi
 
 - **Compare rows** of two tables to see which are missing, extra or different.
 - **Copy tables** between databases, even from MySQL to SQLite.
+- **Move a whole database to another kind**, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.
+- **[Check migration files](../check/)** in a terminal or in pull requests, before a change loses data or stops your app.
 - **Join different databases:** put a MySQL table and a MongoDB collection into one query.
 
 ## Fill a table with test data
@@ -398,6 +401,8 @@ The check-up reads what the server knows about its tables and finds missing keys
 
 - **Server activity:** see what runs and who waits for whom, and stop a query.
 - **Back up and restore** a whole database.
+- **Test a backup**: Storelight restores it into a database made for the test, compares it with the database now, and deletes it again.
+- **Watch rows change** while a program runs: each row that came, changed or left, with the values before and after.
 - **Users and rights:** create users and choose what each may do.
 
 Not every database can do all of this. [What works where](../databases/#what-works-where) has the table, and the [guide](../guide/) has the details.`,
@@ -443,6 +448,8 @@ Do you already use Claude, Cursor or another AI tool? Then you may not need a ke
 - **You say who may do what.** Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.
 - **A second person says yes.** They see every row before and after, and a yes saves exactly that.
 - **Forms for everyone else.** Write a query once, and people who don't write SQL fill in a form.
+- **AI tools, each in one person's name.** Claude or Cursor can never do more than the person whose key it uses.
+- **It fits on a phone.** Answer a change from wherever you are.
 - **You can look back.** The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.
 
 It is free, with the same MIT licence as the app, and there is no limit on people. It runs on your server, and nothing is sent to us.
@@ -465,6 +472,14 @@ ${team('Changes that need a second person')}
 
 ${team('Forms for people who don\'t write SQL')}
 
+## AI tools
+
+${team('AI tools')}
+
+## On a phone
+
+${team('On a phone')}
+
 ## The record
 
 ${team('The record')}
@@ -480,6 +495,12 @@ ${team('Settings')}
 ## Good to know
 
 ${team('Good to know')}`,
+  },
+  check: {
+    title: 'Check database migrations in pull requests, free | Storelight',
+    heading: 'A safety check for database changes',
+    about: 'storelight check reads SQL migration files and says which statements lose data, lock a table or stop a running app. It runs in a terminal and as a free GitHub Action, and needs no database.',
+    body: check,
   },
   safety: {
     title: 'How Storelight protects your data and your passwords',
@@ -595,7 +616,7 @@ const repository = 'https://github.com/Chandra-Mauli-Sharma/storelight'
 /** The foot of every page. `to` leads from the page to the first one. */
 const foot = (to) => {
   const columns = {
-    Storelight: [['Try it in your browser', `${to}try/`], ['Download', `${to}download/`], ['Features', `${to}features/`], ['Databases', `${to}databases/`], ['MCP server', `${to}mcp/`], ['For teams', `${to}teams/`], ['Compare', `${to}compare/`]],
+    Storelight: [['Try it in your browser', `${to}try/`], ['Download', `${to}download/`], ['Features', `${to}features/`], ['Databases', `${to}databases/`], ['MCP server', `${to}mcp/`], ['For teams', `${to}teams/`], ['Check pull requests', `${to}check/`], ['Compare', `${to}compare/`]],
     Help: [['Guide', `${to}guide/`], ['What’s new', `${to}news/`], ['Ask AI', `${to}ask-ai/`], ['Shortcuts', `${to}guide/#shortcuts`], ['Limits', `${to}guide/#limits`], ['Report a problem', `${repository}/issues/new/choose`]],
     'Your data': [['How it is protected', `${to}safety/`], ['Where it is kept', `${to}safety/#where-it-is-kept`], ['Report a safety problem', `${repository}/security/policy`]],
     'Open source': [['GitHub', repository], ['npm', 'https://www.npmjs.com/package/storelight'], ['Releases', `${repository}/releases`], ['Contribute', `${repository}/blob/main/CONTRIBUTING.md`], ['MIT License', `${repository}/blob/main/LICENSE`]],
@@ -610,11 +631,11 @@ ${Object.entries(columns).map(([name, links]) => `<div><h2>${name}</h2><ul>${lin
 <div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>
 </div></footer>`
 }
-const names = { features: 'Features', databases: 'Databases', mcp: 'MCP', 'ask-ai': 'Ask AI', safety: 'Safety', teams: 'Teams', compare: 'Compare', guide: 'Guide', news: 'What’s new', download: 'Download', try: 'Try it' }
+const names = { features: 'Features', databases: 'Databases', mcp: 'MCP', 'ask-ai': 'Ask AI', safety: 'Safety', check: 'Check', teams: 'Teams', compare: 'Compare', guide: 'Guide', news: 'What’s new', download: 'Download', try: 'Try it' }
 /** What the top of every page leads to. The rest is in its foot. */
 const menu = (to, here) => ['features', 'databases', 'mcp', 'teams', 'compare', 'guide', 'download', 'try'].map((p) => `<a href="${to}${p}/"${p === 'try' ? ' class="try"' : ''}${p === here ? ' aria-current="page"' : ''}>${names[p]}</a>`).join('')
 /** The one page that goes on well from each. */
-const onward = { features: ['databases', 'See what works with your database'], databases: ['compare', 'Compare it with other clients'], mcp: ['ask-ai', 'Ask AI inside Storelight'], 'ask-ai': ['mcp', 'Use Claude or Cursor instead'], safety: ['guide', 'Read the whole guide'], teams: ['safety', 'See how your data is protected'], compare: ['features', 'See what it can do'], guide: ['news', 'See what is new'], news: ['guide', 'Read the guide'] }
+const onward = { features: ['databases', 'See what works with your database'], databases: ['compare', 'Compare it with other clients'], mcp: ['ask-ai', 'Ask AI inside Storelight'], 'ask-ai': ['mcp', 'Use Claude or Cursor instead'], safety: ['guide', 'Read the whole guide'], check: ['safety', 'See how the app protects your data'], teams: ['safety', 'See how your data is protected'], compare: ['features', 'See what it can do'], guide: ['news', 'See what is new'], news: ['guide', 'Read the guide'] }
 for (const [path, page] of Object.entries(pages)) {
   const url = `${base}${path}/`
   const data = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Storelight', item: base }, { '@type': 'ListItem', position: 2, name: names[path], item: url }] }
