@@ -251,12 +251,12 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   </table></div>
 </section></div>
 
-<div class="in"><section class="fresh"><!--new--><h2>New in 1.66</h2>
+<div class="in"><section class="fresh"><!--new--><h2>New in 1.67</h2>
 <ul>
-<li>If you close the prompt of the keychain, Storelight now lets it come up again when a saved password is needed, and you can type the password instead. Until now it showed an error until you restarted the app</li>
-<li>Find databases: lists the database servers that run on this computer or in Docker, and opens one with a click. For a container, the user and password are the ones it was started with</li>
-<li>Copy a small piece of a database: take the newest 500 orders with their customers, products and items into a test database. Every row that they point at comes along, and personal data is replaced</li>
-<li>Where a column comes from: right-click a column of a result to follow it through queries and views to the tables, with every calculation on the way</li>
+<li>Rehearse a change: run an UPDATE, DELETE or INSERT, or several of them, and see every row before and after, also in the tables that foreign keys and triggers change along with it. It is taken back at once. <em>Save exactly this</em> then makes the change only if it still does the same, and it can be undone. When an AI tool asks to change something, you can rehearse it before you answer. For MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite and DuckDB</li>
+<li>Rules for each AI tool: say which connections one tool sees, how many rows it may change at once, which columns and tables it never sees, and at what hours it works. Changes are counted while they run, and taken back when they reach further. One rule can cover every tool that you do not know</li>
+<li>“Why is it slow right now?”: one look at a server that names the likely cause, such as a program that holds a lock, a query that takes most of the time, a table that is read from start to end, too many connections or a table that was changed today, with what to do about it. Right-click a connection, or open its activity</li>
+<li>Replay what an AI tool did: go through it step by step, with every statement, what it saw and what it changed, and undo from any step on. The button is on the MCP page</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section></div>
 

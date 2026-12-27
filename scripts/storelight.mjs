@@ -16,7 +16,7 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().repl
 const html = (markdown) => marked.parse(markdown)
   .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, ''))}">${text}</h${n}>`)
   .replaceAll('<table>', '<div class="wide"><table>').replaceAll('</table>', '</table></div>')
-const sizes = { checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
+const sizes = { rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
 const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
 /** One part of the guide, without its heading. */
@@ -65,6 +65,9 @@ One MCP server covers all your connections, whatever kind of database they are. 
 
 - **You see the change first.** A statement that writes opens a question in the app, with the exact SQL, how many rows it reaches and the first of them.
 - **You can take it back.** Rows that an AI tool changed or deleted in a SQL database can be put back, up to 1,000 of them.
+- **You can see every row first.** Rehearse a change before you answer, and a yes saves exactly what you saw.
+- **Each tool gets its own rules.** Say which connections it sees, how many rows it may change at once, and at what hours it works.
+- **You can replay a session.** Go through what a tool did step by step, and undo from any step on.
 - **You decide what it sees.** Hide columns such as \`email\` or whole tables, cap the rows and the time of a query, and turn off tools you do not want.
 
 ## The tools and their limits
@@ -301,6 +304,12 @@ Edit in the table or in a form. Nothing is saved until you have seen the exact S
 - **Take it back:** undo puts rows back after saving, and also after an UPDATE or DELETE that you ran yourself.
 - **All or nothing:** changes that you save together are saved together, or not at all, where the database can do that.
 
+## See a change before you make it
+
+Press *Rehearse* and Storelight runs your UPDATE, DELETE or INSERT, shows every row before and after, and takes it all back. That includes rows in other tables that foreign keys and triggers change along with it. *Save exactly this* makes the change only if it still does the same.
+
+![A rehearsal of a price change, with the old and new price of three products](../img/rehearsal.webp)
+
 ## Copy it to where you need it
 
 Copy cells into a spreadsheet and they arrive as a real table. Or choose one of 19 formats and see the result before you copy: CSV, Markdown, JSON, YAML, SQL inserts, updates and deletes, Python, JavaScript, PHP and more.
@@ -338,6 +347,14 @@ Copy a small piece of a database, such as the newest 500 orders, into a test dat
 ## Know where a number comes from
 
 Right-click a column of a result to follow it through queries and views down to the tables, with every calculation on the way. Right-click a table to see the views, routines, dashboards and schedules that use it, before you change it.
+
+## Find out why it is slow right now
+
+One look at a server names the likely cause: a program that holds a lock while others wait, a query that takes most of the time, a table that is read from start to end, too many connections, or a table that was changed today. Each comes with what to do about it. For MySQL, MariaDB, PostgreSQL, SQL Server and Oracle.
+
+## Know what you keep about people
+
+See which columns hold names, email addresses and the like, and which accounts can read them. When someone asks what you know about them, enter their email address to find it in every table, then save it, empty it or remove it, with a rehearsal first.
 
 ## Share your screen without sharing your customers
 
