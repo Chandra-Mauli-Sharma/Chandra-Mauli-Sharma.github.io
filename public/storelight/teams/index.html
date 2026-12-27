@@ -23,12 +23,13 @@
 <div><h1>One place for your team’s databases</h1><p>Run Storelight on your own server and open it in a browser. Nobody needs a database password, and changes can wait for a yes from a second person.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#start-it">Start it</a><a href="#share-a-database">Share a database</a><a href="#changes-that-need-a-second-person">Changes that need a second person</a><a href="#the-record">The record</a><a href="#put-it-on-the-internet-or-a-network">Put it on the internet or a network</a><a href="#settings">Settings</a><a href="#good-to-know">Good to know</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#start-it">Start it</a><a href="#share-a-database">Share a database</a><a href="#changes-that-need-a-second-person">Changes that need a second person</a><a href="#forms-for-people-who-dont-write-sql">Forms for people who don't write SQL</a><a href="#the-record">The record</a><a href="#put-it-on-the-internet-or-a-network">Put it on the internet or a network</a><a href="#settings">Settings</a><a href="#good-to-know">Good to know</a></nav>
 <div class="text"><p><img class="shot" loading="lazy" width="1920" height="734" src="../img/team.webp" alt="A change of one customer that waits for an answer, with the old and new city, and buttons to decline or save it"></p>
 <ul>
 <li><strong>No passwords to pass around.</strong> They stay encrypted on the server and are never sent to a browser.</li>
 <li><strong>You say who may do what.</strong> Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.</li>
 <li><strong>A second person says yes.</strong> They see every row before and after, and a yes saves exactly that.</li>
+<li><strong>Forms for everyone else.</strong> Write a query once, and people who don&#39;t write SQL fill in a form.</li>
 <li><strong>You can look back.</strong> The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.</li>
 </ul>
 <p>It is free, with the same MIT licence as the app, and there is no limit on people. It runs on your server, and nothing is sent to us.</p>
@@ -75,6 +76,15 @@ docker logs storelight
 <h2 id="changes-that-need-a-second-person">Changes that need a second person</h2>
 <p>Someone runs an <code>UPDATE</code>, <code>INSERT</code>, <code>DELETE</code> or <code>MERGE</code> as always, and Storelight asks why. The change then runs once and is taken back, so that the person who answers sees every row before and after, also in tables that foreign keys and triggers reach. A yes saves exactly that. If the data has changed in the meantime, nothing is saved and the new outcome is shown.</p>
 <p>A change of a table itself, such as <code>ALTER TABLE</code>, cannot be tried first. It runs when someone says yes.</p>
+<h2 id="forms-for-people-who-dont-write-sql">Forms for people who don&#39;t write SQL</h2>
+<p>An administrator writes a query once, with a name such as <code>:city</code> where a value goes, and others fill in a form. They need no right to the database: the form lets them run exactly that query and nothing else.</p>
+<p><img class="shot" loading="lazy" width="1920" height="819" src="../img/form.webp" alt="A form that moves a customer to another city, with the row before and after"></p>
+<p><em>Team</em>, <em>Forms</em>, <em>New form</em> starts one, also from a saved query. For each value, say what people see and what it is: text, a number, a date, yes or no, or one of a list. What they type always stays a value and never becomes part of the query.</p>
+<ul>
+<li><strong>Forms that read</strong> show a table, up to 5,000 rows, which can be saved as CSV.</li>
+<li><strong>Forms that change something</strong> show every row before and after, and save it only then. Tick <em>someone else says yes first</em> to have a second person look at it. Someone without a right to the table sees the first column and what changes, and not the rest of the row.</li>
+<li><strong>A link</strong> opens a form directly, for whoever may use it.</li>
+</ul>
 <h2 id="the-record">The record</h2>
 <p><em>Team</em>, <em>Record</em> lists who ran what, when, why and who said yes. A change of up to 1,000 rows can be undone from there. Administrators see everything, and others see what they did and what they may answer.</p>
 <h2 id="put-it-on-the-internet-or-a-network">Put it on the internet or a network</h2>

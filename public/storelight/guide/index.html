@@ -24,7 +24,7 @@
 <div><h1>The Storelight guide</h1><p>Everything the Storelight database client does, how it protects your data, how to set up Ask AI and MCP, its shortcuts and its limits.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#features">Features</a><a class="sub" href="#getting-connected">Getting connected</a><a class="sub" href="#each-kind-of-database">Each kind of database</a><a class="sub" href="#browsing-and-editing">Browsing and editing</a><a class="sub" href="#writing-queries">Writing queries</a><a class="sub" href="#working-with-results">Working with results</a><a class="sub" href="#dashboards-and-notebooks">Dashboards and notebooks</a><a class="sub" href="#designing-and-comparing">Designing and comparing</a><a class="sub" href="#running-a-server">Running a server</a><a class="sub" href="#ai">AI</a><a class="sub" href="#tabs-and-updates">Tabs and updates</a><a href="#how-it-protects-your-data">How it protects your data</a><a href="#ask-ai">Ask AI</a><a href="#mcp-for-ai-tools">MCP for AI tools</a><a href="#in-a-terminal">In a terminal</a><a href="#shortcuts">Shortcuts</a><a href="#where-your-data-is">Where your data is</a><a href="#limits">Limits</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#features">Features</a><a class="sub" href="#getting-connected">Getting connected</a><a class="sub" href="#each-kind-of-database">Each kind of database</a><a class="sub" href="#browsing-and-editing">Browsing and editing</a><a class="sub" href="#writing-queries">Writing queries</a><a class="sub" href="#working-with-results">Working with results</a><a class="sub" href="#dashboards-and-notebooks">Dashboards and notebooks</a><a class="sub" href="#designing-and-comparing">Designing and comparing</a><a class="sub" href="#running-a-server">Running a server</a><a class="sub" href="#ai">AI</a><a class="sub" href="#tabs-and-updates">Tabs and updates</a><a href="#how-it-protects-your-data">How it protects your data</a><a href="#ask-ai">Ask AI</a><a href="#mcp-for-ai-tools">MCP for AI tools</a><a href="#in-a-terminal">In a terminal</a><a href="#shortcuts">Shortcuts</a><a href="#for-a-team">For a team</a><a href="#where-your-data-is">Where your data is</a><a href="#limits">Limits</a></nav>
 <div class="text"><h2 id="features">Features</h2>
 <h3 id="getting-connected">Getting connected</h3>
 <ul>
@@ -422,6 +422,8 @@ npx storelight query Shop --saved &quot;Monthly sales&quot; --output sales.xlsx
 </tbody></table></div>
 <p>On Windows and Linux, use Ctrl instead of ⌘.</p>
 <p><strong>Vim:</strong> turn on <em>Use the keys of Vim in the editor</em> in Settings. The line below the editor shows the mode. Besides the usual commands of Vim, <code>:w</code> saves the query to its file, <code>:run</code> runs it, <code>:format</code> formats it and <code>:q</code> closes the tab. <code>&quot;+y</code> and <code>&quot;+p</code> use the clipboard of the computer. The shortcuts above keep working in every mode, and they win where both use a key.</p>
+<h2 id="for-a-team">For a team</h2>
+<p>Storelight also runs on a server, where a team shares connections without sharing passwords, and a second person can say yes to a change. See <a href="TEAMS.md">Storelight for teams</a>.</p>
 <h2 id="where-your-data-is">Where your data is</h2>
 <p>Settings, connections, history and logs are in <code>~/Library/Application Support/DB Client</code>, on Windows in <code>%APPDATA%\DB Client</code>, and on Linux in <code>~/.config/DB Client</code>.</p>
 <h2 id="limits">Limits</h2>

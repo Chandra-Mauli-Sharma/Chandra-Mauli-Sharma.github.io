@@ -8,7 +8,7 @@ const base = 'https://chandra-mauli-sharma.github.io/storelight/'
 const guide = readFileSync(join(process.argv[2], 'docs/GUIDE.md'), 'utf8')
 const teams = readFileSync(join(process.argv[2], 'docs/TEAMS.md'), 'utf8')
 /** One part of the guide for teams, whose links lead into the repository. */
-const team = (name) => { const found = teams.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim().replaceAll('](../', '](https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/') }
+const team = (name) => { const found = teams.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim().replaceAll('](../', '](https://github.com/Chandra-Mauli-Sharma/storelight/blob/main/').replace(/\]\(images\/team-(\w+)\.png\)/g, '](../img/$1.webp)') }
 /** The newest version that people can install, when the repository is ahead of it. */
 const released = process.argv[3]?.replace(/\.0$/, '')
 let ahead = Boolean(released)
@@ -17,9 +17,9 @@ const file = 'https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest
 const attribute = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().replaceAll(' ', '-')
 const html = (markdown) => marked.parse(markdown)
-  .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, ''))}">${text}</h${n}>`)
+  .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, ''))}">${text}</h${n}>`)
   .replaceAll('<table>', '<div class="wide"><table>').replaceAll('</table>', '</table></div>')
-const sizes = { rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
+const sizes = { form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
 const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
 /** One part of the guide, without its heading. */
@@ -442,6 +442,7 @@ Do you already use Claude, Cursor or another AI tool? Then you may not need a ke
 - **No passwords to pass around.** They stay encrypted on the server and are never sent to a browser.
 - **You say who may do what.** Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.
 - **A second person says yes.** They see every row before and after, and a yes saves exactly that.
+- **Forms for everyone else.** Write a query once, and people who don't write SQL fill in a form.
 - **You can look back.** The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.
 
 It is free, with the same MIT licence as the app, and there is no limit on people. It runs on your server, and nothing is sent to us.
@@ -459,6 +460,10 @@ ${team('Share a database')}
 ## Changes that need a second person
 
 ${team('Changes that need a second person')}
+
+## Forms for people who don't write SQL
+
+${team('Forms for people who don\'t write SQL')}
 
 ## The record
 
