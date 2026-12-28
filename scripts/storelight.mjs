@@ -36,7 +36,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -112,12 +112,12 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake, Trino | InfluxDB | Cassandra, DynamoDB | MongoDB, CouchDB | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
+| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake, Trino | InfluxDB | Cassandra, DynamoDB | MongoDB, CouchDB, Firestore | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
 |---|---|---|---|---|---|---|---|---|---|
 | Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | Edit rows or documents | Yes | Yes | With a query | Points | Yes | Yes | Yes | Yes | Yes |
@@ -178,6 +178,16 @@ SELECT * FROM "orders" WHERE "customer" = 'Asha Rao' AND "total" > 100
 \`\`\`
 
 AWS charges for what is read, so filter by the partition key of the table or of an index where you can. Without one, a query reads the whole table.
+
+## Firestore
+
+Collections show as tables, also those below documents. Filter and edit documents, import and export files, and write queries as in the library for Node.js:
+
+\`\`\`js
+db.collection('orders').where('total', '>', 100).orderBy('total', 'desc').limit(20).get()
+\`\`\`
+
+Google charges for each document that is read. This is new, and was tested against Google's own emulator, not yet against a real project.
 
 ## Elasticsearch and OpenSearch
 
@@ -263,7 +273,7 @@ Sources: [TablePlus](https://www.tableplus.com/pricing), [DBeaver editions](http
 
 - **AI asks first.** An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.
 - **You can try it now.** [Open it in your browser](../try/) with a sample shop. Nothing to install and no account.
-- **One app, and all of it free.** SQL databases, MongoDB, CouchDB, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
+- **One app, and all of it free.** SQL databases, MongoDB, CouchDB, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB, Firestore and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
 - **Databases together.** Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.
 
 ![Storelight shows the change that an AI tool wants to make, with the old values beside the new ones](../img/approve.webp)
@@ -332,6 +342,7 @@ The editor knows your tables, columns and foreign keys. It writes whole joins, o
 - **Snippets and saved queries:** give a query a short name and type it anywhere.
 - **See before it runs:** a risky statement shows how many rows it would change.
 - **Ask AI:** have a query written, explained or fixed. [How that works](../ask-ai/).
+- **Ask several databases at once:** tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask one question in plain words. The rows are joined on your computer.
 
 ## See mistakes before the server does
 
@@ -387,7 +398,17 @@ Create and change tables, draw a whole database with its keys, and compare stagi
 - **Move a whole database to another kind**, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.
 - **Branches of a database:** make a full copy beside the first one, try your changes there, compare the two, and take over what you want as SQL. For MySQL, MariaDB, PostgreSQL and SQL Server.
 - **[Check migration files](../check/)** in a terminal, in pull requests or [while you write in VS Code](https://marketplace.visualstudio.com/items?itemName=cmsdev.storelight), before a change loses data or stops your app.
+- **Migration files with a history:** choose a folder of SQL files, and Storelight runs the new ones in order, remembers which ran, and takes a change back. It takes over from Flyway, Prisma, dbmate, goose and golang-migrate.
 - **Join different databases:** put a MySQL table and a MongoDB collection into one query.
+
+## Take it with you
+
+Scan a code, and your phone shows your dashboards, runs saved queries that only read, tells you what slows a server down, and lets you allow or refuse what an AI tool wants to change. It works on the same Wi-Fi while Storelight is open on your computer, and is off until you turn it on.
+
+## Make it yours
+
+- **Plugins:** a small piece of JavaScript adds a way to copy rows, to look at them, or to change a query. It runs apart from everything else, without the network, your files or your databases.
+- **In Hindi:** choose the language in the settings. The everyday screens are translated, and the rest is in English for now.
 
 ## Fill a table with test data
 
@@ -691,7 +712,7 @@ ${['https://chandra-mauli-sharma.github.io/', base, ...Object.keys(pages).map((p
 const first = 'public/storelight/index.html'
 const [version, ...lines] = news.slice(news.indexOf('## ') + 3).split(/^## /m)[0].trim().split('\n').filter(Boolean)
 const fresh = `<!--new--><h2>${version.includes('on its way') ? 'On its way in' : 'New in'} ${version.split(' ')[0]}</h2>
-${marked.parse(lines.slice(0, 4).join('\n')).trim()}
+${marked.parse(lines.slice(0, 6).join('\n')).trim()}
 <p><a href="news/">Every version and what it added</a></p><!--/new-->`
 writeFileSync(first, readFileSync(first, 'utf8')
   .replace(/<!--new-->[\s\S]*<!--\/new-->/, () => fresh)

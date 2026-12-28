@@ -75,7 +75,7 @@ const PROJECTS = [{
   badge: 'Live on npm',
   kicker: 'let AI work with your database, without giving it the keys',
   description:
-    'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis. Query and chart data, ask for a query in plain words, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
+    'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis. Query and chart data, ask for a query in plain words, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
   tags: ['TypeScript', 'Electron', 'React', 'SQL', 'MongoDB', 'Redis', 'AI', 'MCP'],
   highlights: [
     { k: 'Fifteen databases', v: 'One free app for all of them' },
