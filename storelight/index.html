@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storelight: database client for MySQL, PostgreSQL, MongoDB, Redis and more</title>
-<meta name="description" content="A free, universal database client and SQL editor for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, with an MCP server that asks before AI changes anything. Free, for macOS, Windows and Linux.">
+<meta name="description" content="A free, universal database client and SQL editor for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, with an MCP server that asks before AI changes anything. Free, for macOS, Windows and Linux.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelight","description":"A universal database client and SQL editor for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, with AI help and an MCP server.","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","operatingSystem":"macOS, Windows, Linux","url":"https://chandra-mauli-sharma.github.io/storelight/","image":"https://chandra-mauli-sharma.github.io/storelight/og-image.png","screenshot":"https://chandra-mauli-sharma.github.io/storelight/img/table.webp","installUrl":"https://www.npmjs.com/package/@cmsdev/storelight","author":{"@type":"Person","name":"Chandra Mauli Sharma","url":"https://chandra-mauli-sharma.github.io/"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelight","description":"A universal database client and SQL editor for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, with AI help and an MCP server.","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","operatingSystem":"macOS, Windows, Linux","url":"https://chandra-mauli-sharma.github.io/storelight/","image":"https://chandra-mauli-sharma.github.io/storelight/og-image.png","screenshot":"https://chandra-mauli-sharma.github.io/storelight/img/table.webp","installUrl":"https://www.npmjs.com/package/@cmsdev/storelight","author":{"@type":"Person","name":"Chandra Mauli Sharma","url":"https://chandra-mauli-sharma.github.io/"}}
 </script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:title" content="Storelight">
-<meta property="og:description" content="Let AI work with your database, without giving it the keys. A free desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis.">
+<meta property="og:description" content="Let AI work with your database, without giving it the keys. A free desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -145,7 +145,7 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
     <header class="hero" id="top">
       <h1>Let AI work with your database, <span>without giving it the keys.</span></h1>
       <div>
-        <p>Storelight is a free, open-source desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis. You choose what AI can see, and you approve each change it wants to make.</p>
+        <p>Storelight is a free, open-source desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis. You choose what AI can see, and you approve each change it wants to make.</p>
         <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
         <p class="or"><a href="try/">Try it in your browser first</a></p>
         <p class="needs">For macOS, Windows and Linux, with Node.js 20.6 or later. Without it, <a href="download/">download the app</a>.</p>
@@ -251,14 +251,12 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   </table></div>
 </section></div>
 
-<div class="in"><section class="fresh"><!--new--><h2>New in 1.73</h2>
+<div class="in"><section class="fresh"><!--new--><h2>New in 1.74</h2>
 <ul>
-<li>Search by meaning: when a table has a column of vectors, press <em>By meaning</em> and write what you look for, or right-click a row for <em>Rows that mean the same…</em>. For PostgreSQL with pgvector and DuckDB, with a model of Ollama, OpenAI or another service like it</li>
-<li>History of a table: right-click it, choose <em>History of changes…</em> and press <em>Keep every change</em>. From then on you see who added, changed or deleted a row, when, and what was there before, also when another program did it, and you can put it back. For PostgreSQL, MySQL, MariaDB, SQL Server and SQLite</li>
-<li>Your own words for AI: in Ask AI, choose <em>Teach it your own words…</em> and say once what “active customer” or “GMV” means in this database. Every answer follows it, and so do AI tools that use the connection through MCP</li>
-<li>How a server did over days and weeks: open <em>Server activity</em>, choose <em>Over time</em> and press <em>Start watching</em>. Once a minute Storelight notes how fast it answers, its queries, connections, waits for locks, reads from memory and size, points out what stands out, and tells you when the server stops answering. For MySQL, MariaDB, PostgreSQL, SQL Server and Oracle</li>
-<li>Clean up a column: Mumbai, &quot;mumbai &quot; and Bombay become one. Right-click a value and choose <em>Clean up</em>. Storelight finds what differs in capitals and spaces by itself, and AI finds typing mistakes, short forms and old names. You choose what changes, and a rehearsal shows every row before and after first</li>
-<li>AI explains why a number changed: press <em>Why?</em> under a result such as sales by month, or choose <em>Explain a change</em> on a dashboard card, and pick two points. AI writes queries that split the number by region, product and more. Storelight runs them, checks that the parts add up, and names the part that made the change. The rows stay on your computer</li>
+<li>Qdrant: see collections as tables with the payload and vectors of each point, filter, edit, import and export, write its requests, search by meaning, and use it with Ask AI and MCP</li>
+<li><code>npx storelight --version</code> says which version it is</li>
+<li>The form of a connection has no large gap in it anymore</li>
+<li>The MCP page shows all your connections. From the sixth on, they were hidden until you scrolled inside the list</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section></div>
 

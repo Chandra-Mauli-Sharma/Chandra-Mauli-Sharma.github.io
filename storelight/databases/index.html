@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One client for MongoDB, Redis and SQL databases | Storelight</title>
-<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <meta property="og:title" content="MongoDB, Redis and SQL databases in one app">
-<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -20,10 +20,10 @@
 <body>
 <header>
 <nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../features/">Features</a><a href="../databases/" aria-current="page">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../download/">Download</a><a href="../try/" class="try">Try it</a></nav>
-<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
+<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#firestore">Firestore</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite">SQLite</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#trino">Trino</a><a href="#influxdb">InfluxDB</a><a href="#couchdb">CouchDB</a><a href="#neo4j">Neo4j</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#firestore">Firestore</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite">SQLite</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#trino">Trino</a><a href="#influxdb">InfluxDB</a><a href="#couchdb">CouchDB</a><a href="#qdrant">Qdrant</a><a href="#neo4j">Neo4j</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
 <div class="text"><p>Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.</p>
 <h2 id="what-works-where">What works where</h2>
 <div class="wide"><table>
@@ -35,7 +35,7 @@
 <th>ClickHouse, BigQuery, Snowflake, Trino</th>
 <th>InfluxDB</th>
 <th>Cassandra, DynamoDB</th>
-<th>MongoDB, CouchDB, Firestore</th>
+<th>MongoDB, CouchDB, Firestore, Qdrant</th>
 <th>Neo4j</th>
 <th>Elasticsearch, OpenSearch</th>
 <th>Redis, Valkey</th>
@@ -228,6 +228,8 @@ GROUP BY customer;
 <p>Versions 1, 2 and 3. Measurements show as tables with the newest points first. Write InfluxQL, Flux on version 2 or SQL on version 3, and draw the result as a chart. Versions 1, 2 and 3 were tested on real servers, InfluxDB Cloud was not.</p>
 <h2 id="couchdb">CouchDB</h2>
 <p>Each database shows as a table with its documents as rows. Edit them, send requests such as <code>POST /orders/_find</code>, read views and make indexes.</p>
+<h2 id="qdrant">Qdrant</h2>
+<p>Each collection shows as a table with its points as rows: the id, the fields of the payload and the vectors. Filter and edit them, import files, and send requests such as <code>POST /collections/products/points/scroll</code>. Press <em>By meaning</em> to find points by what they mean. Qdrant cannot tell whether someone else changed the same field meanwhile, so the last change stays. It was tested on real servers, Qdrant Cloud was not.</p>
 <h2 id="neo4j">Neo4j</h2>
 <p>Each label and each type of relationship shows as a table that you can edit. Write Cypher with suggestions, see how a query runs, and draw the result as a graph. Double-click a node to bring what it is connected to.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1250" src="../img/graph.webp" alt="The result of a Cypher query drawn as a graph of films and actors, with one film picked and its properties beside it"></p>
