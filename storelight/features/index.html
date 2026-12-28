@@ -23,7 +23,7 @@
 <div><h1>What you can do with Storelight</h1><p>A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#see-a-change-before-you-make-it">See a change before you make it</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#see-mistakes-before-the-server-does">See mistakes before the server does</a><a href="#know-that-your-data-is-right">Know that your data is right</a><a href="#test-with-real-data-without-the-risk">Test with real data, without the risk</a><a href="#know-where-a-number-comes-from">Know where a number comes from</a><a href="#find-out-why-it-is-slow-right-now">Find out why it is slow right now</a><a href="#know-what-you-keep-about-people">Know what you keep about people</a><a href="#share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#design-and-compare">Design and compare</a><a href="#take-it-with-you">Take it with you</a><a href="#make-it-yours">Make it yours</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#search-by-what-words-mean">Search by what words mean</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#one-spelling-for-the-same-thing">One spelling for the same thing</a><a href="#see-who-changed-a-row-and-when">See who changed a row, and when</a><a href="#see-a-change-before-you-make-it">See a change before you make it</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#see-mistakes-before-the-server-does">See mistakes before the server does</a><a href="#know-that-your-data-is-right">Know that your data is right</a><a href="#test-with-real-data-without-the-risk">Test with real data, without the risk</a><a href="#know-where-a-number-comes-from">Know where a number comes from</a><a href="#find-out-why-it-is-slow-right-now">Find out why it is slow right now</a><a href="#know-what-you-keep-about-people">Know what you keep about people</a><a href="#share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#find-out-why-a-number-changed">Find out why a number changed</a><a href="#design-and-compare">Design and compare</a><a href="#take-it-with-you">Take it with you</a><a href="#make-it-yours">Make it yours</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
 <div class="text"><p>Everything on this page is in the free app. Most of it also works on the <a href="../try/">page where you can try it</a>.</p>
 <h2 id="look-at-your-data">Look at your data</h2>
 <p>Open a table and sort, filter and page through it. Filter from the right-click menu, follow a foreign key to the row it points at, and see a column&#39;s empty, different and most common values without a query.</p>
@@ -36,13 +36,23 @@
 <h2 id="find-a-value-anywhere">Find a value anywhere</h2>
 <p>You have an email address or an order number, and don&#39;t know which table it is in. <em>Find</em> looks through every column of every table.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/find.webp" alt="A search for Tanaka in the whole database, with the two columns it is in and how many rows match"></p>
+<h2 id="search-by-what-words-mean">Search by what words mean</h2>
+<p>Look for <em>something warm for a winter trip</em> and find the wool coat. When a table has a column of vectors, press <em>By meaning</em> and write what you look for, or right-click a row for those that mean the same. It works in PostgreSQL with pgvector and in DuckDB, with a model on your own computer or of a service.</p>
 <h2 id="change-rows-without-surprises">Change rows without surprises</h2>
 <p>Edit in the table or in a form. Nothing is saved until you have seen the exact SQL. If someone else changed the row in the meantime, nothing is saved and you are told.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/save.webp" alt="One edited city, and the UPDATE statement that will be saved, which also checks that the old value is still there"></p>
 <ul>
-<li><strong>Take it back:</strong> undo puts rows back after saving, and also after an UPDATE or DELETE that you ran yourself.</li>
-<li><strong>All or nothing:</strong> changes that you save together are saved together, or not at all, where the database can do that.</li>
+<li><p><strong>Take it back:</strong> undo puts rows back after saving, and also after an UPDATE or DELETE that you ran yourself.</p>
+</li>
+<li><p><strong>All or nothing:</strong> changes that you save together are saved together, or not at all, where the database can do that.</p>
+</li>
+<li><p><strong>Find and replace</strong> a text in one column or in the whole table, with every row shown before and after.</p>
+</li>
 </ul>
+<h2 id="one-spelling-for-the-same-thing">One spelling for the same thing</h2>
+<p>A column that people fill in by hand soon has Mumbai, &quot;mumbai &quot; and Bombay in it. <em>Clean up</em> lists the values that mean the same and what they become. Storelight finds the ones that differ in capitals and spaces by itself, and AI finds typing mistakes, short forms and old names. You choose, and rehearse it before anything changes.</p>
+<h2 id="see-who-changed-a-row-and-when">See who changed a row, and when</h2>
+<p>Right-click a table and choose <em>Keep every change</em>. From then on the database writes down each change itself, also those of your other programs: who, when, and the row before and after. Put an old value or a deleted row back with one press. For PostgreSQL, MySQL, MariaDB, SQL Server and SQLite.</p>
 <h2 id="see-a-change-before-you-make-it">See a change before you make it</h2>
 <p>Press <em>Rehearse</em> and Storelight runs your UPDATE, DELETE or INSERT, shows every row before and after, and takes it all back. That includes rows in other tables that foreign keys and triggers change along with it. <em>Save exactly this</em> makes the change only if it still does the same.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1172" src="../img/rehearsal.webp" alt="A rehearsal of a price change, with the old and new price of three products"></p>
@@ -59,6 +69,8 @@
 <li><strong>Snippets and saved queries:</strong> give a query a short name and type it anywhere.</li>
 <li><strong>See before it runs:</strong> a risky statement shows how many rows it would change.</li>
 <li><strong>Ask AI:</strong> have a query written, explained or fixed. <a href="../ask-ai/">How that works</a>.</li>
+<li><strong>Translate a query</strong> from one kind of database to another, such as MySQL to PostgreSQL. It works without AI, and tells you where the rows could differ.</li>
+<li><strong>Speed test:</strong> run two queries in turns, on one database or on two, and see which is faster and whether that may be chance.</li>
 <li><strong>Ask several databases at once:</strong> tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask one question in plain words. The rows are joined on your computer.</li>
 </ul>
 <h2 id="see-mistakes-before-the-server-does">See mistakes before the server does</h2>
@@ -82,14 +94,17 @@
 <p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/chart.webp" alt="A query for sales by month and category, with its result as a line chart"></p>
 <ul>
 <li><strong>Charts, maps and pivot tables</strong> from any result.</li>
-<li><strong>Dashboards</strong> with cards from all your databases, filters, and alerts when a number crosses a limit.</li>
+<li><strong>Dashboards</strong> with cards from all your databases, filters, and alerts when a number crosses a limit, also in Slack, Microsoft Teams or an email.</li>
 <li><strong>Notebooks</strong> that keep text, queries and results on one page.</li>
-<li><strong>Schedules</strong> that run a query every morning and save its rows as Excel or CSV.</li>
+<li><strong>Schedules</strong> that run a query every morning, save its rows as Excel or CSV, and send the file by email.</li>
 </ul>
+<h2 id="find-out-why-a-number-changed">Find out why a number changed</h2>
+<p>Sales fell from one month to the next. Press <em>Why?</em> and pick the two months. AI writes queries that split the number by region, product and more. Storelight runs them, checks that the parts add up, and names the part that made the change. The rows stay on your computer.</p>
 <h2 id="design-and-compare">Design and compare</h2>
 <p>Create and change tables, draw a whole database with its keys, and compare staging with production to get the SQL that makes them alike.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/diagram.webp" alt="A diagram of six tables and the keys that link them"></p>
 <ul>
+<li><strong>Draw a database:</strong> draw new tables in the diagram, pull a line from a column to another table for a foreign key, and create it all at once, after seeing the SQL.</li>
 <li><strong>Compare rows</strong> of two tables to see which are missing, extra or different.</li>
 <li><strong>Copy tables</strong> between databases, even from MySQL to SQLite.</li>
 <li><strong>Move a whole database to another kind</strong>, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.</li>
@@ -113,6 +128,7 @@
 <p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/checkup.webp" alt="A check-up of the sample shop that found one foreign key without an index, with a button that shows the SQL"></p>
 <ul>
 <li><strong>Server activity:</strong> see what runs and who waits for whom, and stop a query.</li>
+<li><strong>How it did over time:</strong> once a minute Storelight notes how fast a server answers, its queries, connections, locks and size, shows days and weeks of it, and tells you when the server stops answering.</li>
 <li><strong>Back up and restore</strong> a whole database.</li>
 <li><strong>Test a backup</strong>: Storelight restores it into a database made for the test, compares it with the database now, and deletes it again.</li>
 <li><strong>Watch rows change</strong> while a program runs: each row that came, changed or left, with the values before and after.</li>
