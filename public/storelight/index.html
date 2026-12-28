@@ -255,10 +255,13 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   </table></div>
 </section></div>
 
-<div class="in"><section class="fresh"><!--new--><h2>New in 1.78</h2>
+<div class="in"><section class="fresh"><!--new--><h2>New in 1.79</h2>
 <ul>
-<li>Connect to Amazon Athena with an access key or an AWS profile. It is under Trino. Listing tables and columns costs nothing, and each result says how much Athena read. <em>Stop</em> stops the query in AWS too</li>
-<li>Connect to MotherDuck with an access token. It is under DuckDB, and works as a DuckDB file does</li>
+<li>Change the primary key of a table that exists, in <em>Change structure</em>: add or remove a column, or give a key to a table that has none. For MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, BigQuery and Snowflake, and in DuckDB for a table without a key</li>
+<li>SQLite: change the type, the default and NOT NULL of a column that exists, and add or remove foreign keys. The table is made again with all its rows, indexes and triggers, or nothing is changed</li>
+<li>Ask AI about a picture: paste a screenshot of an error or a chart next to your question, drop it, or choose a file. Up to four go along, and they are made smaller first</li>
+<li>Open encrypted SQLite files, made with SQLCipher 1 to 4 and some other programs. Enter the password in the connection. A backup of such a file has the same password</li>
+<li>When a change to an Oracle table fails part of the way, the message says how many steps were already done</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section></div>
 
