@@ -55,6 +55,7 @@
 <ul>
 <li><strong>Vim keys,</strong> if your fingers know them.</li>
 <li><strong>Build by clicking:</strong> choose tables and columns, and watch the SQL being written.</li>
+<li><strong>From the log of your app:</strong> paste a line that Rails, Django, SQLAlchemy, Hibernate, Prisma, Sequelize or PostgreSQL wrote, and it becomes a query that runs, with its values filled in.</li>
 <li><strong>Snippets and saved queries:</strong> give a query a short name and type it anywhere.</li>
 <li><strong>See before it runs:</strong> a risky statement shows how many rows it would change.</li>
 <li><strong>Ask AI:</strong> have a query written, explained or fixed. <a href="../ask-ai/">How that works</a>.</li>
@@ -91,7 +92,8 @@
 <li><strong>Compare rows</strong> of two tables to see which are missing, extra or different.</li>
 <li><strong>Copy tables</strong> between databases, even from MySQL to SQLite.</li>
 <li><strong>Move a whole database to another kind</strong>, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.</li>
-<li><strong><a href="../check/">Check migration files</a></strong> in a terminal or in pull requests, before a change loses data or stops your app.</li>
+<li><strong>Branches of a database:</strong> make a full copy beside the first one, try your changes there, compare the two, and take over what you want as SQL. For MySQL, MariaDB, PostgreSQL and SQL Server.</li>
+<li><strong><a href="../check/">Check migration files</a></strong> in a terminal, in pull requests or <a href="https://marketplace.visualstudio.com/items?itemName=cmsdev.storelight">while you write in VS Code</a>, before a change loses data or stops your app.</li>
 <li><strong>Join different databases:</strong> put a MySQL table and a MongoDB collection into one query.</li>
 </ul>
 <h2 id="fill-a-table-with-test-data">Fill a table with test data</h2>
@@ -106,6 +108,7 @@
 <li><strong>Test a backup</strong>: Storelight restores it into a database made for the test, compares it with the database now, and deletes it again.</li>
 <li><strong>Watch rows change</strong> while a program runs: each row that came, changed or left, with the values before and after.</li>
 <li><strong>Users and rights:</strong> create users and choose what each may do.</li>
+<li><strong>What it cost:</strong> the last 30 days of BigQuery and Snowflake by day, person, warehouse and query, at a price you can change. This was tested against servers of our own, not yet against the real services.</li>
 </ul>
 <p>Not every database can do all of this. <a href="../databases/#what-works-where">What works where</a> has the table, and the <a href="../guide/">guide</a> has the details.</p>
 <div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
