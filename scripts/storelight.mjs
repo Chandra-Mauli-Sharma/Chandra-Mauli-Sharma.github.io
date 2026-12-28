@@ -36,7 +36,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -112,12 +112,12 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake, Trino | InfluxDB | Cassandra, DynamoDB | MongoDB, CouchDB, Firestore, Qdrant | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
+| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena | InfluxDB | Cassandra, DynamoDB | MongoDB, CouchDB, Firestore, Qdrant | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
 |---|---|---|---|---|---|---|---|---|---|
 | Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | Edit rows or documents | Yes | Yes | With a query | Points | Yes | Yes | Yes | Yes | Yes |
@@ -210,7 +210,7 @@ Open a file, or make a new one. Nothing has to be installed. From version 1.77, 
 
 ## DuckDB and data files
 
-Open a \`.duckdb\` file, or open CSV, Excel and JSON files straight as tables. A query can read Parquet files too, with \`SELECT * FROM 'sales/*.parquet'\`.
+Open a \`.duckdb\` file, or open CSV, Excel and JSON files straight as tables. A query can read Parquet files too, with \`SELECT * FROM 'sales/*.parquet'\`. From version 1.78, Storelight also connects to MotherDuck with a token. That was not yet tested against MotherDuck's own service.
 
 ## ClickHouse
 
@@ -227,6 +227,10 @@ Enter your account, and sign in with an access token or a private key. Browse da
 ## Trino
 
 Enter a user name, and a password or a token if the server wants one. Every catalog shows as a database, and one query can join tables of several. Read plans, make tables, import files, and see or stop what runs.
+
+## Amazon Athena
+
+From version 1.78. Sign in with your AWS profile or with keys. Browse the tables of your data catalog, write SQL on the files in S3, and see how much each query read, because Amazon charges by that. This was tested against a server of our own, not yet against Amazon's.
 
 ## InfluxDB
 
