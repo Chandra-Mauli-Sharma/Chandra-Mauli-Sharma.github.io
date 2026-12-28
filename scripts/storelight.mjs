@@ -328,6 +328,7 @@ The editor knows your tables, columns and foreign keys. It writes whole joins, o
 
 - **Vim keys,** if your fingers know them.
 - **Build by clicking:** choose tables and columns, and watch the SQL being written.
+- **From the log of your app:** paste a line that Rails, Django, SQLAlchemy, Hibernate, Prisma, Sequelize or PostgreSQL wrote, and it becomes a query that runs, with its values filled in.
 - **Snippets and saved queries:** give a query a short name and type it anywhere.
 - **See before it runs:** a risky statement shows how many rows it would change.
 - **Ask AI:** have a query written, explained or fixed. [How that works](../ask-ai/).
@@ -384,7 +385,8 @@ Create and change tables, draw a whole database with its keys, and compare stagi
 - **Compare rows** of two tables to see which are missing, extra or different.
 - **Copy tables** between databases, even from MySQL to SQLite.
 - **Move a whole database to another kind**, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.
-- **[Check migration files](../check/)** in a terminal or in pull requests, before a change loses data or stops your app.
+- **Branches of a database:** make a full copy beside the first one, try your changes there, compare the two, and take over what you want as SQL. For MySQL, MariaDB, PostgreSQL and SQL Server.
+- **[Check migration files](../check/)** in a terminal, in pull requests or [while you write in VS Code](https://marketplace.visualstudio.com/items?itemName=cmsdev.storelight), before a change loses data or stops your app.
 - **Join different databases:** put a MySQL table and a MongoDB collection into one query.
 
 ## Fill a table with test data
@@ -404,6 +406,7 @@ The check-up reads what the server knows about its tables and finds missing keys
 - **Test a backup**: Storelight restores it into a database made for the test, compares it with the database now, and deletes it again.
 - **Watch rows change** while a program runs: each row that came, changed or left, with the values before and after.
 - **Users and rights:** create users and choose what each may do.
+- **What it cost:** the last 30 days of BigQuery and Snowflake by day, person, warehouse and query, at a price you can change. This was tested against servers of our own, not yet against the real services.
 
 Not every database can do all of this. [What works where](../databases/#what-works-where) has the table, and the [guide](../guide/) has the details.`,
   },
@@ -448,6 +451,7 @@ Do you already use Claude, Cursor or another AI tool? Then you may not need a ke
 - **You say who may do what.** Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.
 - **A second person says yes.** They see every row before and after, and a yes saves exactly that.
 - **Forms for everyone else.** Write a query once, and people who don't write SQL fill in a form.
+- **An address for programs.** A form that reads gives its rows to a script or a spreadsheet as JSON or CSV, with a key and without a database password.
 - **AI tools, each in one person's name.** Claude or Cursor can never do more than the person whose key it uses.
 - **It fits on a phone.** Answer a change from wherever you are.
 - **You can look back.** The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.
@@ -475,6 +479,10 @@ ${team('Forms for people who don\'t write SQL')}
 ## AI tools
 
 ${team('AI tools')}
+
+## For programs
+
+${team('For programs')}
 
 ## On a phone
 
