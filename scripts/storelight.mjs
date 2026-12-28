@@ -36,7 +36,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -112,24 +112,24 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena | InfluxDB | Cassandra, DynamoDB | MongoDB, CouchDB, Firestore, Qdrant | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
-|---|---|---|---|---|---|---|---|---|---|
-| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Edit rows or documents | Yes | Yes | With a query | Points | Yes | Yes | Yes | Yes | Yes |
-| Query language | SQL | SQL | SQL | InfluxQL, Flux, SQL | CQL, PartiQL | Commands, requests | Cypher | Requests and SQL | Commands |
-| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Design tables | Yes | Yes | Columns | No | With a query | No | With a query | With a request | No |
-| Diagram | Yes | Yes | No | No | No | No | Graph of a result | No | No |
-| Compare two databases | Yes | Yes | No | No | No | No | No | No | No |
-| Back up and restore | Yes | Yes | No | No | No | No | No | No | No |
-| Data checks | Yes | Yes | Yes | No | No | No | No | No | No |
-| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | Redshift, Spanner, SAP HANA, Db2 | ClickHouse, BigQuery, Snowflake, Databricks, Trino, Amazon Athena | InfluxDB | Cassandra, DynamoDB, Cosmos DB | MongoDB, CouchDB, Firestore, Qdrant | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Edit rows or documents | Yes | Yes | Yes, Redshift with a query | With a query | Points | Yes | Yes | Yes | Yes | Yes |
+| Query language | SQL | SQL | SQL | SQL | InfluxQL, Flux, SQL | CQL, PartiQL, SQL | Commands, requests | Cypher | Requests and SQL | Commands |
+| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Design tables | Yes | Yes | Yes | Columns | No | With a query | No | With a query | With a request | No |
+| Diagram | Yes | Yes | Yes | No | No | No | No | Graph of a result | No | No |
+| Compare two databases | Yes | Yes | No | No | No | No | No | No | No | No |
+| Back up and restore | Yes | Yes | No | No | No | No | No | No | No | No |
+| Data checks | Yes | Yes | Yes | Yes | No | No | No | No | No | No |
+| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 
 ## MySQL and MariaDB
 
@@ -232,6 +232,18 @@ Enter a user name, and a password or a token if the server wants one. Every cata
 
 From version 1.78. Sign in with your AWS profile or with keys. Browse the tables of your data catalog, write SQL on the files in S3, and see how much each query read, because Amazon charges by that. This was tested against a server of our own, not yet against Amazon's.
 
+## Amazon Redshift, Databricks and Google Spanner
+
+From version 1.80. Redshift has a tile of its own, which also lists materialized views, tables in S3 and shared tables, and says in a plan where rows are sent between the nodes. For Databricks, enter the workspace, a SQL warehouse and an access token: tables of Unity Catalog show without starting the warehouse. Spanner has editing, transactions, the table designer and the diagram. Redshift and Databricks were tested against servers of our own and Spanner against Google's emulator, not yet against the real services.
+
+## SAP HANA and IBM Db2
+
+From version 1.80, without installing their clients. Edit rows in a transaction, write SQLScript or SQL PL procedures, design tables, read plans, import files, and see or stop what runs. Both were tested on real servers, HANA 2 express and Db2 11.5 for Linux. HANA Cloud, and Db2 on z/OS or in the cloud, were not.
+
+## Azure Cosmos DB
+
+From version 1.80, for the NoSQL API. Sign in with a key or with Microsoft Entra. Browse, filter and edit items, run queries over all partitions, and change or delete many items with one statement. This was tested against Microsoft's emulator, not yet against Azure.
+
 ## InfluxDB
 
 Versions 1, 2 and 3. Measurements show as tables with the newest points first. Write InfluxQL, Flux on version 2 or SQL on version 3, and draw the result as a chart. Versions 1, 2 and 3 were tested on real servers, InfluxDB Cloud was not.
@@ -281,7 +293,7 @@ Sources: [TablePlus](https://www.tableplus.com/pricing), [DBeaver editions](http
 
 - **AI asks first.** An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.
 - **You can try it now.** [Open it in your browser](../try/) with a sample shop. Nothing to install and no account.
-- **One app, and all of it free.** SQL databases, MongoDB, CouchDB, Qdrant, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB, Firestore and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
+- **One app, and all of it free.** SQL databases, MongoDB, CouchDB, Qdrant, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB, Azure Cosmos DB, Firestore and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
 - **Databases together.** Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.
 
 ![Storelight shows the change that an AI tool wants to make, with the old values beside the new ones](../img/approve.webp)
