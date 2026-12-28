@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One client for MongoDB, Redis and SQL databases | Storelight</title>
-<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <meta property="og:title" content="MongoDB, Redis and SQL databases in one app">
-<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -20,10 +20,10 @@
 <body>
 <header>
 <nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../features/">Features</a><a href="../databases/" aria-current="page">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../download/">Download</a><a href="../try/" class="try">Try it</a></nav>
-<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
+<div><h1>MongoDB, Redis and SQL databases in one app</h1><p>What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#firestore">Firestore</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite-turso-and-cloudflare-d1">SQLite, Turso and Cloudflare D1</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#trino">Trino</a><a href="#amazon-athena">Amazon Athena</a><a href="#influxdb">InfluxDB</a><a href="#couchdb">CouchDB</a><a href="#qdrant">Qdrant</a><a href="#neo4j">Neo4j</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#firestore">Firestore</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite-turso-and-cloudflare-d1">SQLite, Turso and Cloudflare D1</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#trino">Trino</a><a href="#amazon-athena">Amazon Athena</a><a href="#amazon-redshift-databricks-and-google-spanner">Amazon Redshift, Databricks and Google Spanner</a><a href="#sap-hana-and-ibm-db2">SAP HANA and IBM Db2</a><a href="#azure-cosmos-db">Azure Cosmos DB</a><a href="#influxdb">InfluxDB</a><a href="#couchdb">CouchDB</a><a href="#qdrant">Qdrant</a><a href="#neo4j">Neo4j</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
 <div class="text"><p>Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.</p>
 <h2 id="what-works-where">What works where</h2>
 <div class="wide"><table>
@@ -32,9 +32,10 @@
 <th></th>
 <th>MySQL, MariaDB, PostgreSQL, SQL Server, Oracle</th>
 <th>SQLite, DuckDB</th>
-<th>ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena</th>
+<th>Redshift, Spanner, SAP HANA, Db2</th>
+<th>ClickHouse, BigQuery, Snowflake, Databricks, Trino, Amazon Athena</th>
 <th>InfluxDB</th>
-<th>Cassandra, DynamoDB</th>
+<th>Cassandra, DynamoDB, Cosmos DB</th>
 <th>MongoDB, CouchDB, Firestore, Qdrant</th>
 <th>Neo4j</th>
 <th>Elasticsearch, OpenSearch</th>
@@ -52,11 +53,13 @@
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Edit rows or documents</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes, Redshift with a query</td>
 <td>With a query</td>
 <td>Points</td>
 <td>Yes</td>
@@ -70,8 +73,9 @@
 <td>SQL</td>
 <td>SQL</td>
 <td>SQL</td>
+<td>SQL</td>
 <td>InfluxQL, Flux, SQL</td>
-<td>CQL, PartiQL</td>
+<td>CQL, PartiQL, SQL</td>
 <td>Commands, requests</td>
 <td>Cypher</td>
 <td>Requests and SQL</td>
@@ -79,6 +83,7 @@
 </tr>
 <tr>
 <td>Charts and dashboards</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -100,9 +105,11 @@
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Design tables</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Columns</td>
@@ -115,6 +122,7 @@
 </tr>
 <tr>
 <td>Diagram</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>No</td>
@@ -136,11 +144,13 @@
 <td>No</td>
 <td>No</td>
 <td>No</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Back up and restore</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>No</td>
 <td>No</td>
 <td>No</td>
 <td>No</td>
@@ -154,6 +164,7 @@
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 <td>No</td>
 <td>No</td>
 <td>No</td>
@@ -163,6 +174,7 @@
 </tr>
 <tr>
 <td>Ask AI and MCP</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -226,6 +238,12 @@ GROUP BY customer;
 <p>Enter a user name, and a password or a token if the server wants one. Every catalog shows as a database, and one query can join tables of several. Read plans, make tables, import files, and see or stop what runs.</p>
 <h2 id="amazon-athena">Amazon Athena</h2>
 <p>From version 1.78. Sign in with your AWS profile or with keys. Browse the tables of your data catalog, write SQL on the files in S3, and see how much each query read, because Amazon charges by that. This was tested against a server of our own, not yet against Amazon&#39;s.</p>
+<h2 id="amazon-redshift-databricks-and-google-spanner">Amazon Redshift, Databricks and Google Spanner</h2>
+<p>From version 1.80. Redshift has a tile of its own, which also lists materialized views, tables in S3 and shared tables, and says in a plan where rows are sent between the nodes. For Databricks, enter the workspace, a SQL warehouse and an access token: tables of Unity Catalog show without starting the warehouse. Spanner has editing, transactions, the table designer and the diagram. Redshift and Databricks were tested against servers of our own and Spanner against Google&#39;s emulator, not yet against the real services.</p>
+<h2 id="sap-hana-and-ibm-db2">SAP HANA and IBM Db2</h2>
+<p>From version 1.80, without installing their clients. Edit rows in a transaction, write SQLScript or SQL PL procedures, design tables, read plans, import files, and see or stop what runs. Both were tested on real servers, HANA 2 express and Db2 11.5 for Linux. HANA Cloud, and Db2 on z/OS or in the cloud, were not.</p>
+<h2 id="azure-cosmos-db">Azure Cosmos DB</h2>
+<p>From version 1.80, for the NoSQL API. Sign in with a key or with Microsoft Entra. Browse, filter and edit items, run queries over all partitions, and change or delete many items with one statement. This was tested against Microsoft&#39;s emulator, not yet against Azure.</p>
 <h2 id="influxdb">InfluxDB</h2>
 <p>Versions 1, 2 and 3. Measurements show as tables with the newest points first. Write InfluxQL, Flux on version 2 or SQL on version 3, and draw the result as a chart. Versions 1, 2 and 3 were tested on real servers, InfluxDB Cloud was not.</p>
 <h2 id="couchdb">CouchDB</h2>
@@ -240,6 +258,7 @@ GROUP BY customer;
 <h2 id="what-it-cannot-do-yet">What it cannot do yet</h2>
 <ul>
 <li><strong>SQL Server:</strong> a Windows account needs its password typed, because Storelight cannot use the one you are signed in to Windows with by itself. The port of a named instance is asked from SQL Server Browser over UDP 1434, which does not work through an SSH tunnel or a proxy, so give the port there. Windows and Microsoft Entra sign-in were tested against a server of our own, and not yet against a real domain or an Azure database.</li>
+<li><strong>PostgreSQL:</strong> going through a function line by line works for code in PL/pgSQL. The extension does not show variables that hold a whole row, and it writes a missing value as NULL, just like the word. A function that waits at a line keeps its locks, so use a server for testing. If Storelight is killed at that moment, the server goes on holding the function until someone goes through a function of that database with Storelight again.</li>
 <li><strong>MySQL:</strong> SSL certificates issued to an IP address cannot be checked, so use a host name with the strictest encryption setting. A structure change that fails part of the way cannot be undone, as on Oracle.</li>
 <li><strong>Oracle:</strong> binary values of more than 2,000 bytes can be read but not written, and signing in with a wallet or with Kerberos is not supported.</li>
 <li><strong>DuckDB:</strong> takes foreign keys only when a table is created, and cannot change the columns of a table that others refer to.</li>
@@ -247,6 +266,12 @@ GROUP BY customer;
 <li><strong>Turso, libSQL and Cloudflare D1:</strong> were tested against a libSQL server and against the D1 engine that Cloudflare gives out for local use, and not yet against an account at Turso or Cloudflare. Both count the rows that are read, so tables do not show how many rows they have. A PRAGMA holds only for its own statement, and a check cannot be added or removed once a table exists. D1 keeps no transaction open: changed rows are still saved all together or not at all, but manual commit, <em>Undo</em> and rehearsing a change do not work, and an import or a restore that fails keeps what came before. Turso ends a transaction that is left open for some seconds.</li>
 <li><strong>Amazon Athena:</strong> was tested against a server that imitates it, and not yet against an account at Amazon. Rows cannot be edited in the grid, and the designer, renaming and emptying a table are not offered, because most tables there are only files in S3. Write such changes as SQL, which Iceberg tables take. Each INSERT makes a new file, so import only small files.</li>
 <li><strong>MotherDuck:</strong> was tested with a file in place of the database, and not yet against an account there. It has no indexes and triggers of its own.</li>
+<li><strong>Google Spanner:</strong> was tested against Google&#39;s own emulator, and not yet against an instance in Google Cloud. The emulator shows no query plans, so <em>Explain</em> was only tried with a plan written after Google&#39;s documentation. Databases with the PostgreSQL dialect, backups, and change streams are not supported.</li>
+<li><strong>Amazon Redshift:</strong> was written after Amazon&#39;s documentation and tested against a PostgreSQL that stands in for it, and not yet against a real cluster. Signing in with IAM is not supported, so use a user name and a password, or a command that prints one. It cannot change the type of a column, except to make a <code>varchar</code> longer.</li>
+<li><strong>Databricks:</strong> was written after Databricks&#39; documentation and tested against a server that imitates it, and not yet against a real workspace. One result can hold at most 25 MB, also in an export, so export a large table in parts. Signing in through a browser is not supported. Tables of <code>hive_metastore</code> need the warehouse to be listed, and have no diagram.</li>
+<li><strong>SAP HANA:</strong> was tested with SAP HANA express 2.0, also over an encrypted connection, and not yet with SAP HANA Cloud. You sign in with a user and a password only. A change to a table cannot be undone when it fails part of the way.</li>
+<li><strong>IBM Db2:</strong> was tested with Db2 11.5, also over an encrypted connection, and not with Db2 for z/OS or IBM i, Db2 on Cloud, or column-organized tables. The library that speaks to Db2 is young, and its own authors call it an alpha version, so try it on a copy before you trust it with data that matters. You sign in with a user and a password only.</li>
+<li><strong>Azure Cosmos DB:</strong> was tested against Microsoft&#39;s emulator, and not yet against an account in Azure, so signing in with Microsoft Entra was not tried either. Changes are saved one by one, because the server only saves items of one partition together. Stored procedures, triggers, functions and the change feed are not shown, and <em>Explain</em> and searching in every value are not offered. Only the main address of the account is asked, not the regions near you. Numbers have the precision that JSON has in Cosmos DB, about 15 digits.</li>
 <li><strong>MongoDB:</strong> no diagram, comparison, copy between connections, test data, user management or backup yet. Commands are read by Storelight, so JavaScript such as variables and functions does not work. On a server without a replica set, several changes are saved one after the other, and the app says so before you save.</li>
 <li><strong>Redis:</strong> has none of these either, and no search in every value. Storelight connects to one server at a time, so in a cluster you see the keys of that server only. Commands that listen, such as <code>SUBSCRIBE</code> and <code>MONITOR</code>, do not work in a query tab. Sorting or filtering by what keys hold looks at the first 10,000 of a group. Collections of more than 1,000 parts and streams can be looked at, but only be changed with a command.</li>
 <li><strong>ClickHouse:</strong> no users, comparison, diagram, copy between connections, test data or backup here yet, and an import that fails part of the way keeps the rows before it.</li>
