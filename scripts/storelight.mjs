@@ -204,9 +204,9 @@ Aggregations come back as rows, so you can chart them, export them or pin them t
 
 Connect to Oracle 12.1 or later without installing its client. Edit rows, design tables, and write PL/SQL blocks, procedures, packages and triggers. What a block prints shows below it, and a routine that does not compile says on which line and why. Manage users and their rights, compare two schemas, and save a schema as one SQL file that can be restored under another name.
 
-## SQLite
+## SQLite, Turso and Cloudflare D1
 
-Open a file, or make a new one. Nothing has to be installed. Compare two files and get the SQL that makes them alike. The [page to try Storelight](../try/) runs on SQLite too, in your browser.
+Open a file, or make a new one. Nothing has to be installed. From version 1.77, Storelight also connects to Turso, to other libSQL servers and to Cloudflare D1, with their address and a token. Compare two files and get the SQL that makes them alike. The [page to try Storelight](../try/) runs on SQLite too, in your browser.
 
 ## DuckDB and data files
 
