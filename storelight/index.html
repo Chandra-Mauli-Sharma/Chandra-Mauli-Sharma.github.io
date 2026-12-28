@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storelight: database client for MySQL, PostgreSQL, MongoDB, Redis and more</title>
-<meta name="description" content="A free, universal database client and SQL editor for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, with an MCP server that asks before AI changes anything. Free, for macOS, Windows and Linux.">
+<meta name="description" content="A free, universal database client and SQL editor for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, with an MCP server that asks before AI changes anything. Free, for macOS, Windows and Linux.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelight","description":"A universal database client and SQL editor for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis, with AI help and an MCP server.","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","operatingSystem":"macOS, Windows, Linux","url":"https://chandra-mauli-sharma.github.io/storelight/","image":"https://chandra-mauli-sharma.github.io/storelight/og-image.png","screenshot":"https://chandra-mauli-sharma.github.io/storelight/img/table.webp","installUrl":"https://www.npmjs.com/package/@cmsdev/storelight","author":{"@type":"Person","name":"Chandra Mauli Sharma","url":"https://chandra-mauli-sharma.github.io/"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Storelight","description":"A universal database client and SQL editor for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, with AI help and an MCP server.","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","operatingSystem":"macOS, Windows, Linux","url":"https://chandra-mauli-sharma.github.io/storelight/","image":"https://chandra-mauli-sharma.github.io/storelight/og-image.png","screenshot":"https://chandra-mauli-sharma.github.io/storelight/img/table.webp","installUrl":"https://www.npmjs.com/package/@cmsdev/storelight","author":{"@type":"Person","name":"Chandra Mauli Sharma","url":"https://chandra-mauli-sharma.github.io/"}}
 </script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:title" content="Storelight">
-<meta property="og:description" content="Let AI work with your database, without giving it the keys. A free desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis.">
+<meta property="og:description" content="Let AI work with your database, without giving it the keys. A free desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -145,7 +145,7 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
     <header class="hero" id="top">
       <h1>Let AI work with your database, <span>without giving it the keys.</span></h1>
       <div>
-        <p>Storelight is a free, open-source desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Elasticsearch and Redis. You choose what AI can see, and you approve each change it wants to make.</p>
+        <p>Storelight is a free, open-source desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis. You choose what AI can see, and you approve each change it wants to make.</p>
         <div class="run"><code>npx storelight@latest</code><button type="button">Copy</button></div>
         <p class="or"><a href="try/">Try it in your browser first</a></p>
         <p class="needs">For macOS, Windows and Linux, with Node.js 20.6 or later. Without it, <a href="download/">download the app</a>.</p>
@@ -251,12 +251,14 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   </table></div>
 </section></div>
 
-<div class="in"><section class="fresh"><!--new--><h2>New in 1.71</h2>
+<div class="in"><section class="fresh"><!--new--><h2>New in 1.72</h2>
 <ul>
-<li>An API from a saved query, on the server for teams: a form that reads answers a web address with its rows as JSON or CSV. A program uses the key of a person, sees no more than that person, and each call is in the record</li>
-<li>Fix a failing query of an app: paste the line from the log of Rails, Django, SQLAlchemy, Hibernate, Prisma, Sequelize or PostgreSQL, and the editor makes it a query that runs, with its values filled in</li>
-<li>Branches of a database: right-click a MySQL, MariaDB, PostgreSQL or SQL Server database and choose <em>Make a branch…</em> for a full copy beside it on the same server. Try anything there, compare it with where it came from, take over what you want as SQL, and delete it again</li>
-<li>What it cost, for BigQuery and Snowflake: the last 30 days by day, person, warehouse and query, in money at a price you can change</li>
+<li>One question across several databases: in Ask AI, choose <em>Ask several databases at once…</em>, tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask in plain words. Rows that have to be joined are joined on your computer, and only the result goes to the AI service</li>
+<li>Migration files with a history: right-click a database, <em>Migrations…</em>, and choose a folder of SQL files. Storelight runs the new ones in order, remembers in the database which ran and by whom, points out what loses data before you run it, takes a change back, and takes over from Flyway, Prisma, dbmate, goose and golang-migrate</li>
+<li>Hindi: choose the language in the settings. The everyday screens are translated, and the rest stays in English for now</li>
+<li>Your phone: scan a code and see your dashboards, run saved queries that only read, check how a server is doing, and allow or refuse what an AI tool wants to change. It works on the same Wi-Fi while Storelight is open, is off until you turn it on, and goes through nobody else&#39;s server</li>
+<li>Plugins: small pieces of JavaScript that add ways to copy rows, look at them, or change a query. They run apart from everything else, without the network, your files or your databases</li>
+<li>Firestore: see collections as tables, also those below documents, filter and edit documents, write queries as in the library for Node.js, count and add up, import and export files, and use it with Ask AI and MCP</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section></div>
 
@@ -268,7 +270,7 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
     <div><dt>No silent overwrites</dt><dd>If someone changed a row after you opened it, nothing is saved and you are told.</dd></div>
     <div><dt>Production stands out</dt><dd>Those connections ask before every write, and ask for their name before anything destructive.</dd></div>
     <div><dt>Passwords are encrypted</dt><dd>The key stays in the keychain of your own system.</dd></div>
-    <div><dt>All or nothing</dt><dd>Row changes and imports run in one transaction. If one row fails, none is saved. ClickHouse, Cassandra, DynamoDB and Elasticsearch are the exceptions, because they cannot undo.</dd></div>
+    <div><dt>All or nothing</dt><dd>Row changes and imports run in one transaction. If one row fails, none is saved. ClickHouse, Cassandra, DynamoDB, Elasticsearch and a few others are the exceptions, because they cannot undo.</dd></div>
   </dl>
   <p class="more"><a href="safety/">What it protects, and what it doesn’t</a></p>
 </section></div>

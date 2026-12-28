@@ -23,7 +23,7 @@
 <div><h1>What you can do with Storelight</h1><p>A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.</p></div>
 </header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#see-a-change-before-you-make-it">See a change before you make it</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#see-mistakes-before-the-server-does">See mistakes before the server does</a><a href="#know-that-your-data-is-right">Know that your data is right</a><a href="#test-with-real-data-without-the-risk">Test with real data, without the risk</a><a href="#know-where-a-number-comes-from">Know where a number comes from</a><a href="#find-out-why-it-is-slow-right-now">Find out why it is slow right now</a><a href="#know-what-you-keep-about-people">Know what you keep about people</a><a href="#share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#design-and-compare">Design and compare</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#see-a-change-before-you-make-it">See a change before you make it</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#see-mistakes-before-the-server-does">See mistakes before the server does</a><a href="#know-that-your-data-is-right">Know that your data is right</a><a href="#test-with-real-data-without-the-risk">Test with real data, without the risk</a><a href="#know-where-a-number-comes-from">Know where a number comes from</a><a href="#find-out-why-it-is-slow-right-now">Find out why it is slow right now</a><a href="#know-what-you-keep-about-people">Know what you keep about people</a><a href="#share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#design-and-compare">Design and compare</a><a href="#take-it-with-you">Take it with you</a><a href="#make-it-yours">Make it yours</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
 <div class="text"><p>Everything on this page is in the free app. Most of it also works on the <a href="../try/">page where you can try it</a>.</p>
 <h2 id="look-at-your-data">Look at your data</h2>
 <p>Open a table and sort, filter and page through it. Filter from the right-click menu, follow a foreign key to the row it points at, and see a column&#39;s empty, different and most common values without a query.</p>
@@ -59,6 +59,7 @@
 <li><strong>Snippets and saved queries:</strong> give a query a short name and type it anywhere.</li>
 <li><strong>See before it runs:</strong> a risky statement shows how many rows it would change.</li>
 <li><strong>Ask AI:</strong> have a query written, explained or fixed. <a href="../ask-ai/">How that works</a>.</li>
+<li><strong>Ask several databases at once:</strong> tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask one question in plain words. The rows are joined on your computer.</li>
 </ul>
 <h2 id="see-mistakes-before-the-server-does">See mistakes before the server does</h2>
 <p>Some queries run without an error and still give the wrong answer. Storelight underlines the usual ones while you write, says why, and changes most of them with one click. <em>Review</em> also finds large tables without a fitting index.</p>
@@ -94,7 +95,15 @@
 <li><strong>Move a whole database to another kind</strong>, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.</li>
 <li><strong>Branches of a database:</strong> make a full copy beside the first one, try your changes there, compare the two, and take over what you want as SQL. For MySQL, MariaDB, PostgreSQL and SQL Server.</li>
 <li><strong><a href="../check/">Check migration files</a></strong> in a terminal, in pull requests or <a href="https://marketplace.visualstudio.com/items?itemName=cmsdev.storelight">while you write in VS Code</a>, before a change loses data or stops your app.</li>
+<li><strong>Migration files with a history:</strong> choose a folder of SQL files, and Storelight runs the new ones in order, remembers which ran, and takes a change back. It takes over from Flyway, Prisma, dbmate, goose and golang-migrate.</li>
 <li><strong>Join different databases:</strong> put a MySQL table and a MongoDB collection into one query.</li>
+</ul>
+<h2 id="take-it-with-you">Take it with you</h2>
+<p>Scan a code, and your phone shows your dashboards, runs saved queries that only read, tells you what slows a server down, and lets you allow or refuse what an AI tool wants to change. It works on the same Wi-Fi while Storelight is open on your computer, and is off until you turn it on.</p>
+<h2 id="make-it-yours">Make it yours</h2>
+<ul>
+<li><strong>Plugins:</strong> a small piece of JavaScript adds a way to copy rows, to look at them, or to change a query. It runs apart from everything else, without the network, your files or your databases.</li>
+<li><strong>In Hindi:</strong> choose the language in the settings. The everyday screens are translated, and the rest is in English for now.</li>
 </ul>
 <h2 id="fill-a-table-with-test-data">Fill a table with test data</h2>
 <p>Storelight reads the names, types and links of the columns, and suggests believable names, prices and dates. You see examples before anything is added.</p>
