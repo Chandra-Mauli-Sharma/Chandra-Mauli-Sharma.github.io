@@ -36,7 +36,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -112,12 +112,12 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake, Trino | InfluxDB | Cassandra, DynamoDB | MongoDB, CouchDB, Firestore | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
+| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | ClickHouse, BigQuery, Snowflake, Trino | InfluxDB | Cassandra, DynamoDB | MongoDB, CouchDB, Firestore, Qdrant | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
 |---|---|---|---|---|---|---|---|---|---|
 | Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | Edit rows or documents | Yes | Yes | With a query | Points | Yes | Yes | Yes | Yes | Yes |
@@ -236,6 +236,10 @@ Versions 1, 2 and 3. Measurements show as tables with the newest points first. W
 
 Each database shows as a table with its documents as rows. Edit them, send requests such as \`POST /orders/_find\`, read views and make indexes.
 
+## Qdrant
+
+Each collection shows as a table with its points as rows: the id, the fields of the payload and the vectors. Filter and edit them, import files, and send requests such as \`POST /collections/products/points/scroll\`. Press *By meaning* to find points by what they mean. Qdrant cannot tell whether someone else changed the same field meanwhile, so the last change stays. It was tested on real servers, Qdrant Cloud was not.
+
 ## Neo4j
 
 Each label and each type of relationship shows as a table that you can edit. Write Cypher with suggestions, see how a query runs, and draw the result as a graph. Double-click a node to bring what it is connected to.
@@ -273,7 +277,7 @@ Sources: [TablePlus](https://www.tableplus.com/pricing), [DBeaver editions](http
 
 - **AI asks first.** An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.
 - **You can try it now.** [Open it in your browser](../try/) with a sample shop. Nothing to install and no account.
-- **One app, and all of it free.** SQL databases, MongoDB, CouchDB, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB, Firestore and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
+- **One app, and all of it free.** SQL databases, MongoDB, CouchDB, Qdrant, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB, Firestore and Elasticsearch, with dashboards, notebooks, schedules and comparing included.
 - **Databases together.** Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.
 
 ![Storelight shows the change that an AI tool wants to make, with the old values beside the new ones](../img/approve.webp)
@@ -311,7 +315,7 @@ You have an email address or an order number, and don't know which table it is i
 
 ## Search by what words mean
 
-Look for *something warm for a winter trip* and find the wool coat. When a table has a column of vectors, press *By meaning* and write what you look for, or right-click a row for those that mean the same. It works in PostgreSQL with pgvector and in DuckDB, with a model on your own computer or of a service.
+Look for *something warm for a winter trip* and find the wool coat. When a table has a column of vectors, press *By meaning* and write what you look for, or right-click a row for those that mean the same. It works in PostgreSQL with pgvector, in DuckDB and in Qdrant, with a model on your own computer or of a service.
 
 ## Change rows without surprises
 
