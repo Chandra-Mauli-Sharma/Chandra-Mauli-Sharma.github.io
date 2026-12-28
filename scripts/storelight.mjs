@@ -309,6 +309,10 @@ You have an email address or an order number, and don't know which table it is i
 
 ![A search for Tanaka in the whole database, with the two columns it is in and how many rows match](../img/find.webp)
 
+## Search by what words mean
+
+Look for *something warm for a winter trip* and find the wool coat. When a table has a column of vectors, press *By meaning* and write what you look for, or right-click a row for those that mean the same. It works in PostgreSQL with pgvector and in DuckDB, with a model on your own computer or of a service.
+
 ## Change rows without surprises
 
 Edit in the table or in a form. Nothing is saved until you have seen the exact SQL. If someone else changed the row in the meantime, nothing is saved and you are told.
@@ -317,6 +321,16 @@ Edit in the table or in a form. Nothing is saved until you have seen the exact S
 
 - **Take it back:** undo puts rows back after saving, and also after an UPDATE or DELETE that you ran yourself.
 - **All or nothing:** changes that you save together are saved together, or not at all, where the database can do that.
+
+- **Find and replace** a text in one column or in the whole table, with every row shown before and after.
+
+## One spelling for the same thing
+
+A column that people fill in by hand soon has Mumbai, "mumbai " and Bombay in it. *Clean up* lists the values that mean the same and what they become. Storelight finds the ones that differ in capitals and spaces by itself, and AI finds typing mistakes, short forms and old names. You choose, and rehearse it before anything changes.
+
+## See who changed a row, and when
+
+Right-click a table and choose *Keep every change*. From then on the database writes down each change itself, also those of your other programs: who, when, and the row before and after. Put an old value or a deleted row back with one press. For PostgreSQL, MySQL, MariaDB, SQL Server and SQLite.
 
 ## See a change before you make it
 
@@ -342,6 +356,8 @@ The editor knows your tables, columns and foreign keys. It writes whole joins, o
 - **Snippets and saved queries:** give a query a short name and type it anywhere.
 - **See before it runs:** a risky statement shows how many rows it would change.
 - **Ask AI:** have a query written, explained or fixed. [How that works](../ask-ai/).
+- **Translate a query** from one kind of database to another, such as MySQL to PostgreSQL. It works without AI, and tells you where the rows could differ.
+- **Speed test:** run two queries in turns, on one database or on two, and see which is faster and whether that may be chance.
 - **Ask several databases at once:** tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask one question in plain words. The rows are joined on your computer.
 
 ## See mistakes before the server does
@@ -383,9 +399,13 @@ One switch covers names, email addresses, phone numbers and the like, everywhere
 ![A query for sales by month and category, with its result as a line chart](../img/chart.webp)
 
 - **Charts, maps and pivot tables** from any result.
-- **Dashboards** with cards from all your databases, filters, and alerts when a number crosses a limit.
+- **Dashboards** with cards from all your databases, filters, and alerts when a number crosses a limit, also in Slack, Microsoft Teams or an email.
 - **Notebooks** that keep text, queries and results on one page.
-- **Schedules** that run a query every morning and save its rows as Excel or CSV.
+- **Schedules** that run a query every morning, save its rows as Excel or CSV, and send the file by email.
+
+## Find out why a number changed
+
+Sales fell from one month to the next. Press *Why?* and pick the two months. AI writes queries that split the number by region, product and more. Storelight runs them, checks that the parts add up, and names the part that made the change. The rows stay on your computer.
 
 ## Design and compare
 
@@ -393,6 +413,7 @@ Create and change tables, draw a whole database with its keys, and compare stagi
 
 ![A diagram of six tables and the keys that link them](../img/diagram.webp)
 
+- **Draw a database:** draw new tables in the diagram, pull a line from a column to another table for a foreign key, and create it all at once, after seeing the SQL.
 - **Compare rows** of two tables to see which are missing, extra or different.
 - **Copy tables** between databases, even from MySQL to SQLite.
 - **Move a whole database to another kind**, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.
@@ -423,6 +444,7 @@ The check-up reads what the server knows about its tables and finds missing keys
 ![A check-up of the sample shop that found one foreign key without an index, with a button that shows the SQL](../img/checkup.webp)
 
 - **Server activity:** see what runs and who waits for whom, and stop a query.
+- **How it did over time:** once a minute Storelight notes how fast a server answers, its queries, connections, locks and size, shows days and weeks of it, and tells you when the server stops answering.
 - **Back up and restore** a whole database.
 - **Test a backup**: Storelight restores it into a database made for the test, compares it with the database now, and deletes it again.
 - **Watch rows change** while a program runs: each row that came, changed or left, with the values before and after.
@@ -444,6 +466,7 @@ Not every database can do all of this. [What works where](../databases/#what-wor
 - **Fix:** press *Fix with AI* below an error.
 - **Make faster:** it reads the plan, suggests a better query or an index, and you can measure both.
 - **More than queries:** let it write filters, dashboards, notebooks, and descriptions of your tables.
+- **Your own words:** say once what “active customer” or “GMV” means in your database, and every answer follows it. AI tools that you let in know it too.
 
 ## Which AI
 

@@ -251,14 +251,14 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   </table></div>
 </section></div>
 
-<div class="in"><section class="fresh"><!--new--><h2>New in 1.72</h2>
+<div class="in"><section class="fresh"><!--new--><h2>New in 1.73</h2>
 <ul>
-<li>One question across several databases: in Ask AI, choose <em>Ask several databases at once…</em>, tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask in plain words. Rows that have to be joined are joined on your computer, and only the result goes to the AI service</li>
-<li>Migration files with a history: right-click a database, <em>Migrations…</em>, and choose a folder of SQL files. Storelight runs the new ones in order, remembers in the database which ran and by whom, points out what loses data before you run it, takes a change back, and takes over from Flyway, Prisma, dbmate, goose and golang-migrate</li>
-<li>Hindi: choose the language in the settings. The everyday screens are translated, and the rest stays in English for now</li>
-<li>Your phone: scan a code and see your dashboards, run saved queries that only read, check how a server is doing, and allow or refuse what an AI tool wants to change. It works on the same Wi-Fi while Storelight is open, is off until you turn it on, and goes through nobody else&#39;s server</li>
-<li>Plugins: small pieces of JavaScript that add ways to copy rows, look at them, or change a query. They run apart from everything else, without the network, your files or your databases</li>
-<li>Firestore: see collections as tables, also those below documents, filter and edit documents, write queries as in the library for Node.js, count and add up, import and export files, and use it with Ask AI and MCP</li>
+<li>Search by meaning: when a table has a column of vectors, press <em>By meaning</em> and write what you look for, or right-click a row for <em>Rows that mean the same…</em>. For PostgreSQL with pgvector and DuckDB, with a model of Ollama, OpenAI or another service like it</li>
+<li>History of a table: right-click it, choose <em>History of changes…</em> and press <em>Keep every change</em>. From then on you see who added, changed or deleted a row, when, and what was there before, also when another program did it, and you can put it back. For PostgreSQL, MySQL, MariaDB, SQL Server and SQLite</li>
+<li>Your own words for AI: in Ask AI, choose <em>Teach it your own words…</em> and say once what “active customer” or “GMV” means in this database. Every answer follows it, and so do AI tools that use the connection through MCP</li>
+<li>How a server did over days and weeks: open <em>Server activity</em>, choose <em>Over time</em> and press <em>Start watching</em>. Once a minute Storelight notes how fast it answers, its queries, connections, waits for locks, reads from memory and size, points out what stands out, and tells you when the server stops answering. For MySQL, MariaDB, PostgreSQL, SQL Server and Oracle</li>
+<li>Clean up a column: Mumbai, &quot;mumbai &quot; and Bombay become one. Right-click a value and choose <em>Clean up</em>. Storelight finds what differs in capitals and spaces by itself, and AI finds typing mistakes, short forms and old names. You choose what changes, and a rehearsal shows every row before and after first</li>
+<li>AI explains why a number changed: press <em>Why?</em> under a result such as sales by month, or choose <em>Explain a change</em> on a dashboard card, and pick two points. AI writes queries that split the number by region, product and more. Storelight runs them, checks that the parts add up, and names the part that made the change. The rows stay on your computer</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section></div>
 
