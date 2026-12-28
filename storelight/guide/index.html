@@ -65,6 +65,8 @@
 <li><strong>Tables:</strong> browse, sort, filter and page. Edit, add and delete rows, then review the SQL before it is saved. Follow foreign keys in both directions, filter from the right-click menu, and paste a block from a spreadsheet.</li>
 <li><strong>Views:</strong> <em>View</em> below the rows shows them as a table, as cards, or as text in JSON, YAML, CSV and other formats. <em>Rows side by side</em> turns the table around, so that a few records can be compared; select them first, and choose <em>Only what differs</em>. In the table, right-click a column to keep it in sight at the left, and choose <em>Taller rows</em> in <em>View</em> to read long values.</li>
 <li><strong>Value panel:</strong> <em>Value</em> shows one value in full, or its whole row. It also says what a value means: the time in a number, a UUID, a ULID or an ObjectId, what a token (JWT) holds, and the text in Base64, hex or a web address. The signature of a token is not checked.</li>
+<li><strong>JSON as a tree:</strong> when a value is JSON, choose <em>Tree</em> in the value panel to open and close its parts. The button beside a part copies its path, such as <code>items[0].name</code>. Large numbers stay as they are written.</li>
+<li><strong>Go to a column:</strong> in a wide table or result, press ⌘L and type a part of its name. A hidden column shows again when you go to it.</li>
 <li><strong>Copying:</strong> ⌘C copies the selected cells. A spreadsheet, a document or a mail gets a real table, in which 007 stays 007, and a text editor gets plain text. ⇧⌘C adds the column names. Right-click, or choose <em>Copy</em> below the rows, for CSV, JSON, SQL inserts, SQL updates, Markdown, or the different values of a column as a list for <code>IN (…)</code>. <em>More ways to copy…</em> shows the rows in every format before you copy them, such as a text table, YAML, XML, SQL deletes, a SQL query of the values, Python, JavaScript and PHP, with the separator and the word for NULL that you choose. A value that is too large to show is read in full first, up to 50 at a time, when its row has a key. Pasting into another table of Storelight keeps NULL apart from an empty text.</li>
 <li><strong>Rows:</strong> <em>Value</em> below a table shows the selected value in full, or its whole row as a form that you can edit. ⌘F finds words in the rows shown, and ⌘Z takes back edits before you save them. Right-click a column&#39;s name to sort by it, hide it or fit it to its values. <em>Lower rows</em> in Settings fits more on the screen.</li>
 <li><strong>Rehearse a change:</strong> write one or more INSERT, UPDATE, DELETE or MERGE statements and choose <em>Rehearse</em>. Storelight runs them on a connection of its own, reads the rows before and after, and takes everything back. You see each row that changes, is added or removed, also in tables that change along with it through foreign keys and triggers. <em>Save exactly this</em> runs it once more and saves it only if it does the same as what you saw. If the data has changed since, nothing is saved and you see what it would do now. Times such as <code>NOW()</code> may move on, and new automatic numbers may differ. The change can then be undone, unless a trigger wrote rows too. The question before a dangerous statement offers <em>Rehearse first</em>, and so does the question when an AI tool wants to change something.
@@ -104,6 +106,9 @@ This is a transaction on the real database, not a copy: the rows it touches are 
 <li><strong>Snippets:</strong> give a saved query a short name with the lightning button beside it, and type that name in any editor to put the query there. Parts written as <code>${name}</code> are filled in one after the other with Tab. A few are built in: <code>sel</code>, <code>cnt</code>, <code>dup</code>, <code>ins</code>, <code>upd</code> and <code>cte</code>, at the start of a statement.</li>
 <li><strong>Before a risky statement runs,</strong> you see how many rows it would change and the first of them. Ask AI can check a statement for mistakes first.</li>
 <li><strong>Undo a statement:</strong> after an <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> in a query tab, <em>Undo this change</em> below it puts its rows back, or takes the new ones out, for up to 1,000 rows and while the app is open. You see the SQL first, and nothing happens when someone changed one of the rows in the meantime. It needs a primary key, and does not cover rows that an <code>INSERT</code> takes from a query, an <code>INSERT</code> with <code>ON CONFLICT</code> or <code>RETURNING</code>, scripts of more than 10 statements, or transactions that you commit yourself. To do this Storelight reads the rows before and after the statement, unless finding them takes over two seconds. What a trigger or a cascade did in other tables stays. Turn it off in Settings if you do not want it. It works for the SQL databases except ClickHouse.</li>
+<li><strong>After an error in a script:</strong> a script stops at the first statement that fails. <em>Run the other…</em> below the error runs the rest and does not stop at the next error. Each result and each error gets its own tab. With an open transaction, nothing goes on.</li>
+<li><strong>Rename in a query:</strong> put the cursor on the short name of a table, a name from <code>WITH</code> or a column from <code>AS</code>, and press F2 (or <em>Rename in This Query</em> in the Query menu). Every place is selected, so you type the new name once. Names that belong to the database stay as they are.</li>
+<li><strong>Fold a query:</strong> move the pointer to the left of the text and press the arrow to fold a part in brackets, such as a query in <code>WITH</code>.</li>
 </ul>
 <h3 id="working-with-results">Working with results</h3>
 <ul>
@@ -180,6 +185,7 @@ This is a transaction on the real database, not a copy: the rows it touches are 
 <ul>
 <li><strong>Tabs:</strong> drag them into the order you like, right-click one to close the others or to duplicate a query, and bring back a closed one with ⇧⌘T. A tab that was closed with unsaved changes comes back without them. Queries and tables are open again when you start Storelight, and a table connects when you ask for it.</li>
 <li><strong>Two tabs side by side:</strong> right-click a tab and choose <em>Show at the side</em>, drag it to the right half, or press Cmd+\ (Ctrl+). Commands go to the side that you used last.</li>
+<li><strong>Color:</strong> choose one of six for buttons, marks and what is selected in Settings. The colors for staging and production stay as they are.</li>
 <li><strong>Your phone:</strong> choose <em>Your Phone…</em> in the View menu, turn it on, and scan the code with the camera of a phone on the same Wi-Fi. The code works once, for five minutes. The phone shows your dashboards, runs saved queries that only read, shows what slows a server down, and lets you allow or refuse what an AI tool wants to change. It sees only what is saved in Storelight and cannot write queries of its own, and hidden values stay hidden. It works while Storelight is open. What is sent is locked with a key that only this phone and your computer have. The page itself comes over plain HTTP, so someone who controls the network could change it: use it on a network you trust. <em>Remove</em> leaves a phone out at once.</li>
 <li><strong>Language:</strong> choose English or Hindi in the settings. The everyday screens are in Hindi: connections, tables, the editor, copying, saving, search and settings. Other screens, messages of the databases and answers of the AI stay as they are for now. Names and values from your databases are never translated.</li>
 <li><strong>New versions:</strong> an Update button appears when a newer version is on npm. To find out, the app asks npm once a day and sends nothing about you or your databases. You can turn this off in Settings.</li>
@@ -410,6 +416,14 @@ npx storelight query Shop --saved &quot;Monthly sales&quot; --output sales.xlsx
 <tr>
 <td>⌘F</td>
 <td>Find in the rows shown</td>
+</tr>
+<tr>
+<td>⌘L</td>
+<td>Go to a column by its name</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Rename a short name everywhere in the query, or edit a cell</td>
 </tr>
 <tr>
 <td>⌘Z / ⇧⌘Z</td>

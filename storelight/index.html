@@ -105,7 +105,7 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
 .play p{color:var(--soft);margin-top:14px;max-width:32em}
 .button{display:inline-block;padding:15px 24px;border-radius:12px;background:var(--deep);color:#f1fbf8;font-weight:600;text-decoration:none}
 .button:hover{background:var(--teal)}
-.play .go{margin-top:24px}.play .note{font-size:15.5px}
+.film .shot{display:block;width:100%;height:auto;margin-top:28px}.play .go{margin-top:24px}.play .note{font-size:15.5px}
 .more{margin-top:44px}.more a{font-weight:600}
 .fresh{padding-block:clamp(48px,6vw,84px)}
 .fresh ul{margin:22px 0 20px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;color:var(--soft)}
@@ -160,6 +160,10 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   <div><h2>Try it before you install it</h2><p>The real app runs in your browser, with a made-up shop of 1,500 orders. Filter the customers, change a price, draw a chart, and see what happens when an AI asks to change your data.</p>
     <p class="go"><a class="button" href="try/">Open the sample shop</a></p><p class="note">No account, and nothing leaves your browser.</p></div>
   <a href="try/" tabindex="-1" aria-hidden="true"><img class="shot" src="img/summary.webp" width="1920" height="1176" loading="lazy" alt=""></a>
+</section>
+<section class="in film" id="demo">
+  <h2>See it in one minute</h2>
+  <video class="shot" controls playsinline preload="none" width="1920" height="1080" poster="img/demo.webp" src="demo.mp4" aria-label="A tour of Storelight without sound: sample data, a chart, editing rows, writing a query, rehearsing a change, a diagram and the MCP page"></video>
 </section>
 <section class="in why" id="why">
   <div class="pair flip">
@@ -251,12 +255,14 @@ nav .try:hover{background:var(--lit-edge);text-decoration:none!important}
   </table></div>
 </section></div>
 
-<div class="in"><section class="fresh"><!--new--><h2>New in 1.74</h2>
+<div class="in"><section class="fresh"><!--new--><h2>New in 1.76</h2>
+<p>For everyday work with queries and wide tables:</p>
 <ul>
-<li>Qdrant: see collections as tables with the payload and vectors of each point, filter, edit, import and export, write its requests, search by meaning, and use it with Ask AI and MCP</li>
-<li><code>npx storelight --version</code> says which version it is</li>
-<li>The form of a connection has no large gap in it anymore</li>
-<li>The MCP page shows all your connections. From the sixth on, they were hidden until you scrolled inside the list</li>
+<li>Rename a short name, a name from <code>WITH</code> or a column from <code>AS</code> everywhere in a query: put the cursor on it and press F2</li>
+<li>Fold parts of a long query, such as the queries in <code>WITH</code></li>
+<li>When a statement in a script fails, <em>Run the other…</em> runs the rest, past every other error, and each result and error gets its own tab</li>
+<li>Go to a column of a wide table by a part of its name, with ⌘L or Ctrl+L</li>
+<li>JSON as a tree in the value panel, with a button that copies the path of a part</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section></div>
 
