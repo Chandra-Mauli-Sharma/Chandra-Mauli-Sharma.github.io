@@ -19,10 +19,12 @@ const attribute = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().replaceAll(' ', '-')
 const html = (markdown) => marked.parse(markdown)
   .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, ''))}">${text}</h${n}>`)
-  .replaceAll('<table>', '<div class="wide"><table>').replaceAll('</table>', '</table></div>')
+  .replaceAll('<table>', '<div class="wide" tabindex="0" role="region" aria-label="Table"><table>').replaceAll('</table>', '</table></div>')
+  .replace(/<td>(Yes|No)(?=<\/td>|, )/g, (_, word) => `<td><i class="${word === 'Yes' ? 'ok' : 'no'}">${word}</i>`).replaceAll('</i>, ', '</i> ')
 const sizes = { form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
-const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => name === 'phone' ? `<img class="shot" loading="lazy" height="536"${all.slice(4)}` : `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
+const both = { chart: 'chart', pivot: 'pivot', copy: 'copy', fix: 'fix' }
+const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp" alt="([^"]*)">/g, (all, name, alt) => both[name] ? ['light', 'dark'].map((t) => `<img class="shot ${t[0]}" loading="lazy" width="2320" height="1360" src="../img/app/${both[name]}-${t}.webp" alt="${alt}">`).join('') : all).replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => name === 'phone' ? `<img class="shot" loading="lazy" height="536"${all.slice(4)}` : `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
 /** One part of the guide, without its heading. */
 const part = (name) => { const found = guide.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim() }
 
@@ -36,6 +38,7 @@ const pages = {
   mcp: {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
+    lead: 'Storelight has an MCP server inside. AI tools read the databases you share, and change data only after you approve it.',
     about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
@@ -112,6 +115,7 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
   databases: {
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
+    lead: 'More than 30 databases side by side: what works with each of them, and what is still missing.',
     about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
@@ -623,7 +627,7 @@ Found a hole? [Report it privately](https://github.com/Chandra-Mauli-Sharma/stor
   ].map(([id, name, how, button], i) => `<li data-task="${id}"><details name="task"${i ? '' : ' open'}><summary>${name}</summary><p>${how}</p>${button ? `<button type="button" data-ask="${button[0]}">${button[1]}</button>` : ''}</details></li>`).join('')}</ol>
 <div class="finish" hidden><strong>That was the tour.</strong><p>Now try it with a database of your own.</p><a href="../download/">Get Storelight</a></div></div>
 <div><div class="app"><iframe title="Storelight with a sample shop" allow="clipboard-read; clipboard-write; fullscreen"></iframe></div>
-<div class="bar"><p>Other databases, files and AI need <a href="../download/">the app</a>, which is free.</p><button type="button" class="again">Start again</button><button type="button" class="full">Full screen</button></div></div>
+<div class="bar2"><p>Other databases, files and AI need <a href="../download/">the app</a>, which is free.</p><button type="button" class="again">Start again</button><button type="button" class="full">Full screen</button></div></div>
 <script src="try.js"></script>`,
   },
   news: {
@@ -695,7 +699,7 @@ const foot = (to) => {
   }
   return `<footer class="foot"><div>
 <div class="foot-top">
-<div class="foot-about"><a class="foot-name" href="${to}"><img src="${to}icon.svg" alt="" width="40" height="40">Storelight</a>
+<div class="foot-about"><a class="foot-name" href="${to}"><img src="${to}icon.svg" alt="" width="34" height="34">Storelight</a>
 <p>One free app for all your databases, on macOS, Windows and Linux.</p>
 <a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
 ${Object.entries(columns).map(([name, links]) => `<div><h2>${name}</h2><ul>${links.map(([text, url]) => `<li><a href="${url}">${text}</a></li>`).join('')}</ul></div>`).join('\n')}
@@ -704,8 +708,17 @@ ${Object.entries(columns).map(([name, links]) => `<div><h2>${name}</h2><ul>${lin
 </div></footer>`
 }
 const names = { features: 'Features', databases: 'Databases', mcp: 'MCP', 'ask-ai': 'Ask AI', safety: 'Safety', check: 'Check', teams: 'Teams', compare: 'Compare', guide: 'Guide', news: 'What’s new', download: 'Download', try: 'Try it' }
-/** What the top of every page leads to. The rest is in its foot. */
-const menu = (to, here) => ['features', 'databases', 'mcp', 'teams', 'compare', 'guide', 'download', 'try'].map((p) => `<a href="${to}${p}/"${p === 'try' ? ' class="try"' : ''}${p === here ? ' aria-current="page"' : ''}>${names[p]}</a>`).join('')
+/** The bar at the top of every page. `to` leads from the page to the first one. */
+const icon = (name, paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`
+const bar = (to, here) => {
+  const link = (p, extra = '') => `<a href="${to}${p}/"${extra}${p === here ? ' aria-current="page"' : ''}>${names[p]}</a>`
+  return `<div class="bar"><nav aria-label="Main"><a class="name" href="${to || './'}"><img src="${to}icon.svg" alt="" width="34" height="34">Storelight</a>
+<div class="links">${['features', 'databases', 'mcp', 'teams', 'compare', 'guide'].map((p) => link(p)).join('')}</div>
+<div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)">${icon('find', '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}</button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark">${icon('light', '<path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/>')}</button><a class="b get" href="${to}download/"${here === 'download' ? ' aria-current="page"' : ''}>Download</a><a class="b main" href="${to}try/"${here === 'try' ? ' aria-current="page"' : ''}>Try it</a>
+<details class="menu"><summary class="ic" aria-label="Menu">${icon('menu', '<path d="M4 8h16M4 16h16"/>')}</summary><div>${['features', 'databases', 'mcp', 'ask-ai', 'teams', 'safety', 'compare', 'guide', 'news', 'download'].map((p) => link(p)).join('')}</div></details></div></nav></div>`
+}
+/** Before anything is drawn, so that a dark page does not flash white. */
+const light = `<script>{let t;try{t=localStorage.getItem('storelight-light')}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>`
 /** The one page that goes on well from each. */
 const onward = { features: ['databases', 'See what works with your database'], databases: ['compare', 'Compare it with other clients'], mcp: ['ask-ai', 'Ask AI inside Storelight'], 'ask-ai': ['mcp', 'Use Claude or Cursor instead'], safety: ['guide', 'Read the whole guide'], check: ['safety', 'See how the app protects your data'], teams: ['safety', 'See how your data is protected'], compare: ['features', 'See what it can do'], guide: ['news', 'See what is new'], news: ['guide', 'Read the guide'] }
 for (const [path, page] of Object.entries(pages)) {
@@ -728,20 +741,20 @@ for (const [path, page] of Object.entries(pages)) {
 <meta property="og:image" content="${base}og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data)}</script>
-<link rel="stylesheet" href="../page.css">
-<link rel="stylesheet" href="../foot.css">${path === 'try' ? '\n<link rel="stylesheet" href="try.css">' : ''}${scripts[path] ? `\n<script type="module" src="../${scripts[path]}.js"></script>` : ''}
+${light}
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">${path === 'try' ? '\n<link rel="stylesheet" href="try.css">' : ''}${scripts[path] ? `\n<script type="module" src="../${scripts[path]}.js"></script>` : ''}
 </head>
 <body>
-<header>
-<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>${menu('../', path)}</nav>
-<div><h1>${page.heading}</h1><p>${page.about}</p></div>
-</header>
+${bar('../', path)}
+<header><h1>${page.heading}</h1><p>${page.lead ?? page.about}</p></header>
 <main${page.raw || path === 'download' ? '' : ' class="long"'}>
 ${page.raw ? page.raw() : `${path === 'download' ? '' : contents(page.body)}<div class="text">${pictures(html(page.body)).trim()}
 ${path === 'download' ? '' : `<div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
 <p class="onward"><a href="../${onward[path][0]}/">${onward[path][1]}</a></p></div>`}</div>`}
 </main>
 ${foot('../')}
+<script src="../site.js"></script>
 </body>
 </html>
 `)
@@ -759,5 +772,22 @@ ${marked.parse(lines.slice(0, 6).join('\n')).trim()}
 <p><a href="news/">Every version and what it added</a></p><!--/new-->`
 writeFileSync(first, readFileSync(first, 'utf8')
   .replace(/<!--new-->[\s\S]*<!--\/new-->/, () => fresh)
-  .replace(/<!--menu-->[\s\S]*<!--\/menu-->/, () => `<!--menu-->${menu('')}<!--/menu-->`)
+  .replace(/<!--menu-->[\s\S]*<!--\/menu-->/, () => `<!--menu-->${bar('')}<!--/menu-->`)
   .replace(/<footer[\s\S]*<\/footer>/, () => foot('./')))
+
+/** What the search finds: each part of a page, and each point in a list that has a name of its own. */
+const plain = (text) => text.replace(/<[^>]+>/g, ' ').replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replace(/\s+/g, ' ').trim()
+const short = (given) => { const text = given.charAt(0).toUpperCase() + given.slice(1); return text.length > 180 ? `${text.slice(0, 180).replace(/\s\S*$/, '')}…` : text }
+const index = Object.entries(pages).flatMap(([path, page]) => {
+  if (!page.body) return [{ p: names[path], h: page.heading, t: short(page.about), u: `${path}/` }]
+  const parts = html(page.body).split(/(?=<h[23] id=)/)
+  return [{ p: names[path], h: page.heading, t: short(page.lead ?? page.about), u: `${path}/` }, ...parts.flatMap((part) => {
+    const head = /^<h[23] id="([^"]*)">(.*?)<\/h[23]>/.exec(part)
+    if (!head) return []
+    const at = `${path}/#${head[1]}`
+    const rest = part.slice(head[0].length)
+    const points = [...rest.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/gs)].map(([, name, text]) => ({ p: names[path], h: plain(name).replace(/[:.]$/, ''), t: short(plain(text)), u: `${at}:~:text=${encodeURIComponent(plain(name)).replaceAll('-', '%2D')}` }))
+    return [{ p: names[path], h: plain(head[2]), t: short(plain(rest)), u: at }, ...points]
+  })]
+})
+writeFileSync('public/storelight/search.json', JSON.stringify(index))

@@ -14,14 +14,16 @@
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Storelight","item":"https://chandra-mauli-sharma.github.io/storelight/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://chandra-mauli-sharma.github.io/storelight/features/"}]}</script>
+<script>{let t;try{t=localStorage.getItem('storelight-light')}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../page.css">
-<link rel="stylesheet" href="../foot.css">
 </head>
 <body>
-<header>
-<nav><a class="name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a><a href="../features/" aria-current="page">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../download/">Download</a><a href="../try/" class="try">Try it</a></nav>
-<div><h1>What you can do with Storelight</h1><p>A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.</p></div>
-</header>
+<div class="bar"><nav aria-label="Main"><a class="name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
+<div class="links"><a href="../features/" aria-current="page">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a></div>
+<div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="../download/">Download</a><a class="b main" href="../try/">Try it</a>
+<details class="menu"><summary class="ic" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="../features/" aria-current="page">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../ask-ai/">Ask AI</a><a href="../teams/">Teams</a><a href="../safety/">Safety</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../news/">What’s new</a><a href="../download/">Download</a></div></details></div></nav></div>
+<header><h1>What you can do with Storelight</h1><p>A tour of the free Storelight database client: browse and edit data, write queries, draw charts and dashboards, compare databases, copy rows in 19 formats, and look after a server.</p></header>
 <main class="long">
 <nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#search-by-what-words-mean">Search by what words mean</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#one-spelling-for-the-same-thing">One spelling for the same thing</a><a href="#see-who-changed-a-row-and-when">See who changed a row, and when</a><a href="#see-a-change-before-you-make-it">See a change before you make it</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#see-mistakes-before-the-server-does">See mistakes before the server does</a><a href="#know-that-your-data-is-right">Know that your data is right</a><a href="#test-with-real-data-without-the-risk">Test with real data, without the risk</a><a href="#know-where-a-number-comes-from">Know where a number comes from</a><a href="#find-out-why-it-is-slow-right-now">Find out why it is slow right now</a><a href="#know-what-you-keep-about-people">Know what you keep about people</a><a href="#share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#find-out-why-a-number-changed">Find out why a number changed</a><a href="#design-and-compare">Design and compare</a><a href="#take-it-with-you">Take it with you</a><a href="#make-it-yours">Make it yours</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
 <div class="text"><p>Everything on this page is in the free app. Most of it also works on the <a href="../try/">page where you can try it</a>.</p>
@@ -58,10 +60,10 @@
 <p><img class="shot" loading="lazy" width="1920" height="1172" src="../img/rehearsal.webp" alt="A rehearsal of a price change, with the old and new price of three products"></p>
 <h2 id="copy-it-to-where-you-need-it">Copy it to where you need it</h2>
 <p>Copy cells into a spreadsheet and they arrive as a real table. Or choose one of 19 formats and see the result before you copy: CSV, Markdown, JSON, YAML, SQL inserts, updates and deletes, Python, JavaScript, PHP and more.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/copy.webp" alt="The Copy as window with its list of formats, showing 120 customers as a text table"></p>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/copy-light.webp" alt="The Copy as window with its list of formats, showing 120 customers as a text table"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/copy-dark.webp" alt="The Copy as window with its list of formats, showing 120 customers as a text table"></p>
 <h2 id="write-queries-faster">Write queries faster</h2>
 <p>The editor knows your tables, columns and foreign keys. It writes whole joins, offers the values of an enum, and underlines names that do not exist. When a query fails over a typing mistake, one click corrects it and runs it again.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/fix.webp" alt="A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name"></p>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/fix-light.webp" alt="A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/fix-dark.webp" alt="A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name"></p>
 <ul>
 <li><strong>Vim keys,</strong> if your fingers know them.</li>
 <li><strong>Build by clicking:</strong> choose tables and columns, and watch the SQL being written.</li>
@@ -91,7 +93,7 @@
 <p>One switch covers names, email addresses, phone numbers and the like, everywhere in the app. Exports and copied tables can get made-up values in their place.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/veil.webp" alt="The customers table with names and email addresses covered, and cities and dates still shown"></p>
 <h2 id="turn-results-into-something-to-show">Turn results into something to show</h2>
-<p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/chart.webp" alt="A query for sales by month and category, with its result as a line chart"></p>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/chart-light.webp" alt="A query for sales by month and category, with its result as a line chart"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/chart-dark.webp" alt="A query for sales by month and category, with its result as a line chart"></p>
 <ul>
 <li><strong>Charts, maps and pivot tables</strong> from any result.</li>
 <li><strong>Dashboards</strong> with cards from all your databases, filters, and alerts when a number crosses a limit, also in Slack, Microsoft Teams or an email.</li>
@@ -141,7 +143,7 @@
 </main>
 <footer class="foot"><div>
 <div class="foot-top">
-<div class="foot-about"><a class="foot-name" href="../"><img src="../icon.svg" alt="" width="40" height="40">Storelight</a>
+<div class="foot-about"><a class="foot-name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
 <p>One free app for all your databases, on macOS, Windows and Linux.</p>
 <a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Storelight, listed on Serverdex" width="123" height="40" loading="lazy"></a></div>
 <div><h2>Storelight</h2><ul><li><a href="../try/">Try it in your browser</a></li><li><a href="../download/">Download</a></li><li><a href="../features/">Features</a></li><li><a href="../databases/">Databases</a></li><li><a href="../mcp/">MCP server</a></li><li><a href="../teams/">For teams</a></li><li><a href="../check/">Check pull requests</a></li><li><a href="../compare/">Compare</a></li></ul></div>
@@ -151,5 +153,6 @@
 </div>
 <div class="foot-end"><span>© 2026 <a href="/">Chandra Mauli Sharma</a></span><a href="/EdgeLM/">Also by me: EdgeLM</a><span>Database names belong to their owners. Storelight is independent of them.</span></div>
 </div></footer>
+<script src="../site.js"></script>
 </body>
 </html>

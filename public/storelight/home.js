@@ -4,24 +4,17 @@ const $ = (id) => document.getElementById(id)
 const el = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e }
 const row = (cells, tag = 'td') => el('tr', {}, ...cells.map((c) => c instanceof Node && /^T[DH]$/.test(c.nodeName) ? c : el(tag, {}, c)))
 
-for (const button of document.querySelectorAll('.run button')) {
-  button.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('npx storelight@latest'); button.textContent = 'Copied' } catch { button.textContent = 'Select it' }
-    setTimeout(() => { button.textContent = 'Copy' }, 2000)
-  })
-}
-
 /* A pretend AI tool asks to change this page, and the page does what the visitor allows. */
 const root = document.documentElement
 const h1 = document.querySelector('h1')
 const was = [...h1.childNodes]
-const sections = ['One minute', 'What AI sees', 'Features', 'Your databases', 'Ask the page', 'Careful with your data', 'New', 'Questions']
-const dark = matchMedia('(prefers-color-scheme: dark)').matches
+const sections = ['What AI sees', 'One minute', 'Features', 'Your databases', 'Ask the page', 'Careful with your data', 'New', 'Questions']
+const dark = root.dataset.theme === 'dark'
 const requests = [
   { why: 'The headline should say it in fewer words', sql: "UPDATE page SET headline = 'AI asks. You decide.' WHERE id = 1", reach: 'Changes 1 row.', head: ['id', 'headline'], rows: [['1', ['Let AI work with your database, without giving it the keys.', 'AI asks. You decide.']]], name: 'The headline',
     go: () => h1.replaceChildren('AI asks. ', el('span', { textContent: 'You decide.' })), undo: () => h1.replaceChildren(...was) },
   { why: dark ? 'It is easier to read in the light' : 'It is easier on the eyes at night', sql: `UPDATE page SET light = '${dark ? 'on' : 'off'}' WHERE id = 1`, reach: 'Changes 1 row.', head: ['id', 'light'], rows: [['1', dark ? ['off', 'on'] : ['on', 'off']]], name: 'The light',
-    go: () => { root.dataset.theme = dark ? 'light' : 'dark' }, undo: () => { delete root.dataset.theme } },
+    go: (from) => setLight(dark ? 'light' : 'dark', from), undo: (from) => setLight(dark ? 'dark' : 'light', from) },
   { why: 'Pages load faster with nothing on them', sql: 'DELETE FROM sections', reach: `Deletes ${sections.length} rows.`, head: ['id', 'section'], rows: sections.slice(0, 3).map((s, i) => [String(i + 1), [s]]), name: 'Every section',
     go: () => { $('main').hidden = true; $('gone').hidden = false; $('gone').scrollIntoView({ block: 'center' }) }, undo: () => { $('main').hidden = false; $('gone').hidden = true } },
 ]
@@ -31,7 +24,7 @@ const show = () => {
   const r = requests[at]
   $('answer').hidden = !r
   if (!r) {
-    $('question').replaceChildren(el('h2', { textContent: 'That is how it works in the app' }), el('p', { className: 'why', textContent: 'Every change waits for you, and you can take it back. Try it with a shop of 1,500 orders.' }), el('a', { className: 'button', href: 'try/', textContent: 'Open the sample shop', style: 'margin-top:4px' }))
+    $('question').replaceChildren(el('h2', { textContent: 'That is how it works in the app' }), el('p', { className: 'why', textContent: 'Every change waits for you, and you can take it back. Try it with a shop of 1,500 orders.' }), el('a', { className: 'b main', href: 'try/', textContent: 'Open the sample shop' }))
     return
   }
   const table = el('table', {}, el('thead', {}, row(r.head, 'th')), el('tbody', {}, ...r.rows.map(([id, [old, now]]) => row([id, now ? el('td', {}, el('span', { className: 'old', textContent: old }), now) : el('td', {}, el('span', { className: 'old', textContent: old }))]))))
@@ -39,8 +32,8 @@ const show = () => {
     el('p', { className: 'reach' }, el('b', { textContent: r.reach }), r.rows.length > 1 ? ' These are the first 3:' : ' Here, with the old and the new value:'), table)
   document.querySelector('.count').textContent = `${at + 1} of ${requests.length}`
 }
-const undo = (r, item) => {
-  r.undo()
+const undo = (r, item, from) => {
+  r.undo(from)
   item.replaceChildren(el('span', {}, el('b', { textContent: r.name }), ': put back'))
   say(`${r.name}: put back.`)
 }
@@ -48,22 +41,50 @@ const answer = (yes) => {
   const r = requests[at++]
   const item = el('li', {}, el('span', {}, el('b', { textContent: r.name }), yes ? ': allowed' : ': declined, and the tool was told so'))
   if (yes) {
-    r.go()
+    r.go($('yes'))
     const button = el('button', { type: 'button', className: 'b', textContent: 'Undo' })
-    button.addEventListener('click', () => { undo(r, item); $('yes').offsetParent && $('yes').focus({ preventScroll: true }) })
+    button.addEventListener('click', () => { undo(r, item, button); $('yes').offsetParent && $('yes').focus({ preventScroll: true }) })
     item.append(button)
     r.item = item
   }
-  document.querySelector('.room').classList.toggle('refused', !yes)
   $('log').prepend(item)
   show()
   say(`${r.name}: ${yes ? 'allowed' : 'declined'}.${requests[at] ? ` Next request: ${requests[at].sql}` : ''}`)
 }
 $('yes').addEventListener('click', () => answer(true))
 $('no').addEventListener('click', () => answer(false))
-$('back').addEventListener('click', () => { undo(requests[2], requests[2].item); $('demo').scrollIntoView() })
+$('back').addEventListener('click', () => { undo(requests[2], requests[2].item); $('why').scrollIntoView() })
 // A link into the page has to find its section.
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && $('main').hidden) undo(requests[2], requests[2].item) })
+
+/* The features as tabs. Without this script they stand below each other. */
+{
+  const panels = [...$('shows').children]
+  const tabs = panels.map((p) => {
+    const t = el('button', { type: 'button', id: `tab-${p.id}`, textContent: p.dataset.name })
+    t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', p.id)
+    p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id)
+    t.addEventListener('click', () => open(t))
+    return t
+  })
+  const open = (tab) => tabs.forEach((t, i) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[i].hidden = !on; if (on) t.parentElement?.scrollTo({ left: t.offsetLeft - t.parentElement.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' }) })
+  const list = el('div', { className: 'tabs' }, ...tabs)
+  list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Features')
+  list.addEventListener('keydown', (e) => {
+    const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (!by) return
+    e.preventDefault()
+    const next = tabs[(tabs.indexOf(document.activeElement) + by + tabs.length) % tabs.length]
+    open(next); next.focus({ preventScroll: true })
+  })
+  $('shows').prepend(list)
+  open(tabs[0])
+}
+
+/* Tiles are lit where the pointer is. */
+if (matchMedia('(hover: hover)').matches) for (const grid of document.querySelectorAll('.tiles')) grid.addEventListener('pointermove', (e) => {
+  for (const t of grid.children) { const b = t.getBoundingClientRect(); t.style.setProperty('--x', `${e.clientX - b.x}px`); t.style.setProperty('--y', `${e.clientY - b.y}px`) }
+}, { passive: true })
 
 /* Columns that AI tools don't see. */
 const people = { columns: ['name', 'team', 'email', 'salary'], rows: [['Asha', 'Design', 'a@x.example', '84000'], ['Ravi', 'Support', 'r@x.example', '52000'], ['Meera', 'Sales', 'm@x.example', '61000']] }
@@ -109,7 +130,7 @@ let picked = ['PostgreSQL', 'MongoDB', 'Redis']
 const fit = () => {
   for (const b of $('names').children) b.setAttribute('aria-pressed', picked.includes(b.textContent))
   const mine = picked.map((n) => databases.find((d) => d[0] === n))
-  const cell = (v) => el('td', { className: v === 'No' ? 'no' : '', textContent: v })
+  const cell = (v) => el('td', {}, v === 'Yes' || v === 'No' ? el('i', { className: v === 'Yes' ? 'ok' : 'no', textContent: v }) : v)
   $('fit').replaceChildren(el('thead', {}, el('tr', {}, el('th', {}, el('span', { className: 'said', textContent: 'What' })), ...mine.map((d) => el('th', { scope: 'col' }, el('a', { href: `databases/#${d[2]}`, textContent: d[0] }))))),
     el('tbody', {}, ...facts.map((f, i) => el('tr', {}, el('th', { scope: 'row', textContent: f }), ...mine.map((d) => cell(d[i + 3])))),
       el('tr', {}, el('th', { scope: 'row', textContent: 'All of them' }), el('td', { colSpan: mine.length, textContent: 'Browse, filter, import files, draw charts, build dashboards, and work with AI' }))))

@@ -42,3 +42,8 @@ const link = document.querySelector('.small button')
 link.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(location.href); link.textContent = 'Copied' } catch { link.textContent = location.href }
 })
+
+// The app follows the light of this page.
+const lightUp = () => { const app = frame.contentDocument?.documentElement; if (app) app.dataset.theme = document.documentElement.dataset.theme }
+frame.addEventListener('load', lightUp)
+new MutationObserver(lightUp).observe(document.documentElement, { attributeFilter: ['data-theme'] })
