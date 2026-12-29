@@ -30,7 +30,7 @@
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="download/">Download</a><a class="b main" href="try/">Try it</a>
 <details class="menu"><summary class="ic" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="features/">Features</a><a href="databases/">Databases</a><a href="mcp/">MCP</a><a href="ask-ai/">Ask AI</a><a href="teams/">Teams</a><a href="safety/">Safety</a><a href="compare/">Compare</a><a href="guide/">Guide</a><a href="news/">What’s new</a><a href="download/">Download</a></div></details></div></nav></div><!--/menu-->
 <header class="hero" id="top">
-  <a class="pill" href="news/"><b>1.80</b> Step through PostgreSQL functions, and six new databases</a>
+  <a class="pill" href="news/"><b>1.82</b> A clearer app: named pages, and menus you can search</a>
   <h1>Let AI work with your database, <span>without giving it the keys.</span></h1>
   <p>A free, open-source app for more than 30 databases. You choose what AI can see, and you approve each change it wants to make.</p>
   <div class="go"><div class="run"><code>npx storelight@latest</code><button type="button" data-copy="npx storelight@latest">Copy</button></div><a class="b" href="try/">Try it in your browser</a></div>
@@ -138,14 +138,14 @@ FROM features;</textarea><button type="button" class="b main" id="run">Run</butt
   <div class="tiles three"><div class="tile"><h3>You see the change first</h3><p>Edits to rows, documents and tables show the exact statements before anything is saved.</p></div><div class="tile"><h3>Values stay exact</h3><p>Large numbers, decimals and dates appear as the server sent them. Nothing is rounded.</p></div><div class="tile"><h3>No silent overwrites</h3><p>If someone changed a row after you opened it, nothing is saved and you are told.</p></div><div class="tile"><h3>Production stands out</h3><p>Those connections ask before every write, and ask for their name before anything destructive.</p></div><div class="tile"><h3>Passwords are encrypted</h3><p>The key stays in the keychain of your own system.</p></div><div class="tile"><h3>All or nothing</h3><p>Row changes and imports run in one transaction. If one row fails, none is saved. ClickHouse, Cassandra, DynamoDB, Elasticsearch and a few others are the exceptions, because they cannot undo.</p></div></div>
 </section>
 
-<section class="in split fresh"><!--new--><h2>New in 1.80</h2>
+<section class="in split fresh"><!--new--><h2>New in 1.82</h2>
 <ul>
-<li>Go through a function, procedure or trigger function of PostgreSQL line by line: see and change the values at each line, step into the functions it calls, and stop where you like. What it did is taken back at the end, unless you keep it. This needs the extension <code>pldbgapi</code> on the server</li>
-<li>Connect to Google Spanner: browse and edit rows, transactions, imports, the table designer, the diagram with interleaved tables, and query plans</li>
-<li>Connect to Amazon Redshift, as a database of its own instead of as PostgreSQL: its materialized views, tables in S3 and shared tables are listed, and plans show where rows are sent between the nodes</li>
-<li>Connect to Databricks: browse the tables of Unity Catalog without starting a warehouse, run queries and scripts, import files, design tables, and see or stop what runs</li>
-<li>Connect to Azure Cosmos DB for NoSQL, with a key or with Microsoft Entra: browse, filter and edit items, run its queries over all partitions, import files, and change or delete many items with one statement</li>
-<li>Connect to SAP HANA 2 without its client: browse and edit rows, transactions, SQLScript procedures, functions and triggers, imports, the table designer, the diagram, query plans, and see or stop what runs</li>
+<li>The main pages stand at the left with their names: Saved queries, Notebooks, Dashboards, Schedules, History, MCP and Settings. They stay in sight when the sidebar is hidden</li>
+<li>Long menus have headings, and a field at the top: type a few letters to find an action</li>
+<li>New connection: search among the kinds of database, also by the name of a service such as Supabase, Neon or Turso. A connection that you edit shows its own kind only</li>
+<li>Settings are grouped, with each switch at the right</li>
+<li>Empty lists say what belongs there and have the button for the first one</li>
+<li>The buttons above a query stand in groups, the filter of a table takes less room, and all of it fits smaller windows better</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section>
 <section class="in split" id="questions"><h2>Questions</h2><div class="faq">
