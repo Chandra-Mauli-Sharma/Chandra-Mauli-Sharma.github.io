@@ -78,7 +78,7 @@ const PROJECTS = [{
     'A desktop client for MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis. Query and chart data, ask for a query in plain words, edit rows, compare databases and see why a query is slow, on macOS, Windows and Linux.',
   tags: ['TypeScript', 'Electron', 'React', 'SQL', 'MongoDB', 'Redis', 'AI', 'MCP'],
   highlights: [
-    { k: 'Fifteen databases', v: 'One free app for all of them' },
+    { k: 'Over 30 databases', v: 'One free app for all of them' },
     { k: 'You see every change first', v: 'Review a change before it is saved' },
     { k: 'Built-in AI access', v: 'MCP server, with your approval for changes' },
     { k: 'One command to install', v: 'npx storelight@latest' },
