@@ -18,12 +18,12 @@
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../page.css">
 </head>
-<body>
+<body class="p-compare">
 <div class="bar"><nav aria-label="Main"><a class="name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
 <div class="links"><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/" aria-current="page">Compare</a><a href="../guide/">Guide</a></div>
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="../download/">Download</a><a class="b main" href="../try/">Try it</a>
 <details class="menu"><summary class="ic" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../ask-ai/">Ask AI</a><a href="../teams/">Teams</a><a href="../safety/">Safety</a><a href="../compare/" aria-current="page">Compare</a><a href="../guide/">Guide</a><a href="../news/">What’s new</a><a href="../download/">Download</a></div></details></div></nav></div>
-<header><h1>How Storelight compares</h1><p>A free database client beside TablePlus, DBeaver, DataGrip and Beekeeper Studio: prices, licences, databases, MCP, and when another one suits you better.</p></header>
+<header><h1>How Storelight compares</h1><p>Beside TablePlus, DBeaver, DataGrip and Beekeeper Studio, and when one of them suits you better.</p></header>
 <main class="long">
 <nav class="contents" aria-label="On this page"><a href="#why-storelight">Why Storelight</a><a href="#when-another-one-suits-you-better">When another one suits you better</a></nav>
 <div class="text"><p>Checked on 26 December 2026, on the pages linked below. Prices leave out tax.</p>
@@ -89,20 +89,16 @@
 </tbody></table></div>
 <p>Sources: <a href="https://www.tableplus.com/pricing">TablePlus</a>, <a href="https://dbeaver.com/edition/">DBeaver editions</a> and <a href="https://dbeaver.com/switch-to-dbeaver-pro">what PRO adds</a>, <a href="https://www.jetbrains.com/datagrip/">DataGrip</a> and <a href="https://blog.jetbrains.com/datagrip/2025/10/01/datagrip-is-now-free-for-non-commercial-use/">its free licence</a>, <a href="https://beekeeperstudio.io/pricing">Beekeeper Studio</a>. Something out of date? <a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Say so</a>, and it gets fixed.</p>
 <h2 id="why-storelight">Why Storelight</h2>
-<ul>
-<li><strong>AI asks first.</strong> An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.</li>
-<li><strong>You can try it now.</strong> <a href="../try/">Open it in your browser</a> with a sample shop. Nothing to install and no account.</li>
-<li><strong>One app, and all of it free.</strong> SQL databases, MongoDB, CouchDB, Qdrant, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB, Azure Cosmos DB, Firestore and Elasticsearch, with dashboards, notebooks, schedules and comparing included.</li>
-<li><strong>Databases together.</strong> Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.</li>
-</ul>
-<p><img class="shot" loading="lazy" width="1800" height="1066" src="../img/approve.webp" alt="Storelight shows the change that an AI tool wants to make, with the old values beside the new ones"></p>
+<ul class="points"><li><strong>AI asks first</strong><span>An AI tool sees only what you share. You approve the exact statement, with each old value beside the new one, and you can take the change back.</span></li>
+<li><strong>You can try it now</strong><span><a href="../try/">Open it in your browser</a> with a sample shop. Nothing to install and no account.</span></li>
+<li><strong>One app, and all of it free</strong><span>SQL databases, MongoDB, CouchDB, Qdrant, Neo4j, InfluxDB, Redis, Cassandra, DynamoDB, Azure Cosmos DB, Firestore and Elasticsearch, with dashboards, notebooks, schedules and comparing included.</span></li>
+<li><strong>Databases together</strong><span>Join a MySQL table with a MongoDB collection, or put numbers from both on one dashboard.</span></li></ul>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/approve-light.webp" alt="Storelight shows the change that an AI tool wants to make, with the old values beside the new ones"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/approve-dark.webp" alt="Storelight shows the change that an AI tool wants to make, with the old values beside the new ones"></p>
 <h2 id="when-another-one-suits-you-better">When another one suits you better</h2>
-<ul>
-<li><strong>You live in BigQuery or Snowflake.</strong> Storelight opens both, but that is new and not yet tested against the real services. DBeaver and DataGrip have done it for years.</li>
-<li><strong>You write SQL in an IDE all day.</strong> DataGrip comes from the makers of IntelliJ, and its editor does more for long scripts.</li>
-<li><strong>You want an app that starts at once and runs on an iPhone.</strong> TablePlus is built for each system, and has an app for iOS.</li>
-<li><strong>You need years behind it.</strong> Storelight is new and made by one person. The others are older, sign their apps, and have companies that answer support mail.</li>
-</ul>
+<ul class="points"><li><strong>You live in BigQuery or Snowflake</strong><span>Storelight opens both, but that is new and not yet tested against the real services. DBeaver and DataGrip have done it for years.</span></li>
+<li><strong>You write SQL in an IDE all day</strong><span>DataGrip comes from the makers of IntelliJ, and its editor does more for long scripts.</span></li>
+<li><strong>You want an app that starts at once and runs on an iPhone</strong><span>TablePlus is built for each system, and has an app for iOS.</span></li>
+<li><strong>You need years behind it</strong><span>Storelight is new and made by one person. The others are older, sign their apps, and have companies that answer support mail.</span></li></ul>
 <p>You can try it without giving anything up: <a href="../download/">install it</a>, and <em>Bring over connections</em> adds the ones you have in DBeaver, TablePlus and DataGrip. Passwords stay where they are.</p>
 <div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
 <p class="onward"><a href="../features/">See what it can do</a></p></div></div>

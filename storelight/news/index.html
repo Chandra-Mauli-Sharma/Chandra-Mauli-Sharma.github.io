@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../page.css">
 <script type="module" src="../search.js"></script>
 </head>
-<body>
+<body class="p-news">
 <div class="bar"><nav aria-label="Main"><a class="name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
 <div class="links"><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a></div>
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="../download/">Download</a><a class="b main" href="../try/">Try it</a>
@@ -27,7 +27,7 @@
 <header><h1>What is new in Storelight</h1><p>Every version of the Storelight database client and what it added, newest first.</p></header>
 <main class="long">
 <nav class="contents" aria-label="On this page"><a href="#180-29-december-2026">1.80</a><a href="#179-29-december-2026">1.79</a><a href="#178-29-december-2026">1.78</a><a href="#177-28-december-2026">1.77</a><a href="#176-28-december-2026">1.76</a><a href="#175-28-december-2026">1.75</a><a href="#174-28-december-2026">1.74</a><a href="#173-28-december-2026">1.73</a><a href="#172-28-december-2026">1.72</a><a href="#171-28-december-2026">1.71</a><a href="#170-28-december-2026">1.70</a><a href="#169-28-december-2026">1.69</a><a href="#168-28-december-2026">1.68</a><a href="#166-28-december-2026">1.66</a><a href="#165-27-december-2026">1.65</a><a href="#164-27-december-2026">1.64</a><a href="#163-27-december-2026">1.63</a><a href="#162-27-december-2026">1.62</a><a href="#161-27-december-2026">1.61</a><a href="#160-27-december-2026">1.60</a><a href="#159-26-december-2026">1.59</a><a href="#158-26-december-2026">1.58</a><a href="#157-25-december-2026">1.57</a><a href="#156-25-december-2026">1.56</a><a href="#155-25-december-2026">1.55</a><a href="#154-25-december-2026">1.54</a><a href="#153-25-december-2026">1.53</a><a href="#152-25-december-2026">1.52</a><a href="#151-25-december-2026">1.51</a><a href="#144-to-150-24-december-2026">1.44 to 1.50</a><a href="#143-24-december-2026">1.43</a><a href="#142-24-december-2026">1.42</a><a href="#141-24-december-2026">1.41</a><a href="#135-to-140-23-and-24-december-2026">1.35 to 1.40</a><a href="#before-135-december-2026">Before 1.35</a></nav>
-<div class="text"><h2 id="180-29-december-2026">1.80 (29 December 2026)</h2>
+<div class="text"><h2 id="180-29-december-2026">1.80 <small>29 December 2026</small></h2>
 <ul>
 <li>Go through a function, procedure or trigger function of PostgreSQL line by line: see and change the values at each line, step into the functions it calls, and stop where you like. What it did is taken back at the end, unless you keep it. This needs the extension <code>pldbgapi</code> on the server</li>
 <li>Connect to Google Spanner: browse and edit rows, transactions, imports, the table designer, the diagram with interleaved tables, and query plans</li>
@@ -39,7 +39,7 @@
 <li>Send a table or a result to Google Sheets, into a new tab or in place of what a tab holds, by hand or on a schedule. This needs the key file of a service account of Google Cloud</li>
 <li>The everyday screens in five more languages: Spanish, Portuguese, French, German and Chinese, next to English and Hindi. Choose one in Settings</li>
 </ul>
-<h2 id="179-29-december-2026">1.79 (29 December 2026)</h2>
+<h2 id="179-29-december-2026">1.79 <small>29 December 2026</small></h2>
 <ul>
 <li>Change the primary key of a table that exists, in <em>Change structure</em>: add or remove a column, or give a key to a table that has none. For MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, BigQuery and Snowflake, and in DuckDB for a table without a key</li>
 <li>SQLite: change the type, the default and NOT NULL of a column that exists, and add or remove foreign keys. The table is made again with all its rows, indexes and triggers, or nothing is changed</li>
@@ -47,19 +47,19 @@
 <li>Open encrypted SQLite files, made with SQLCipher 1 to 4 and some other programs. Enter the password in the connection. A backup of such a file has the same password</li>
 <li>When a change to an Oracle table fails part of the way, the message says how many steps were already done</li>
 </ul>
-<h2 id="178-29-december-2026">1.78 (29 December 2026)</h2>
+<h2 id="178-29-december-2026">1.78 <small>29 December 2026</small></h2>
 <ul>
 <li>Connect to Amazon Athena with an access key or an AWS profile. It is under Trino. Listing tables and columns costs nothing, and each result says how much Athena read. <em>Stop</em> stops the query in AWS too</li>
 <li>Connect to MotherDuck with an access token. It is under DuckDB, and works as a DuckDB file does</li>
 </ul>
-<h2 id="177-28-december-2026">1.77 (28 December 2026)</h2>
+<h2 id="177-28-december-2026">1.77 <small>28 December 2026</small></h2>
 <ul>
 <li>Connect to Turso, any other libSQL server, and Cloudflare D1. They are under SQLite, and browsing, editing, the table designer, the diagram, import, copying and backup work as with a file</li>
 <li>Checks in the table designer: a condition that every row has to keep, such as <code>price &gt;= 0</code>. <em>Try it</em> counts the rows that break it before you save. For PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite, and new DuckDB tables</li>
 <li>A row that breaks a check says which condition it was</li>
 <li>Move a tab to its own window: drag it out, right-click it, or choose <em>Move Tab to a New Window</em> in the View menu. Closing that window puts the tab back</li>
 </ul>
-<h2 id="176-28-december-2026">1.76 (28 December 2026)</h2>
+<h2 id="176-28-december-2026">1.76 <small>28 December 2026</small></h2>
 <p>For everyday work with queries and wide tables:</p>
 <ul>
 <li>Rename a short name, a name from <code>WITH</code> or a column from <code>AS</code> everywhere in a query: put the cursor on it and press F2</li>
@@ -69,7 +69,7 @@
 <li>JSON as a tree in the value panel, with a button that copies the path of a part</li>
 <li>Choose one of six colors for the app in Settings</li>
 </ul>
-<h2 id="175-28-december-2026">1.75 (28 December 2026)</h2>
+<h2 id="175-28-december-2026">1.75 <small>28 December 2026</small></h2>
 <p>Only fixes and polish. Most were found by using the app like someone who opens it for the first time.</p>
 <ul>
 <li>Storelight no longer uses up the connections that a MySQL or MariaDB server allows a user (<code>max_user_connections</code>). A connection that was idle for two minutes is closed, and sooner when the server allows no more, also between tabs, MCP and the watch over a server. One with an open transaction, a variable or a temporary table stays open</li>
@@ -82,14 +82,14 @@
 <li>SQLite tables show how many rows they have, up to 10,000</li>
 <li><em>Try sample data</em> shows its first result right away</li>
 </ul>
-<h2 id="174-28-december-2026">1.74 (28 December 2026)</h2>
+<h2 id="174-28-december-2026">1.74 <small>28 December 2026</small></h2>
 <ul>
 <li>Qdrant: see collections as tables with the payload and vectors of each point, filter, edit, import and export, write its requests, search by meaning, and use it with Ask AI and MCP</li>
 <li><code>npx storelight --version</code> says which version it is</li>
 <li>The form of a connection has no large gap in it anymore</li>
 <li>The MCP page shows all your connections. From the sixth on, they were hidden until you scrolled inside the list</li>
 </ul>
-<h2 id="173-28-december-2026">1.73 (28 December 2026)</h2>
+<h2 id="173-28-december-2026">1.73 <small>28 December 2026</small></h2>
 <ul>
 <li>Search by meaning: when a table has a column of vectors, press <em>By meaning</em> and write what you look for, or right-click a row for <em>Rows that mean the same…</em>. For PostgreSQL with pgvector and DuckDB, with a model of Ollama, OpenAI or another service like it</li>
 <li>History of a table: right-click it, choose <em>History of changes…</em> and press <em>Keep every change</em>. From then on you see who added, changed or deleted a row, when, and what was there before, also when another program did it, and you can put it back. For PostgreSQL, MySQL, MariaDB, SQL Server and SQLite</li>
@@ -103,7 +103,7 @@
 <li>Find and replace in a table: press <em>Replace</em>, type both texts, and see what changes. Do it on the page, where you save the new values like any edit, or in the whole table, where a rehearsal shows every row before and after first</li>
 <li>Alerts in Slack, Microsoft Teams and email: a schedule or an alert of a dashboard tells a channel or a mailbox too, and an email can bring the saved Excel or CSV file along</li>
 </ul>
-<h2 id="172-28-december-2026">1.72 (28 December 2026)</h2>
+<h2 id="172-28-december-2026">1.72 <small>28 December 2026</small></h2>
 <ul>
 <li>One question across several databases: in Ask AI, choose <em>Ask several databases at once…</em>, tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask in plain words. Rows that have to be joined are joined on your computer, and only the result goes to the AI service</li>
 <li>Migration files with a history: right-click a database, <em>Migrations…</em>, and choose a folder of SQL files. Storelight runs the new ones in order, remembers in the database which ran and by whom, points out what loses data before you run it, takes a change back, and takes over from Flyway, Prisma, dbmate, goose and golang-migrate</li>
@@ -112,18 +112,18 @@
 <li>Plugins: small pieces of JavaScript that add ways to copy rows, look at them, or change a query. They run apart from everything else, without the network, your files or your databases</li>
 <li>Firestore: see collections as tables, also those below documents, filter and edit documents, write queries as in the library for Node.js, count and add up, import and export files, and use it with Ask AI and MCP</li>
 </ul>
-<h2 id="171-28-december-2026">1.71 (28 December 2026)</h2>
+<h2 id="171-28-december-2026">1.71 <small>28 December 2026</small></h2>
 <ul>
 <li>An API from a saved query, on the server for teams: a form that reads answers a web address with its rows as JSON or CSV. A program uses the key of a person, sees no more than that person, and each call is in the record</li>
 <li>Fix a failing query of an app: paste the line from the log of Rails, Django, SQLAlchemy, Hibernate, Prisma, Sequelize or PostgreSQL, and the editor makes it a query that runs, with its values filled in</li>
 <li>Branches of a database: right-click a MySQL, MariaDB, PostgreSQL or SQL Server database and choose <em>Make a branch…</em> for a full copy beside it on the same server. Try anything there, compare it with where it came from, take over what you want as SQL, and delete it again</li>
 <li>What it cost, for BigQuery and Snowflake: the last 30 days by day, person, warehouse and query, in money at a price you can change</li>
 </ul>
-<h2 id="170-28-december-2026">1.70 (28 December 2026)</h2>
+<h2 id="170-28-december-2026">1.70 <small>28 December 2026</small></h2>
 <ul>
 <li>An extension for VS Code: it underlines the statements in a SQL file that lose data, stop an app or rewrite a table, says what is usually done in their place, and has a quick fix for a change that is meant. It also offers Storelight to the AI tools of VS Code through MCP. Each release has it as a <code>.vsix</code> file</li>
 </ul>
-<h2 id="169-28-december-2026">1.69 (28 December 2026)</h2>
+<h2 id="169-28-december-2026">1.69 <small>28 December 2026</small></h2>
 <ul>
 <li>A safety check for database changes: <code>npx storelight check db/migrations</code> reads migration files and says which statements lose data, stop an app that is running or hold a table up, such as a dropped column, a required column without a default or an index that makes writes wait. A <a href="docs/CHECK.md">GitHub Action</a> does it in every pull request, marks the lines and writes one comment. It needs no database and not the app</li>
 <li>Move a whole database to another kind: right-click a database, <em>Move to another database</em>. Tables, rows, foreign keys and views go from any of MySQL, MariaDB, PostgreSQL, SQL Server, Oracle and SQLite to any other. <em>See what changes on the way</em> lists the types that get another name and what cannot be carried over, before anything is made. Afterwards both sides are compared: the rows, the values of each column, and what the numbers add up to. A view whose query the other database does not take is kept in a report, to write it again. The database you move from stays as it is</li>
@@ -134,7 +134,7 @@
 <li>AI tools for a team: each person connects their own Claude, Cursor or another tool to the server for teams with a key. A tool can never do more than its person, hidden columns stay hidden, and a person says yes to each change after seeing every row before and after. It can fill in the forms of the team too. The record says which tool did what</li>
 <li>The page of a team fits on a phone: answer a change, fill in a form, look at a table or the record, and add the page to the home screen</li>
 </ul>
-<h2 id="168-28-december-2026">1.68 (28 December 2026)</h2>
+<h2 id="168-28-december-2026">1.68 <small>28 December 2026</small></h2>
 <ul>
 <li>Storelight for teams: a server that you run with Docker, which everyone opens in a browser. You add the databases once, and nobody else needs a password. Say for each person who may read, who may change, who has to ask first, and which tables and columns stay hidden</li>
 <li>Changes that need a second person: a change runs once and is taken back, and someone else sees the reason and every row before and after. A yes saves exactly that, or nothing if the data has changed since</li>
@@ -147,7 +147,7 @@
 <li>Personal data: right-click a schema and choose <em>Personal data…</em> to see which columns hold something about people and which accounts can read them, and to keep them from AI tools. Enter an email address to find everything about one person in all tables, then save it, empty what is personal, or remove it, after seeing every row that changes</li>
 <li>Slowest queries: <em>Server activity</em> now also shows which statements took a server the most time since it began to count, how often they run, what stands out, and what would help. For MySQL, PostgreSQL, SQL Server, Oracle and ClickHouse</li>
 </ul>
-<h2 id="166-28-december-2026">1.66 (28 December 2026)</h2>
+<h2 id="166-28-december-2026">1.66 <small>28 December 2026</small></h2>
 <ul>
 <li>If you close the prompt of the keychain, Storelight now lets it come up again when a saved password is needed, and you can type the password instead. Until now it showed an error until you restarted the app</li>
 <li>Find databases: lists the database servers that run on this computer or in Docker, and opens one with a click. For a container, the user and password are the ones it was started with</li>
@@ -155,7 +155,7 @@
 <li>Where a column comes from: right-click a column of a result to follow it through queries and views to the tables, with every calculation on the way</li>
 <li>Where it is used: right-click a table or one of its columns to see the keys, views, routines, triggers, saved queries, dashboards, notebooks and schedules that read it</li>
 </ul>
-<h2 id="165-27-december-2026">1.65 (27 December 2026)</h2>
+<h2 id="165-27-december-2026">1.65 <small>27 December 2026</small></h2>
 <ul>
 <li>CouchDB: see databases as tables, filter and edit documents, write <code>_find</code> and other requests, read views, make indexes, import files, and use it with Ask AI and MCP</li>
 <li>Data checks: right-click a table and choose <em>Check the data…</em> to say what should always be true, such as that every order has a customer. Storelight suggests checks, counts the rows that break one, shows them, and can look again on a schedule and notify you</li>
@@ -163,12 +163,12 @@
 <li>Hide personal data: one switch covers names, email addresses, phone numbers, card numbers and the like in every table, query, chart, dashboard and notebook, for when you share your screen. Exports and copied tables can get made-up values in their place, which are the same for one person everywhere, so tables still fit together. AI tools can get covered rows too</li>
 <li>Neo4j: see nodes and relationships as tables, edit them, write Cypher with suggestions, see how a query runs, and draw any result as a graph. Double-click a node to bring what it is connected to</li>
 </ul>
-<h2 id="164-27-december-2026">1.64 (27 December 2026)</h2>
+<h2 id="164-27-december-2026">1.64 <small>27 December 2026</small></h2>
 <ul>
 <li>Trino: browse every catalog, run queries that join several databases, read plans, make and change tables, import files, see and stop what runs, and use it with Ask AI and MCP</li>
 <li>InfluxDB 1, 2 and 3: see measurements as tables with the newest points first, write InfluxQL, Flux or SQL, draw charts, change and import points, and use it with Ask AI and MCP</li>
 </ul>
-<h2 id="163-27-december-2026">1.63 (27 December 2026)</h2>
+<h2 id="163-27-december-2026">1.63 <small>27 December 2026</small></h2>
 <ul>
 <li>Use your connections in a terminal, without opening the app: <code>npx storelight query Shop &quot;SELECT …&quot;</code>. It also reads CSV, Excel, JSON, SQLite and DuckDB files, runs saved queries, and writes ten formats</li>
 <li>Run a command before connecting: one that writes the password, such as those of 1Password and Vault, one that starts a VPN, or a tunnel that goes on while you are connected</li>
@@ -176,14 +176,14 @@
 <li>Compare two DuckDB files, or two schemas of one, and get the SQL that makes them alike. Keep the structure of a DuckDB file and see what changed since</li>
 <li>When a server goes away in the middle of a statement, MySQL, MariaDB and PostgreSQL connections say so at once. Before, they could wait forever</li>
 </ul>
-<h2 id="162-27-december-2026">1.62 (27 December 2026)</h2>
+<h2 id="162-27-december-2026">1.62 <small>27 December 2026</small></h2>
 <ul>
 <li><em>More ways to copy…</em> shows your rows in 19 formats before you copy them: tab-separated, CSV with the separator you choose, a text table, Markdown, HTML, JSON, JSON Lines, YAML, XML, SQL inserts, updates and deletes, a SQL query of the values, Python, JavaScript, PHP and others</li>
 <li><em>View</em> below the rows shows them as cards, side by side to compare a few of them, or as text in JSON, YAML, CSV and other formats</li>
 <li>Keep columns in sight at the left while the others scroll, and choose taller rows for long values</li>
 <li>The value panel says what a value means: the time in a number, a UUID or an ObjectId, what a token (JWT) holds, and the text in Base64, hex or a web address</li>
 </ul>
-<h2 id="161-27-december-2026">1.61 (27 December 2026)</h2>
+<h2 id="161-27-december-2026">1.61 <small>27 December 2026</small></h2>
 <ul>
 <li>Snowflake: browse databases and schemas, run queries and scripts, read plans, make and change tables, import files, and use it with Ask AI and MCP. Sign in with an access token or a private key. It was tested against a server of our own and not yet against Snowflake&#39;s, so please report what does not work</li>
 <li>SQL Server: sign in with a Windows account or with Microsoft Entra, in your browser, with the Azure CLI or as an application, and connect to a named instance without its port. These sign-ins were tested against a server of our own and not yet against a real domain or Azure</li>
@@ -193,12 +193,12 @@
 <li>The result of testing a connection is always in sight</li>
 <li>Large values are copied in full, and a paste from one table to another keeps NULL apart from an empty text</li>
 </ul>
-<h2 id="160-27-december-2026">1.60 (27 December 2026)</h2>
+<h2 id="160-27-december-2026">1.60 <small>27 December 2026</small></h2>
 <ul>
 <li>BigQuery: browse datasets, run queries and scripts, import files, make tables, and use it with Ask AI and MCP. Sign in with a key file or with the Google sign-in of your computer. It was tested against a server of our own and not yet against Google&#39;s, so please report what does not work</li>
 <li>A BigQuery query that would read more than your limit is not run, Explain says what a query would read, and every result says what it did read</li>
 </ul>
-<h2 id="159-26-december-2026">1.59 (26 December 2026)</h2>
+<h2 id="159-26-december-2026">1.59 <small>26 December 2026</small></h2>
 <ul>
 <li>Compare two SQLite files, get the SQL that makes them alike, and see what changed in a file since you kept its structure</li>
 <li>Choose your own keyboard shortcuts</li>
@@ -206,7 +206,7 @@
 <li>Export as an HTML page, XML or JSON Lines</li>
 <li>Generated passwords always hold small and large letters, digits and a sign, which some servers insist on</li>
 </ul>
-<h2 id="158-26-december-2026">1.58 (26 December 2026)</h2>
+<h2 id="158-26-december-2026">1.58 <small>26 December 2026</small></h2>
 <ul>
 <li>Join tables of different databases, such as MySQL with MongoDB, in one query</li>
 <li>Installers for macOS, Windows and Linux that need no Node.js</li>
@@ -218,68 +218,68 @@
 <li>The guide, this list and a way to report a problem are in the Help menu</li>
 <li>Dialogs start where you type, and nothing is cut off in a narrow window</li>
 </ul>
-<h2 id="157-25-december-2026">1.57 (25 December 2026)</h2>
+<h2 id="157-25-december-2026">1.57 <small>25 December 2026</small></h2>
 <ul>
 <li>Show the places in a result on a map, without sending them to a map service</li>
 </ul>
-<h2 id="156-25-december-2026">1.56 (25 December 2026)</h2>
+<h2 id="156-25-december-2026">1.56 <small>25 December 2026</small></h2>
 <ul>
 <li>Keep the structure of a database, see later what changed, and save the changes as a migration</li>
 <li>Find words in the names of tables and columns, and in the code of views and routines</li>
 <li>Names in the answers of Ask AI are checked against your database</li>
 </ul>
-<h2 id="155-25-december-2026">1.55 (25 December 2026)</h2>
+<h2 id="155-25-december-2026">1.55 <small>25 December 2026</small></h2>
 <ul>
 <li>The editor marks tables and columns that your database does not have, and fixes them with one click</li>
 <li>Hold the pointer over a name to see what it stands for</li>
 </ul>
-<h2 id="154-25-december-2026">1.54 (25 December 2026)</h2>
+<h2 id="154-25-december-2026">1.54 <small>25 December 2026</small></h2>
 <ul>
 <li>Undo also takes out added rows</li>
 <li>A report of what AI tools did</li>
 </ul>
-<h2 id="153-25-december-2026">1.53 (25 December 2026)</h2>
+<h2 id="153-25-december-2026">1.53 <small>25 December 2026</small></h2>
 <ul>
 <li>Undo an <code>UPDATE</code> or <code>DELETE</code> that you ran in a query tab</li>
 <li>Several changes of an AI tool with one approval</li>
 </ul>
-<h2 id="152-25-december-2026">1.52 (25 December 2026)</h2>
+<h2 id="152-25-december-2026">1.52 <small>25 December 2026</small></h2>
 <ul>
 <li>Live messages of Redis, PostgreSQL and MongoDB</li>
 </ul>
-<h2 id="151-25-december-2026">1.51 (25 December 2026)</h2>
+<h2 id="151-25-december-2026">1.51 <small>25 December 2026</small></h2>
 <ul>
 <li>Bring connections over from DBeaver, TablePlus, DataGrip, MySQL Workbench and pgAdmin</li>
 <li>Pivot tables</li>
 <li>Compare a result with an earlier one, or with another server</li>
 </ul>
-<h2 id="144-to-150-24-december-2026">1.44 to 1.50 (24 December 2026)</h2>
+<h2 id="144-to-150-24-december-2026">1.44 to 1.50 <small>24 December 2026</small></h2>
 <ul>
 <li>Oracle, DynamoDB, Cassandra, ScyllaDB, Elasticsearch, OpenSearch and DuckDB</li>
 </ul>
-<h2 id="143-24-december-2026">1.43 (24 December 2026)</h2>
+<h2 id="143-24-december-2026">1.43 <small>24 December 2026</small></h2>
 <ul>
 <li>Share queries, notebooks and dashboards through a folder or Git repository</li>
 <li>Build a query by clicking</li>
 <li>Notebooks</li>
 </ul>
-<h2 id="142-24-december-2026">1.42 (24 December 2026)</h2>
+<h2 id="142-24-december-2026">1.42 <small>24 December 2026</small></h2>
 <ul>
 <li>Two tabs side by side</li>
 <li>Limits and undo for AI tools, and other MCP tools in Ask AI</li>
 </ul>
-<h2 id="141-24-december-2026">1.41 (24 December 2026)</h2>
+<h2 id="141-24-december-2026">1.41 <small>24 December 2026</small></h2>
 <ul>
 <li>Schedules, descriptions of tables, and columns that AI tools cannot see</li>
 <li>Undo after saving</li>
 </ul>
-<h2 id="135-to-140-23-and-24-december-2026">1.35 to 1.40 (23 and 24 December 2026)</h2>
+<h2 id="135-to-140-23-and-24-december-2026">1.35 to 1.40 <small>23 and 24 December 2026</small></h2>
 <ul>
 <li>Dashboards with filters, alerts and PDF, and cards that AI writes</li>
 <li>Check-up of keys and indexes, and snippets</li>
 <li>Faster queries with AI, timed before you trust them</li>
 </ul>
-<h2 id="before-135-december-2026">Before 1.35 (December 2026)</h2>
+<h2 id="before-135-december-2026">Before 1.35 <small>December 2026</small></h2>
 <ul>
 <li>MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB, Redis, Valkey and ClickHouse</li>
 <li>Ask AI, and an MCP server that asks before a change</li>

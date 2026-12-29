@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../page.css">
 </head>
-<body>
+<body class="p-databases">
 <div class="bar"><nav aria-label="Main"><a class="name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
 <div class="links"><a href="../features/">Features</a><a href="../databases/" aria-current="page">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a></div>
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="../download/">Download</a><a class="b main" href="../try/">Try it</a>
@@ -188,99 +188,120 @@
 <td><i class="ok">Yes</i></td>
 </tr>
 </tbody></table></div>
-<h2 id="mysql-and-mariadb">MySQL and MariaDB</h2>
+<div class="cols"><section class="card"><h2 id="mysql-and-mariadb">MySQL and MariaDB</h2>
 <p>Paste an address such as <code>mysql://user@host:3306/shop</code>, or fill in the form. Edit rows, design tables, and create views, routines, triggers and events. See who waits for whom on the server, manage users, compare staging with production, and save a database as one SQL file. On Amazon RDS and Aurora you can sign in with AWS instead of a password.</p>
-<h2 id="postgresql">PostgreSQL</h2>
+</section>
+<section class="card"><h2 id="postgresql">PostgreSQL</h2>
 <p>Paste a <code>postgres://</code> address. Schemas, arrays, JSON, enums and PostGIS places show as they are. <em>Explain</em> lays the plan out as a tree and marks the slowest step, the check-up finds missing and unused indexes, and <em>Live messages</em> shows what programs send with <code>NOTIFY</code>. Backups use PostgreSQL&#39;s own <code>pg_dump</code>, which must be installed.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/plan.webp" alt="A query plan with the time, expected rows and actual rows of each step"></p>
-<h2 id="sql-server">SQL Server</h2>
+</section>
+<section class="card"><h2 id="sql-server">SQL Server</h2>
 <p>T-SQL scripts with <code>GO</code> and variables, tables, views, routines and triggers. Sign in with a SQL Server user, a Windows account or Microsoft Entra. For a named instance, write <code>host\INSTANCE</code>. The Windows and Entra sign-ins are new and were tested against a server of our own, not yet against a real domain or Azure.</p>
-<h2 id="mongodb">MongoDB</h2>
+</section>
+<section class="card"><h2 id="mongodb">MongoDB</h2>
 <p>Connect to a server, a replica set or Atlas with a <code>mongodb://</code> or <code>mongodb+srv://</code> address. Documents show as rows, with a column for every field. Edit values and lists in place, and review the commands before they are saved. A query tab takes the commands you know from the shell:</p>
 <pre><code class="language-js">db.orders.aggregate([{ $group: { _id: &quot;$status&quot;, total: { $sum: &quot;$amount&quot; } } }])
 </code></pre>
 <p>The result can be charted, exported to Excel or pinned to a dashboard next to one from MySQL.</p>
-<h2 id="redis-and-valkey">Redis and Valkey</h2>
+</section>
+<section class="card"><h2 id="redis-and-valkey">Redis and Valkey</h2>
 <p>Keys are grouped by the pattern of their names, such as <code>user:*</code>. A group of hashes shows as a table with a column for every field. Edit values, fields and times to live, and see the commands before they run.</p>
-<h2 id="cassandra-and-scylladb">Cassandra and ScyllaDB</h2>
+</section>
+<section class="card"><h2 id="cassandra-and-scylladb">Cassandra and ScyllaDB</h2>
 <p>Page through tables of any size, edit rows, and see the statement before it runs. An edit is saved only if the value is still the one you saw. Lists, sets, maps and your own types are shown and edited as they are written in a query. A query tab takes CQL, batches included, and explains when a query would read the whole table:</p>
 <pre><code class="language-sql">SELECT customer, count(*) AS orders, sum(total) AS spent
 FROM orders
 GROUP BY customer;
 </code></pre>
-<h2 id="dynamodb">DynamoDB</h2>
+</section>
+<section class="card"><h2 id="dynamodb">DynamoDB</h2>
 <p>Enter a region such as <code>ap-south-1</code> and sign in with an access key, or with a profile of the AWS command line tool. Items show as rows, with a column for every attribute, and you can edit them like any other table. A query tab takes PartiQL, and every operation of DynamoDB with its JSON:</p>
 <pre><code class="language-sql">SELECT * FROM &quot;orders&quot; WHERE &quot;customer&quot; = &#39;Asha Rao&#39; AND &quot;total&quot; &gt; 100
 </code></pre>
 <p>AWS charges for what is read, so filter by the partition key of the table or of an index where you can. Without one, a query reads the whole table.</p>
-<h2 id="firestore">Firestore</h2>
+</section>
+<section class="card"><h2 id="firestore">Firestore</h2>
 <p>Collections show as tables, also those below documents. Filter and edit documents, import and export files, and write queries as in the library for Node.js:</p>
 <pre><code class="language-js">db.collection(&#39;orders&#39;).where(&#39;total&#39;, &#39;&gt;&#39;, 100).orderBy(&#39;total&#39;, &#39;desc&#39;).limit(20).get()
 </code></pre>
 <p>Google charges for each document that is read. This is new, and was tested against Google&#39;s own emulator, not yet against a real project.</p>
-<h2 id="elasticsearch-and-opensearch">Elasticsearch and OpenSearch</h2>
+</section>
+<section class="card"><h2 id="elasticsearch-and-opensearch">Elasticsearch and OpenSearch</h2>
 <p>Browse indices, aliases and data streams as tables, filter with words such as <code>status:paid AND total:&gt;100</code>, and edit documents. A query tab takes requests as the console of Kibana does, and also SQL and ES|QL:</p>
 <pre><code>GET /orders/_search
 { &quot;size&quot;: 0, &quot;aggs&quot;: { &quot;city&quot;: { &quot;terms&quot;: { &quot;field&quot;: &quot;city&quot; } } } }
 </code></pre>
 <p>Aggregations come back as rows, so you can chart them, export them or pin them to a dashboard.</p>
-<h2 id="oracle">Oracle</h2>
+</section>
+<section class="card"><h2 id="oracle">Oracle</h2>
 <p>Connect to Oracle 12.1 or later without installing its client. Edit rows, design tables, and write PL/SQL blocks, procedures, packages and triggers. What a block prints shows below it, and a routine that does not compile says on which line and why. Manage users and their rights, compare two schemas, and save a schema as one SQL file that can be restored under another name.</p>
-<h2 id="sqlite-turso-and-cloudflare-d1">SQLite, Turso and Cloudflare D1</h2>
+</section>
+<section class="card"><h2 id="sqlite-turso-and-cloudflare-d1">SQLite, Turso and Cloudflare D1</h2>
 <p>Open a file, or make a new one. Nothing has to be installed. From version 1.77, Storelight also connects to Turso, to other libSQL servers and to Cloudflare D1, with their address and a token. Compare two files and get the SQL that makes them alike. The <a href="../try/">page to try Storelight</a> runs on SQLite too, in your browser.</p>
-<h2 id="duckdb-and-data-files">DuckDB and data files</h2>
+</section>
+<section class="card"><h2 id="duckdb-and-data-files">DuckDB and data files</h2>
 <p>Open a <code>.duckdb</code> file, or open CSV, Excel and JSON files straight as tables. A query can read Parquet files too, with <code>SELECT * FROM &#39;sales/*.parquet&#39;</code>. From version 1.78, Storelight also connects to MotherDuck with a token. That was not yet tested against MotherDuck&#39;s own service.</p>
-<h2 id="clickhouse">ClickHouse</h2>
+</section>
+<section class="card"><h2 id="clickhouse">ClickHouse</h2>
 <p>Connect over HTTP, on port 8123 or 8443. Browse and filter tables, import files, change columns, read query plans, and stop what the server is running. Rows are changed with a query, because ClickHouse tables have no unique keys.</p>
-<h2 id="bigquery">BigQuery</h2>
+</section>
+<section class="card"><h2 id="bigquery">BigQuery</h2>
 <p>Sign in with a key file, or with the Google sign-in of your computer. Google charges by what a query reads, so each connection has a limit of 10 GB, which you can change. A query that would read more is not run, and <em>Explain</em> says what one would read. This is new, and was tested against a server of our own, not yet against Google&#39;s.</p>
-<h2 id="snowflake">Snowflake</h2>
+</section>
+<section class="card"><h2 id="snowflake">Snowflake</h2>
 <p>Enter your account, and sign in with an access token or a private key. Browse databases and schemas, run scripts, read plans, make tables and import files. Rows are changed with a query. This is new too, and not yet tested against Snowflake&#39;s own service. <a href="https://github.com/Chandra-Mauli-Sharma/storelight/issues/new/choose">Tell us</a> what does not work.</p>
-<h2 id="trino">Trino</h2>
+</section>
+<section class="card"><h2 id="trino">Trino</h2>
 <p>Enter a user name, and a password or a token if the server wants one. Every catalog shows as a database, and one query can join tables of several. Read plans, make tables, import files, and see or stop what runs.</p>
-<h2 id="amazon-athena">Amazon Athena</h2>
+</section>
+<section class="card"><h2 id="amazon-athena">Amazon Athena</h2>
 <p>From version 1.78. Sign in with your AWS profile or with keys. Browse the tables of your data catalog, write SQL on the files in S3, and see how much each query read, because Amazon charges by that. This was tested against a server of our own, not yet against Amazon&#39;s.</p>
-<h2 id="amazon-redshift-databricks-and-google-spanner">Amazon Redshift, Databricks and Google Spanner</h2>
+</section>
+<section class="card"><h2 id="amazon-redshift-databricks-and-google-spanner">Amazon Redshift, Databricks and Google Spanner</h2>
 <p>From version 1.80. Redshift has a tile of its own, which also lists materialized views, tables in S3 and shared tables, and says in a plan where rows are sent between the nodes. For Databricks, enter the workspace, a SQL warehouse and an access token: tables of Unity Catalog show without starting the warehouse. Spanner has editing, transactions, the table designer and the diagram. Redshift and Databricks were tested against servers of our own and Spanner against Google&#39;s emulator, not yet against the real services.</p>
-<h2 id="sap-hana-and-ibm-db2">SAP HANA and IBM Db2</h2>
+</section>
+<section class="card"><h2 id="sap-hana-and-ibm-db2">SAP HANA and IBM Db2</h2>
 <p>From version 1.80, without installing their clients. Edit rows in a transaction, write SQLScript or SQL PL procedures, design tables, read plans, import files, and see or stop what runs. Both were tested on real servers, HANA 2 express and Db2 11.5 for Linux. HANA Cloud, and Db2 on z/OS or in the cloud, were not.</p>
-<h2 id="azure-cosmos-db">Azure Cosmos DB</h2>
+</section>
+<section class="card"><h2 id="azure-cosmos-db">Azure Cosmos DB</h2>
 <p>From version 1.80, for the NoSQL API. Sign in with a key or with Microsoft Entra. Browse, filter and edit items, run queries over all partitions, and change or delete many items with one statement. This was tested against Microsoft&#39;s emulator, not yet against Azure.</p>
-<h2 id="influxdb">InfluxDB</h2>
+</section>
+<section class="card"><h2 id="influxdb">InfluxDB</h2>
 <p>Versions 1, 2 and 3. Measurements show as tables with the newest points first. Write InfluxQL, Flux on version 2 or SQL on version 3, and draw the result as a chart. Versions 1, 2 and 3 were tested on real servers, InfluxDB Cloud was not.</p>
-<h2 id="couchdb">CouchDB</h2>
+</section>
+<section class="card"><h2 id="couchdb">CouchDB</h2>
 <p>Each database shows as a table with its documents as rows. Edit them, send requests such as <code>POST /orders/_find</code>, read views and make indexes.</p>
-<h2 id="qdrant">Qdrant</h2>
+</section>
+<section class="card"><h2 id="qdrant">Qdrant</h2>
 <p>Each collection shows as a table with its points as rows: the id, the fields of the payload and the vectors. Filter and edit them, import files, and send requests such as <code>POST /collections/products/points/scroll</code>. Press <em>By meaning</em> to find points by what they mean. Qdrant cannot tell whether someone else changed the same field meanwhile, so the last change stays. It was tested on real servers, Qdrant Cloud was not.</p>
-<h2 id="neo4j">Neo4j</h2>
+</section>
+<section class="card"><h2 id="neo4j">Neo4j</h2>
 <p>Each label and each type of relationship shows as a table that you can edit. Write Cypher with suggestions, see how a query runs, and draw the result as a graph. Double-click a node to bring what it is connected to.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1250" src="../img/graph.webp" alt="The result of a Cypher query drawn as a graph of films and actors, with one film picked and its properties beside it"></p>
-<h2 id="what-all-sql-databases-share">What all SQL databases share</h2>
+</section></div><h2 id="what-all-sql-databases-share">What all SQL databases share</h2>
 <p>The editor suggests your own tables and columns, and writes joins from your foreign keys. Compare staging with production, copy tables from one kind of database to another, read query plans as a tree, and find missing indexes with a check-up.</p>
 <h2 id="what-it-cannot-do-yet">What it cannot do yet</h2>
-<ul>
-<li><strong>SQL Server:</strong> a Windows account needs its password typed, because Storelight cannot use the one you are signed in to Windows with by itself. The port of a named instance is asked from SQL Server Browser over UDP 1434, which does not work through an SSH tunnel or a proxy, so give the port there. Windows and Microsoft Entra sign-in were tested against a server of our own, and not yet against a real domain or an Azure database.</li>
-<li><strong>PostgreSQL:</strong> going through a function line by line works for code in PL/pgSQL. The extension does not show variables that hold a whole row, and it writes a missing value as NULL, just like the word. A function that waits at a line keeps its locks, so use a server for testing. If Storelight is killed at that moment, the server goes on holding the function until someone goes through a function of that database with Storelight again.</li>
-<li><strong>MySQL:</strong> SSL certificates issued to an IP address cannot be checked, so use a host name with the strictest encryption setting. A structure change that fails part of the way cannot be undone, as on Oracle.</li>
-<li><strong>Oracle:</strong> binary values of more than 2,000 bytes can be read but not written, and signing in with a wallet or with Kerberos is not supported.</li>
-<li><strong>DuckDB:</strong> takes foreign keys only when a table is created, and cannot change the columns of a table that others refer to.</li>
-<li><strong>SQLite:</strong> cannot change a column, a key or the primary key of a table that exists. The designer makes the table again instead, with its rows, indexes and triggers, and a large table takes a while. Not on Turso, libSQL and Cloudflare D1.</li>
-<li><strong>Turso, libSQL and Cloudflare D1:</strong> were tested against a libSQL server and against the D1 engine that Cloudflare gives out for local use, and not yet against an account at Turso or Cloudflare. Both count the rows that are read, so tables do not show how many rows they have. A PRAGMA holds only for its own statement, and a check cannot be added or removed once a table exists. D1 keeps no transaction open: changed rows are still saved all together or not at all, but manual commit, <em>Undo</em> and rehearsing a change do not work, and an import or a restore that fails keeps what came before. Turso ends a transaction that is left open for some seconds.</li>
-<li><strong>Amazon Athena:</strong> was tested against a server that imitates it, and not yet against an account at Amazon. Rows cannot be edited in the grid, and the designer, renaming and emptying a table are not offered, because most tables there are only files in S3. Write such changes as SQL, which Iceberg tables take. Each INSERT makes a new file, so import only small files.</li>
-<li><strong>MotherDuck:</strong> was tested with a file in place of the database, and not yet against an account there. It has no indexes and triggers of its own.</li>
-<li><strong>Google Spanner:</strong> was tested against Google&#39;s own emulator, and not yet against an instance in Google Cloud. The emulator shows no query plans, so <em>Explain</em> was only tried with a plan written after Google&#39;s documentation. Databases with the PostgreSQL dialect, backups, and change streams are not supported.</li>
-<li><strong>Amazon Redshift:</strong> was written after Amazon&#39;s documentation and tested against a PostgreSQL that stands in for it, and not yet against a real cluster. Signing in with IAM is not supported, so use a user name and a password, or a command that prints one. It cannot change the type of a column, except to make a <code>varchar</code> longer.</li>
-<li><strong>Databricks:</strong> was written after Databricks&#39; documentation and tested against a server that imitates it, and not yet against a real workspace. One result can hold at most 25 MB, also in an export, so export a large table in parts. Signing in through a browser is not supported. Tables of <code>hive_metastore</code> need the warehouse to be listed, and have no diagram.</li>
-<li><strong>SAP HANA:</strong> was tested with SAP HANA express 2.0, also over an encrypted connection, and not yet with SAP HANA Cloud. You sign in with a user and a password only. A change to a table cannot be undone when it fails part of the way.</li>
-<li><strong>IBM Db2:</strong> was tested with Db2 11.5, also over an encrypted connection, and not with Db2 for z/OS or IBM i, Db2 on Cloud, or column-organized tables. The library that speaks to Db2 is young, and its own authors call it an alpha version, so try it on a copy before you trust it with data that matters. You sign in with a user and a password only.</li>
-<li><strong>Azure Cosmos DB:</strong> was tested against Microsoft&#39;s emulator, and not yet against an account in Azure, so signing in with Microsoft Entra was not tried either. Changes are saved one by one, because the server only saves items of one partition together. Stored procedures, triggers, functions and the change feed are not shown, and <em>Explain</em> and searching in every value are not offered. Only the main address of the account is asked, not the regions near you. Numbers have the precision that JSON has in Cosmos DB, about 15 digits.</li>
-<li><strong>MongoDB:</strong> no diagram, comparison, copy between connections, test data, user management or backup yet. Commands are read by Storelight, so JavaScript such as variables and functions does not work. On a server without a replica set, several changes are saved one after the other, and the app says so before you save.</li>
-<li><strong>Redis:</strong> has none of these either, and no search in every value. Storelight connects to one server at a time, so in a cluster you see the keys of that server only. Commands that listen, such as <code>SUBSCRIBE</code> and <code>MONITOR</code>, do not work in a query tab. Sorting or filtering by what keys hold looks at the first 10,000 of a group. Collections of more than 1,000 parts and streams can be looked at, but only be changed with a command.</li>
-<li><strong>ClickHouse:</strong> no users, comparison, diagram, copy between connections, test data or backup here yet, and an import that fails part of the way keeps the rows before it.</li>
-<li><strong>Primary keys:</strong> a primary key that other tables point at cannot be changed before their foreign keys are removed. DuckDB can only give one to a table that has none, and ClickHouse and Trino cannot change it.</li>
-<li><strong>Backups:</strong> leave out user accounts, their rights and server settings, and restoring one never replaces tables that exist.</li>
-<li><strong>Updates:</strong> there is no automatic update.</li>
-</ul>
+<ul class="rows"><li><strong>SQL Server</strong><span>A Windows account needs its password typed, because Storelight cannot use the one you are signed in to Windows with by itself. The port of a named instance is asked from SQL Server Browser over UDP 1434, which does not work through an SSH tunnel or a proxy, so give the port there. Windows and Microsoft Entra sign-in were tested against a server of our own, and not yet against a real domain or an Azure database.</span></li>
+<li><strong>PostgreSQL</strong><span>Going through a function line by line works for code in PL/pgSQL. The extension does not show variables that hold a whole row, and it writes a missing value as NULL, just like the word. A function that waits at a line keeps its locks, so use a server for testing. If Storelight is killed at that moment, the server goes on holding the function until someone goes through a function of that database with Storelight again.</span></li>
+<li><strong>MySQL</strong><span>SSL certificates issued to an IP address cannot be checked, so use a host name with the strictest encryption setting. A structure change that fails part of the way cannot be undone, as on Oracle.</span></li>
+<li><strong>Oracle</strong><span>Binary values of more than 2,000 bytes can be read but not written, and signing in with a wallet or with Kerberos is not supported.</span></li>
+<li><strong>DuckDB</strong><span>Takes foreign keys only when a table is created, and cannot change the columns of a table that others refer to.</span></li>
+<li><strong>SQLite</strong><span>Cannot change a column, a key or the primary key of a table that exists. The designer makes the table again instead, with its rows, indexes and triggers, and a large table takes a while. Not on Turso, libSQL and Cloudflare D1.</span></li>
+<li><strong>Turso, libSQL and Cloudflare D1</strong><span>Were tested against a libSQL server and against the D1 engine that Cloudflare gives out for local use, and not yet against an account at Turso or Cloudflare. Both count the rows that are read, so tables do not show how many rows they have. A PRAGMA holds only for its own statement, and a check cannot be added or removed once a table exists. D1 keeps no transaction open: changed rows are still saved all together or not at all, but manual commit, <em>Undo</em> and rehearsing a change do not work, and an import or a restore that fails keeps what came before. Turso ends a transaction that is left open for some seconds.</span></li>
+<li><strong>Amazon Athena</strong><span>Was tested against a server that imitates it, and not yet against an account at Amazon. Rows cannot be edited in the grid, and the designer, renaming and emptying a table are not offered, because most tables there are only files in S3. Write such changes as SQL, which Iceberg tables take. Each INSERT makes a new file, so import only small files.</span></li>
+<li><strong>MotherDuck</strong><span>Was tested with a file in place of the database, and not yet against an account there. It has no indexes and triggers of its own.</span></li>
+<li><strong>Google Spanner</strong><span>Was tested against Google&#39;s own emulator, and not yet against an instance in Google Cloud. The emulator shows no query plans, so <em>Explain</em> was only tried with a plan written after Google&#39;s documentation. Databases with the PostgreSQL dialect, backups, and change streams are not supported.</span></li>
+<li><strong>Amazon Redshift</strong><span>Was written after Amazon&#39;s documentation and tested against a PostgreSQL that stands in for it, and not yet against a real cluster. Signing in with IAM is not supported, so use a user name and a password, or a command that prints one. It cannot change the type of a column, except to make a <code>varchar</code> longer.</span></li>
+<li><strong>Databricks</strong><span>Was written after Databricks&#39; documentation and tested against a server that imitates it, and not yet against a real workspace. One result can hold at most 25 MB, also in an export, so export a large table in parts. Signing in through a browser is not supported. Tables of <code>hive_metastore</code> need the warehouse to be listed, and have no diagram.</span></li>
+<li><strong>SAP HANA</strong><span>Was tested with SAP HANA express 2.0, also over an encrypted connection, and not yet with SAP HANA Cloud. You sign in with a user and a password only. A change to a table cannot be undone when it fails part of the way.</span></li>
+<li><strong>IBM Db2</strong><span>Was tested with Db2 11.5, also over an encrypted connection, and not with Db2 for z/OS or IBM i, Db2 on Cloud, or column-organized tables. The library that speaks to Db2 is young, and its own authors call it an alpha version, so try it on a copy before you trust it with data that matters. You sign in with a user and a password only.</span></li>
+<li><strong>Azure Cosmos DB</strong><span>Was tested against Microsoft&#39;s emulator, and not yet against an account in Azure, so signing in with Microsoft Entra was not tried either. Changes are saved one by one, because the server only saves items of one partition together. Stored procedures, triggers, functions and the change feed are not shown, and <em>Explain</em> and searching in every value are not offered. Only the main address of the account is asked, not the regions near you. Numbers have the precision that JSON has in Cosmos DB, about 15 digits.</span></li>
+<li><strong>MongoDB</strong><span>No diagram, comparison, copy between connections, test data, user management or backup yet. Commands are read by Storelight, so JavaScript such as variables and functions does not work. On a server without a replica set, several changes are saved one after the other, and the app says so before you save.</span></li>
+<li><strong>Redis</strong><span>Has none of these either, and no search in every value. Storelight connects to one server at a time, so in a cluster you see the keys of that server only. Commands that listen, such as <code>SUBSCRIBE</code> and <code>MONITOR</code>, do not work in a query tab. Sorting or filtering by what keys hold looks at the first 10,000 of a group. Collections of more than 1,000 parts and streams can be looked at, but only be changed with a command.</span></li>
+<li><strong>ClickHouse</strong><span>No users, comparison, diagram, copy between connections, test data or backup here yet, and an import that fails part of the way keeps the rows before it.</span></li>
+<li><strong>Primary keys</strong><span>A primary key that other tables point at cannot be changed before their foreign keys are removed. DuckDB can only give one to a table that has none, and ClickHouse and Trino cannot change it.</span></li>
+<li><strong>Backups</strong><span>Leave out user accounts, their rights and server settings, and restoring one never replaces tables that exist.</span></li>
+<li><strong>Updates</strong><span>There is no automatic update.</span></li></ul>
 <p>The <a href="../guide/">guide</a> has the details of every feature.</p>
 <div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
 <p class="onward"><a href="../compare/">Compare it with other clients</a></p></div></div>

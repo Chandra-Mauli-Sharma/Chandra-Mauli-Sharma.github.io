@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../page.css">
 </head>
-<body>
+<body class="p-teams">
 <div class="bar"><nav aria-label="Main"><a class="name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
 <div class="links"><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../teams/" aria-current="page">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a></div>
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="../download/">Download</a><a class="b main" href="../try/">Try it</a>
@@ -27,16 +27,14 @@
 <main class="long">
 <nav class="contents" aria-label="On this page"><a href="#start-it">Start it</a><a href="#share-a-database">Share a database</a><a href="#changes-that-need-a-second-person">Changes that need a second person</a><a href="#forms-for-people-who-dont-write-sql">Forms for people who don't write SQL</a><a href="#ai-tools">AI tools</a><a href="#for-programs">For programs</a><a href="#on-a-phone">On a phone</a><a href="#the-record">The record</a><a href="#put-it-on-the-internet-or-a-network">Put it on the internet or a network</a><a href="#settings">Settings</a><a href="#good-to-know">Good to know</a></nav>
 <div class="text"><p><img class="shot" loading="lazy" width="1920" height="734" src="../img/team.webp" alt="A change of one customer that waits for an answer, with the old and new city, and buttons to decline or save it"></p>
-<ul>
-<li><strong>No passwords to pass around.</strong> They stay encrypted on the server and are never sent to a browser.</li>
-<li><strong>You say who may do what.</strong> Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.</li>
-<li><strong>A second person says yes.</strong> They see every row before and after, and a yes saves exactly that.</li>
-<li><strong>Forms for everyone else.</strong> Write a query once, and people who don&#39;t write SQL fill in a form.</li>
-<li><strong>An address for programs.</strong> A form that reads gives its rows to a script or a spreadsheet as JSON or CSV, with a key and without a database password.</li>
-<li><strong>AI tools, each in one person&#39;s name.</strong> Claude or Cursor can never do more than the person whose key it uses.</li>
-<li><strong>It fits on a phone.</strong> Answer a change from wherever you are.</li>
-<li><strong>You can look back.</strong> The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.</li>
-</ul>
+<ul class="points"><li><strong>No passwords to pass around</strong><span>They stay encrypted on the server and are never sent to a browser.</span></li>
+<li><strong>You say who may do what</strong><span>Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.</span></li>
+<li><strong>A second person says yes</strong><span>They see every row before and after, and a yes saves exactly that.</span></li>
+<li><strong>Forms for everyone else</strong><span>Write a query once, and people who don&#39;t write SQL fill in a form.</span></li>
+<li><strong>An address for programs</strong><span>A form that reads gives its rows to a script or a spreadsheet as JSON or CSV, with a key and without a database password.</span></li>
+<li><strong>AI tools, each in one person&#39;s name</strong><span>Claude or Cursor can never do more than the person whose key it uses.</span></li>
+<li><strong>It fits on a phone</strong><span>Answer a change from wherever you are.</span></li>
+<li><strong>You can look back</strong><span>The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.</span></li></ul>
 <p>It is free, with the same MIT licence as the app, and there is no limit on people. It runs on your server, and nothing is sent to us.</p>
 <h2 id="start-it">Start it</h2>
 <pre><code>docker run -d --name storelight -p 127.0.0.1:8420:8420 -v storelight:/data --restart unless-stopped ghcr.io/chandra-mauli-sharma/storelight
@@ -62,17 +60,17 @@ docker logs storelight
 </thead>
 <tbody><tr>
 <td>Read</td>
-<td>yes</td>
-<td>no</td>
+<td><i class="ok">yes</i></td>
+<td><i class="no">no</i></td>
 </tr>
 <tr>
 <td>Read, and ask for changes</td>
-<td>yes</td>
+<td><i class="ok">yes</i></td>
 <td>after someone else says yes</td>
 </tr>
 <tr>
 <td>Read and change</td>
-<td>yes</td>
+<td><i class="ok">yes</i></td>
 <td>at once</td>
 </tr>
 </tbody></table></div>
@@ -85,11 +83,9 @@ docker logs storelight
 <p>An administrator writes a query once, with a name such as <code>:city</code> where a value goes, and others fill in a form. They need no right to the database: the form lets them run exactly that query and nothing else.</p>
 <p><img class="shot" loading="lazy" width="1920" height="819" src="../img/form.webp" alt="A form that moves a customer to another city, with the row before and after"></p>
 <p><em>Team</em>, <em>Forms</em>, <em>New form</em> starts one, also from a saved query. For each value, say what people see and what it is: text, a number, a date, yes or no, or one of a list. What they type always stays a value and never becomes part of the query.</p>
-<ul>
-<li><strong>Forms that read</strong> show a table, up to 5,000 rows, which can be saved as CSV.</li>
-<li><strong>Forms that change something</strong> show every row before and after, and save it only then. Tick <em>someone else says yes first</em> to have a second person look at it. Someone without a right to the table sees the first column and what changes, and not the rest of the row.</li>
-<li><strong>A link</strong> opens a form directly, for whoever may use it.</li>
-</ul>
+<ul class="points"><li class="whole"><strong>Forms that read</strong> show a table, up to 5,000 rows, which can be saved as CSV.</li>
+<li class="whole"><strong>Forms that change something</strong> show every row before and after, and save it only then. Tick <em>someone else says yes first</em> to have a second person look at it. Someone without a right to the table sees the first column and what changes, and not the rest of the row.</li>
+<li class="whole"><strong>A link</strong> opens a form directly, for whoever may use it.</li></ul>
 <h2 id="ai-tools">AI tools</h2>
 <p>Claude, Cursor and other tools that speak MCP can work with the databases of the team, each in the name of one person. They can never do more than that person, and hidden tables and columns stay hidden from them too.</p>
 <ol>
