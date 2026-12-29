@@ -457,6 +457,7 @@ One switch covers names, email addresses, phone numbers and the like, everywhere
 ![A query for sales by month and category, with its result as a line chart](../img/chart.webp)
 
 - **Charts, maps and pivot tables** from any result.
+- **Files** as CSV, Excel, JSON or Parquet, by hand, on a schedule or from a terminal.
 - **Dashboards** with cards from all your databases, filters, and alerts when a number crosses a limit, also in Slack, Microsoft Teams or an email.
 - **Notebooks** that keep text, queries and results on one page.
 - **Schedules** that run a query every morning, save its rows as Excel or CSV, and send the file by email.
@@ -472,6 +473,7 @@ Create and change tables, draw a whole database with its keys, and compare stagi
 ![A diagram of four tables and the keys that link them](../img/diagram.webp)
 
 - **Draw a database:** draw new tables in the diagram, pull a line from a column to another table for a foreign key, and create it all at once, after seeing the SQL.
+- **Tables as code:** copy a table or a whole schema as TypeScript types, a Prisma or Drizzle model, or DBML.
 - **Compare rows** of two tables to see which are missing, extra or different.
 - **Copy tables** between databases, even from MySQL to SQLite.
 - **Move a whole database to another kind**, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.
@@ -486,6 +488,8 @@ Scan a code, and your phone shows your dashboards, runs saved queries that only 
 
 ## Make it yours
 
+- **Columns your way:** drag a column to another place, choose which ones to show, and keep some at the left. Each table remembers it.
+- **On to the next computer:** one locked file takes your connections, queries, notebooks and dashboards along.
 - **Plugins:** a small piece of JavaScript adds a way to copy rows, to look at them, or to change a query. It runs apart from everything else, without the network, your files or your databases.
 - **In your language:** the everyday screens are also in Hindi, Spanish, Portuguese, French, German and Chinese. The rest is in English for now.
 
