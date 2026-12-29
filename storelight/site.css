@@ -1,0 +1,68 @@
+/* What every Storelight page shares: colours, the menu at the top, the search, buttons and the foot. */
+@font-face{font-family:Geist;src:url(fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;
+--page:light-dark(#fff,#070e10);--raise:light-dark(#f4f7f6,#0d171a);--card:light-dark(#fff,#111d20);--ink:light-dark(#0a1618,#edf4f3);--soft:light-dark(#51625f,#9bb0ad);
+--line:light-dark(#0a16181f,#ffffff1f);--teal:light-dark(#0b6a61,#5fd6c5);--mark:light-dark(#d3f1ea,#134a45);--lit:#ffb938;--bad:light-dark(#b3261e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img,video,svg{display:block;max-width:100%}img,video{height:auto}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+code,pre,textarea,kbd{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+[hidden]{display:none!important}
+::selection{background:#ffb93866}
+:focus-visible{outline:2px solid var(--lit);outline-offset:3px;border-radius:8px}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.d{display:none}[data-theme=dark] .d{display:block}[data-theme=dark] .l{display:none}
+
+.bar{position:sticky;top:12px;z-index:20;max-width:1180px;margin:12px auto 0;padding-inline:16px}
+.bar nav{display:flex;align-items:center;gap:8px;height:60px;padding:0 9px 0 14px;border:1px solid var(--line);border-radius:18px;background:light-dark(#ffffffd9,#0d171ad9);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 34px -22px #0008}
+.bar a{text-decoration:none}
+.name{display:flex;align-items:center;gap:8px;font-weight:620;font-size:18px;letter-spacing:-.02em}
+.links{display:flex;margin:auto}
+.links a{padding:9px 12px;border-radius:10px;font-size:15.5px;color:var(--soft);transition:color .15s,background .15s}
+.links a:hover,.links a[aria-current]{color:var(--ink);background:light-dark(#0a16180d,#ffffff14)}
+.acts{display:flex;align-items:center;gap:6px}
+.ic{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:11px;background:none;color:var(--soft)}
+.ic:hover{color:var(--ink);background:light-dark(#0a16180d,#ffffff14)}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 17px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-weight:560;font-size:15.5px;text-decoration:none;white-space:nowrap;transition:border-color .15s,transform .1s,background .15s}
+.b:hover{border-color:light-dark(#0a161859,#ffffff59)}.b:active{transform:scale(.98)}
+.b.main{background:var(--ink);border-color:var(--ink);color:var(--page)}.b.main:hover{background:light-dark(#22383b,#fff)}
+.menu{display:none;position:relative}.menu summary{list-style:none;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;right:-9px;top:56px;width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 30px 60px -20px #000a}
+.menu>div a{display:block;padding:11px 14px;border-radius:11px;font-weight:530}.menu>div a:hover,.menu>div a[aria-current]{background:var(--raise)}
+@media(max-width:1000px){.links{display:none}.acts{margin-left:auto}.menu{display:block}.bar .get{display:none}}
+
+/* The search over all pages */
+.find{width:min(640px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 40px));margin:min(12vh,100px) auto auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 40px 100px -20px #000b;overflow:hidden}
+.find[open]{display:flex;flex-direction:column}
+.find::backdrop{background:light-dark(#0a161859,#000a);backdrop-filter:blur(3px)}
+.find input{flex:none;width:100%;height:62px;padding:0 20px;border:0;border-bottom:1px solid var(--line);background:none;font-size:18px;outline:0}
+.find ul{margin:0;padding:8px;list-style:none;overflow:auto;overscroll-behavior:contain}
+.find li a{display:block;padding:10px 14px;border-radius:11px;text-decoration:none;font-size:15.5px;line-height:1.45}
+.find li a[data-on],.find li a:hover{background:var(--raise)}
+.find li b{font-weight:580}.find li small{float:right;margin-left:12px;font-size:13.5px;color:var(--soft)}
+.find li span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;color:var(--soft);font-size:14.5px}
+.find p{padding:18px 22px;color:var(--soft);font-size:15.5px}
+
+/* The foot */
+.foot{border-top:1px solid var(--line);background:var(--raise);color:var(--soft);font-size:15.5px;line-height:1.5}
+.foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
+.foot>div{display:block;max-width:1180px;margin:auto;padding:clamp(44px,6vw,72px) 20px 28px}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:40px 32px}
+.foot-name{display:inline-flex;align-items:center;gap:9px;color:var(--ink)!important;font-size:18px;font-weight:620}
+.foot-top p{max-width:19em;margin:12px 0 22px}
+.foot h2{margin:0 0 8px;color:var(--ink);font-size:15.5px;font-weight:580;line-height:1.5;letter-spacing:0}
+.foot ul{margin:0;padding:0;list-style:none}.foot li{margin:0}.foot li a{display:inline-block;padding-block:5px}
+.foot-end{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:clamp(36px,5vw,56px);padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.foot-end span:first-child{margin-right:auto}
+@media(max-width:1000px){.foot-top{grid-template-columns:repeat(4,minmax(0,1fr))}.foot-about{grid-column:1/-1}.foot-top p{max-width:34em}}
+@media(max-width:680px){.foot-top{grid-template-columns:repeat(2,minmax(0,1fr))}.foot li a{padding-block:8px}}
+
+/* The light goes on or off from the button that was pressed. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(max-width:380px){.acts{gap:0}.acts .b.main{padding-inline:12px}.bar{padding-inline:10px}.ic{width:36px}.name{font-size:16px}.name img{width:28px;height:28px}}
