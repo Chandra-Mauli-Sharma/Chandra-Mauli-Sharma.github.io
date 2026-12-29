@@ -23,8 +23,10 @@ const html = (markdown) => marked.parse(markdown)
   .replace(/<td>(Yes|No)(?=<\/td>|, )/gi, (_, word) => `<td><i class="${/yes/i.test(word) ? 'ok' : 'no'}">${word}</i>`).replaceAll('</i>, ', '</i> ')
 const sizes = { form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
-const both = { chart: 'chart', pivot: 'pivot', copy: 'copy', fix: 'fix', summary: 'summary', find: 'find', save: 'save', review: 'review', veil: 'veil', testdata: 'testdata', checkup: 'checkup', approve: 'approve', rehearsal: 'rehearse', diagram: 'diagram' }
-const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp" alt="([^"]*)">/g, (all, name, alt) => both[name] ? ['light', 'dark'].map((t) => `<img class="shot ${t[0]}" loading="lazy" width="2320" height="1360" src="../img/app/${both[name]}-${t}.webp" alt="${alt}">`).join('') : all).replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => name === 'phone' ? `<img class="shot" loading="lazy" height="536"${all.slice(4)}` : `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
+const both = { team: 'team', access: 'access', form: 'form', checks: 'checks', phone: 'phone', chart: 'chart', pivot: 'pivot', copy: 'copy', fix: 'fix', summary: 'summary', find: 'find', save: 'save', review: 'review', veil: 'veil', testdata: 'testdata', checkup: 'checkup', approve: 'approve', rehearsal: 'rehearse', diagram: 'diagram' }
+/** Pictures of the app that are not 2320 by 1360. */
+const shape = { checks: 'width="2320" height="1600"', phone: 'width="320" height="536"' }
+const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp"(?: width="\d+")? alt="([^"]*)">/g, (all, name, alt) => both[name] ? ['light', 'dark'].map((t) => `<img class="shot ${t[0]}" loading="lazy" ${shape[name] ?? 'width="2320" height="1360"'} src="../img/app/${both[name]}-${t}.webp" alt="${alt}">`).join('') : all).replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => name === 'phone' ? `<img class="shot" loading="lazy" height="536"${all.slice(4)}` : `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
 /** Lists with names become tiles or rows, questions can be opened, and long pages get sections. */
 const polish = (text, path) => {
   let out = text.replace(/<ul>((?:(?!<ul>|<ol>)[\s\S])*?)<\/ul>/g, (all, inside) => {
@@ -794,7 +796,9 @@ ${['https://chandra-mauli-sharma.github.io/', base, ...Object.keys(pages).map((p
 `)
 
 const first = 'public/storelight/index.html'
-const [version, ...lines] = news.slice(news.indexOf('## ') + 3).split(/^## /m)[0].trim().split('\n').filter(Boolean)
+/** The first page shows the newest version that added something, not one with only a few fixes. */
+const versions = news.slice(news.indexOf('## ') + 3).split(/^## /m).map((v) => v.trim().split('\n').filter(Boolean))
+const [version, ...lines] = versions.find((v) => v.length > 4)
 const fresh = `<!--new--><h2>${version.includes('on its way') ? 'On its way in' : 'New in'} ${version.split(' ')[0]}</h2>
 ${marked.parse(lines.slice(0, 6).join('\n')).trim()}
 <p><a href="news/">Every version and what it added</a></p><!--/new-->`
