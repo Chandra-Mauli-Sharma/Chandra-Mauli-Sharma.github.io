@@ -44,6 +44,10 @@ link.addEventListener('click', async () => {
 })
 
 // The app follows the light of this page.
-const lightUp = () => { const app = frame.contentDocument?.documentElement; if (app) app.dataset.theme = document.documentElement.dataset.theme }
-frame.addEventListener('load', lightUp)
+const lightUp = () => {
+  const app = frame.contentDocument?.documentElement
+  const now = document.documentElement.dataset.theme
+  if (app && app.dataset.theme !== now) app.dataset.theme = now
+}
+frame.addEventListener('load', () => { lightUp(); new frame.contentWindow.MutationObserver(lightUp).observe(frame.contentDocument.documentElement, { attributeFilter: ['data-theme'] }) })
 new MutationObserver(lightUp).observe(document.documentElement, { attributeFilter: ['data-theme'] })

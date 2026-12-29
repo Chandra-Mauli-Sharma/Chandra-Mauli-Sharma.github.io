@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../page.css">
 </head>
-<body>
+<body class="p-features">
 <div class="bar"><nav aria-label="Main"><a class="name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
 <div class="links"><a href="../features/" aria-current="page">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a></div>
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="../download/">Download</a><a class="b main" href="../try/">Try it</a>
@@ -27,117 +27,123 @@
 <main class="long">
 <nav class="contents" aria-label="On this page"><a href="#look-at-your-data">Look at your data</a><a href="#find-a-value-anywhere">Find a value anywhere</a><a href="#search-by-what-words-mean">Search by what words mean</a><a href="#change-rows-without-surprises">Change rows without surprises</a><a href="#one-spelling-for-the-same-thing">One spelling for the same thing</a><a href="#see-who-changed-a-row-and-when">See who changed a row, and when</a><a href="#see-a-change-before-you-make-it">See a change before you make it</a><a href="#copy-it-to-where-you-need-it">Copy it to where you need it</a><a href="#write-queries-faster">Write queries faster</a><a href="#see-mistakes-before-the-server-does">See mistakes before the server does</a><a href="#know-that-your-data-is-right">Know that your data is right</a><a href="#test-with-real-data-without-the-risk">Test with real data, without the risk</a><a href="#know-where-a-number-comes-from">Know where a number comes from</a><a href="#find-out-why-it-is-slow-right-now">Find out why it is slow right now</a><a href="#know-what-you-keep-about-people">Know what you keep about people</a><a href="#share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</a><a href="#turn-results-into-something-to-show">Turn results into something to show</a><a href="#find-out-why-a-number-changed">Find out why a number changed</a><a href="#design-and-compare">Design and compare</a><a href="#take-it-with-you">Take it with you</a><a href="#make-it-yours">Make it yours</a><a href="#fill-a-table-with-test-data">Fill a table with test data</a><a href="#look-after-a-server">Look after a server</a></nav>
 <div class="text"><p>Everything on this page is in the free app. Most of it also works on the <a href="../try/">page where you can try it</a>.</p>
-<h2 id="look-at-your-data">Look at your data</h2>
+<div class="parts"><section class="part full"><h2 id="look-at-your-data">Look at your data</h2>
 <p>Open a table and sort, filter and page through it. Filter from the right-click menu, follow a foreign key to the row it points at, and see a column&#39;s empty, different and most common values without a query.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/summary.webp" alt="The customers table, with a summary of the city column beside it: 120 rows, none empty, and how many customers each city has"></p>
-<ul>
-<li><strong>See rows your way:</strong> as a table, as cards, side by side to compare a few of them, or as JSON, YAML and other text.</li>
-<li><strong>Read any value:</strong> the value panel shows long texts, JSON and pictures, and says what a time in a number, a UUID or a token means.</li>
-<li><strong>Keep columns in sight</strong> at the left while the others scroll.</li>
-</ul>
-<h2 id="find-a-value-anywhere">Find a value anywhere</h2>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/summary-light.webp" alt="The customers table, with a summary of the city column beside it: 120 rows, none empty, and how many customers each city has"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/summary-dark.webp" alt="The customers table, with a summary of the city column beside it: 120 rows, none empty, and how many customers each city has"></p>
+<ul class="points"><li><strong>See rows your way</strong><span>As a table, as cards, side by side to compare a few of them, or as JSON, YAML and other text.</span></li>
+<li><strong>Read any value</strong><span>The value panel shows long texts, JSON and pictures, and says what a time in a number, a UUID or a token means.</span></li>
+<li class="whole"><strong>Keep columns in sight</strong> at the left while the others scroll.</li></ul>
+</section>
+<section class="part full"><h2 id="find-a-value-anywhere">Find a value anywhere</h2>
 <p>You have an email address or an order number, and don&#39;t know which table it is in. <em>Find</em> looks through every column of every table.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/find.webp" alt="A search for Tanaka in the whole database, with the two columns it is in and how many rows match"></p>
-<h2 id="search-by-what-words-mean">Search by what words mean</h2>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/find-light.webp" alt="A search for Tanaka in the whole database, with the two columns it is in and how many rows match"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/find-dark.webp" alt="A search for Tanaka in the whole database, with the two columns it is in and how many rows match"></p>
+</section>
+<section class="part card full"><h2 id="search-by-what-words-mean">Search by what words mean</h2>
 <p>Look for <em>something warm for a winter trip</em> and find the wool coat. When a table has a column of vectors, press <em>By meaning</em> and write what you look for, or right-click a row for those that mean the same. It works in PostgreSQL with pgvector, in DuckDB and in Qdrant, with a model on your own computer or of a service.</p>
-<h2 id="change-rows-without-surprises">Change rows without surprises</h2>
+</section>
+<section class="part full"><h2 id="change-rows-without-surprises">Change rows without surprises</h2>
 <p>Edit in the table or in a form. Nothing is saved until you have seen the exact SQL. If someone else changed the row in the meantime, nothing is saved and you are told.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/save.webp" alt="One edited city, and the UPDATE statement that will be saved, which also checks that the old value is still there"></p>
-<ul>
-<li><p><strong>Take it back:</strong> undo puts rows back after saving, and also after an UPDATE or DELETE that you ran yourself.</p>
-</li>
-<li><p><strong>All or nothing:</strong> changes that you save together are saved together, or not at all, where the database can do that.</p>
-</li>
-<li><p><strong>Find and replace</strong> a text in one column or in the whole table, with every row shown before and after.</p>
-</li>
-</ul>
-<h2 id="one-spelling-for-the-same-thing">One spelling for the same thing</h2>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/save-light.webp" alt="One edited city, and the UPDATE statement that will be saved, which also checks that the old value is still there"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/save-dark.webp" alt="One edited city, and the UPDATE statement that will be saved, which also checks that the old value is still there"></p>
+<ul class="points"><li><strong>Take it back</strong><span>Undo puts rows back after saving, and also after an UPDATE or DELETE that you ran yourself.</span></li>
+<li><strong>All or nothing</strong><span>Changes that you save together are saved together, or not at all, where the database can do that.</span></li>
+<li class="whole"><strong>Find and replace</strong> a text in one column or in the whole table, with every row shown before and after.</li></ul>
+</section>
+<section class="part card"><h2 id="one-spelling-for-the-same-thing">One spelling for the same thing</h2>
 <p>A column that people fill in by hand soon has Mumbai, &quot;mumbai &quot; and Bombay in it. <em>Clean up</em> lists the values that mean the same and what they become. Storelight finds the ones that differ in capitals and spaces by itself, and AI finds typing mistakes, short forms and old names. You choose, and rehearse it before anything changes.</p>
-<h2 id="see-who-changed-a-row-and-when">See who changed a row, and when</h2>
+</section>
+<section class="part card"><h2 id="see-who-changed-a-row-and-when">See who changed a row, and when</h2>
 <p>Right-click a table and choose <em>Keep every change</em>. From then on the database writes down each change itself, also those of your other programs: who, when, and the row before and after. Put an old value or a deleted row back with one press. For PostgreSQL, MySQL, MariaDB, SQL Server and SQLite.</p>
-<h2 id="see-a-change-before-you-make-it">See a change before you make it</h2>
+</section>
+<section class="part full"><h2 id="see-a-change-before-you-make-it">See a change before you make it</h2>
 <p>Press <em>Rehearse</em> and Storelight runs your UPDATE, DELETE or INSERT, shows every row before and after, and takes it all back. That includes rows in other tables that foreign keys and triggers change along with it. <em>Save exactly this</em> makes the change only if it still does the same.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1172" src="../img/rehearsal.webp" alt="A rehearsal of a price change, with the old and new price of three products"></p>
-<h2 id="copy-it-to-where-you-need-it">Copy it to where you need it</h2>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/rehearse-light.webp" alt="A rehearsal of a change to orders, with the old and the new status in each row"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/rehearse-dark.webp" alt="A rehearsal of a change to orders, with the old and the new status in each row"></p>
+</section>
+<section class="part full"><h2 id="copy-it-to-where-you-need-it">Copy it to where you need it</h2>
 <p>Copy cells into a spreadsheet and they arrive as a real table. Or choose one of 19 formats and see the result before you copy: CSV, Markdown, JSON, YAML, SQL inserts, updates and deletes, Python, JavaScript, PHP and more.</p>
 <p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/copy-light.webp" alt="The Copy as window with its list of formats, showing 120 customers as a text table"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/copy-dark.webp" alt="The Copy as window with its list of formats, showing 120 customers as a text table"></p>
-<h2 id="write-queries-faster">Write queries faster</h2>
+</section>
+<section class="part full"><h2 id="write-queries-faster">Write queries faster</h2>
 <p>The editor knows your tables, columns and foreign keys. It writes whole joins, offers the values of an enum, and underlines names that do not exist. When a query fails over a typing mistake, one click corrects it and runs it again.</p>
 <p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/fix-light.webp" alt="A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/fix-dark.webp" alt="A query that asks for the column nam. The error says there is no such column, and a button offers to change nam to name"></p>
-<ul>
-<li><strong>Vim keys,</strong> if your fingers know them.</li>
-<li><strong>Build by clicking:</strong> choose tables and columns, and watch the SQL being written.</li>
-<li><strong>From the log of your app:</strong> paste a line that Rails, Django, SQLAlchemy, Hibernate, Prisma, Sequelize or PostgreSQL wrote, and it becomes a query that runs, with its values filled in.</li>
-<li><strong>Snippets and saved queries:</strong> give a query a short name and type it anywhere.</li>
-<li><strong>See before it runs:</strong> a risky statement shows how many rows it would change.</li>
-<li><strong>Ask AI:</strong> have a query written, explained or fixed. <a href="../ask-ai/">How that works</a>.</li>
-<li><strong>Translate a query</strong> from one kind of database to another, such as MySQL to PostgreSQL. It works without AI, and tells you where the rows could differ.</li>
-<li><strong>Speed test:</strong> run two queries in turns, on one database or on two, and see which is faster and whether that may be chance.</li>
-<li><strong>Ask several databases at once:</strong> tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask one question in plain words. The rows are joined on your computer.</li>
-</ul>
-<h2 id="see-mistakes-before-the-server-does">See mistakes before the server does</h2>
+<ul class="points"><li class="whole"><strong>Vim keys,</strong> if your fingers know them.</li>
+<li><strong>Build by clicking</strong><span>Choose tables and columns, and watch the SQL being written.</span></li>
+<li><strong>From the log of your app</strong><span>Paste a line that Rails, Django, SQLAlchemy, Hibernate, Prisma, Sequelize or PostgreSQL wrote, and it becomes a query that runs, with its values filled in.</span></li>
+<li><strong>Snippets and saved queries</strong><span>Give a query a short name and type it anywhere.</span></li>
+<li><strong>See before it runs</strong><span>A risky statement shows how many rows it would change.</span></li>
+<li><strong>Ask AI</strong><span>Have a query written, explained or fixed. <a href="../ask-ai/">How that works</a>.</span></li>
+<li class="whole"><strong>Translate a query</strong> from one kind of database to another, such as MySQL to PostgreSQL. It works without AI, and tells you where the rows could differ.</li>
+<li><strong>Speed test</strong><span>Run two queries in turns, on one database or on two, and see which is faster and whether that may be chance.</span></li>
+<li><strong>Ask several databases at once</strong><span>Tick a PostgreSQL shop, a MongoDB collection and an Excel file, and ask one question in plain words. The rows are joined on your computer.</span></li></ul>
+</section>
+<section class="part full"><h2 id="see-mistakes-before-the-server-does">See mistakes before the server does</h2>
 <p>Some queries run without an error and still give the wrong answer. Storelight underlines the usual ones while you write, says why, and changes most of them with one click. <em>Review</em> also finds large tables without a fitting index.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/review.webp" alt="A review of a query that says that WHERE undoes the LEFT JOIN, and that nothing is ever unequal to NULL"></p>
-<h2 id="know-that-your-data-is-right">Know that your data is right</h2>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/review-light.webp" alt="A review of a query that says that nothing is ever unequal to NULL, with a button that puts it right"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/review-dark.webp" alt="A review of a query that says that nothing is ever unequal to NULL, with a button that puts it right"></p>
+</section>
+<section class="part full"><h2 id="know-that-your-data-is-right">Know that your data is right</h2>
 <p>Say what should always be true of a table, such as that every order has a customer. Storelight suggests checks from the rows you have, counts what breaks them, and looks again on a schedule.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1250" src="../img/checks.webp" alt="Nine checks of an orders table. Two fail: one order has no customer, and two have no email address"></p>
-<h2 id="test-with-real-data-without-the-risk">Test with real data, without the risk</h2>
+</section>
+<section class="part card"><h2 id="test-with-real-data-without-the-risk">Test with real data, without the risk</h2>
 <p>Copy a small piece of a database, such as the newest 500 orders, into a test database. Their customers, products and items come along, so nothing points nowhere, and names and email addresses can be replaced with made-up ones.</p>
-<h2 id="know-where-a-number-comes-from">Know where a number comes from</h2>
+</section>
+<section class="part card"><h2 id="know-where-a-number-comes-from">Know where a number comes from</h2>
 <p>Right-click a column of a result to follow it through queries and views down to the tables, with every calculation on the way. Right-click a table to see the views, routines, dashboards and schedules that use it, before you change it.</p>
-<h2 id="find-out-why-it-is-slow-right-now">Find out why it is slow right now</h2>
+</section>
+<section class="part card"><h2 id="find-out-why-it-is-slow-right-now">Find out why it is slow right now</h2>
 <p>One look at a server names the likely cause: a program that holds a lock while others wait, a query that takes most of the time, a table that is read from start to end, too many connections, or a table that was changed today. Each comes with what to do about it. For MySQL, MariaDB, PostgreSQL, SQL Server and Oracle.</p>
-<h2 id="know-what-you-keep-about-people">Know what you keep about people</h2>
+</section>
+<section class="part card"><h2 id="know-what-you-keep-about-people">Know what you keep about people</h2>
 <p>See which columns hold names, email addresses and the like, and which accounts can read them. When someone asks what you know about them, enter their email address to find it in every table, then save it, empty it or remove it, with a rehearsal first.</p>
-<h2 id="share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</h2>
+</section>
+<section class="part full"><h2 id="share-your-screen-without-sharing-your-customers">Share your screen without sharing your customers</h2>
 <p>One switch covers names, email addresses, phone numbers and the like, everywhere in the app. Exports and copied tables can get made-up values in their place.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/veil.webp" alt="The customers table with names and email addresses covered, and cities and dates still shown"></p>
-<h2 id="turn-results-into-something-to-show">Turn results into something to show</h2>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/veil-light.webp" alt="The customers table with names and email addresses covered, and cities and dates still shown"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/veil-dark.webp" alt="The customers table with names and email addresses covered, and cities and dates still shown"></p>
+</section>
+<section class="part full"><h2 id="turn-results-into-something-to-show">Turn results into something to show</h2>
 <p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/chart-light.webp" alt="A query for sales by month and category, with its result as a line chart"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/chart-dark.webp" alt="A query for sales by month and category, with its result as a line chart"></p>
-<ul>
-<li><strong>Charts, maps and pivot tables</strong> from any result.</li>
-<li><strong>Dashboards</strong> with cards from all your databases, filters, and alerts when a number crosses a limit, also in Slack, Microsoft Teams or an email.</li>
-<li><strong>Notebooks</strong> that keep text, queries and results on one page.</li>
-<li><strong>Schedules</strong> that run a query every morning, save its rows as Excel or CSV, and send the file by email.</li>
-</ul>
-<h2 id="find-out-why-a-number-changed">Find out why a number changed</h2>
+<ul class="points"><li class="whole"><strong>Charts, maps and pivot tables</strong> from any result.</li>
+<li class="whole"><strong>Dashboards</strong> with cards from all your databases, filters, and alerts when a number crosses a limit, also in Slack, Microsoft Teams or an email.</li>
+<li class="whole"><strong>Notebooks</strong> that keep text, queries and results on one page.</li>
+<li class="whole"><strong>Schedules</strong> that run a query every morning, save its rows as Excel or CSV, and send the file by email.</li></ul>
+</section>
+<section class="part card full"><h2 id="find-out-why-a-number-changed">Find out why a number changed</h2>
 <p>Sales fell from one month to the next. Press <em>Why?</em> and pick the two months. AI writes queries that split the number by region, product and more. Storelight runs them, checks that the parts add up, and names the part that made the change. The rows stay on your computer.</p>
-<h2 id="design-and-compare">Design and compare</h2>
+</section>
+<section class="part full"><h2 id="design-and-compare">Design and compare</h2>
 <p>Create and change tables, draw a whole database with its keys, and compare staging with production to get the SQL that makes them alike.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/diagram.webp" alt="A diagram of six tables and the keys that link them"></p>
-<ul>
-<li><strong>Draw a database:</strong> draw new tables in the diagram, pull a line from a column to another table for a foreign key, and create it all at once, after seeing the SQL.</li>
-<li><strong>Compare rows</strong> of two tables to see which are missing, extra or different.</li>
-<li><strong>Copy tables</strong> between databases, even from MySQL to SQLite.</li>
-<li><strong>Move a whole database to another kind</strong>, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.</li>
-<li><strong>Branches of a database:</strong> make a full copy beside the first one, try your changes there, compare the two, and take over what you want as SQL. For MySQL, MariaDB, PostgreSQL and SQL Server.</li>
-<li><strong><a href="../check/">Check migration files</a></strong> in a terminal, in pull requests or <a href="https://marketplace.visualstudio.com/items?itemName=cmsdev.storelight">while you write in VS Code</a>, before a change loses data or stops your app.</li>
-<li><strong>Migration files with a history:</strong> choose a folder of SQL files, and Storelight runs the new ones in order, remembers which ran, and takes a change back. It takes over from Flyway, Prisma, dbmate, goose and golang-migrate.</li>
-<li><strong>Join different databases:</strong> put a MySQL table and a MongoDB collection into one query.</li>
-</ul>
-<h2 id="take-it-with-you">Take it with you</h2>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/diagram-light.webp" alt="A diagram of four tables and the keys that link them"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/diagram-dark.webp" alt="A diagram of four tables and the keys that link them"></p>
+<ul class="points"><li><strong>Draw a database</strong><span>Draw new tables in the diagram, pull a line from a column to another table for a foreign key, and create it all at once, after seeing the SQL.</span></li>
+<li class="whole"><strong>Compare rows</strong> of two tables to see which are missing, extra or different.</li>
+<li class="whole"><strong>Copy tables</strong> between databases, even from MySQL to SQLite.</li>
+<li class="whole"><strong>Move a whole database to another kind</strong>, such as MySQL to PostgreSQL: tables, rows, foreign keys and views, with a list of what changes on the way and a comparison of both sides afterwards.</li>
+<li><strong>Branches of a database</strong><span>Make a full copy beside the first one, try your changes there, compare the two, and take over what you want as SQL. For MySQL, MariaDB, PostgreSQL and SQL Server.</span></li>
+<li class="whole"><strong><a href="../check/">Check migration files</a></strong> in a terminal, in pull requests or <a href="https://marketplace.visualstudio.com/items?itemName=cmsdev.storelight">while you write in VS Code</a>, before a change loses data or stops your app.</li>
+<li><strong>Migration files with a history</strong><span>Choose a folder of SQL files, and Storelight runs the new ones in order, remembers which ran, and takes a change back. It takes over from Flyway, Prisma, dbmate, goose and golang-migrate.</span></li>
+<li><strong>Join different databases</strong><span>Put a MySQL table and a MongoDB collection into one query.</span></li></ul>
+</section>
+<section class="part card full"><h2 id="take-it-with-you">Take it with you</h2>
 <p>Scan a code, and your phone shows your dashboards, runs saved queries that only read, tells you what slows a server down, and lets you allow or refuse what an AI tool wants to change. It works on the same Wi-Fi while Storelight is open on your computer, and is off until you turn it on.</p>
-<h2 id="make-it-yours">Make it yours</h2>
-<ul>
-<li><strong>Plugins:</strong> a small piece of JavaScript adds a way to copy rows, to look at them, or to change a query. It runs apart from everything else, without the network, your files or your databases.</li>
-<li><strong>In Hindi:</strong> choose the language in the settings. The everyday screens are translated, and the rest is in English for now.</li>
-</ul>
-<h2 id="fill-a-table-with-test-data">Fill a table with test data</h2>
+</section>
+<section class="part full"><h2 id="make-it-yours">Make it yours</h2>
+<ul class="points"><li><strong>Plugins</strong><span>A small piece of JavaScript adds a way to copy rows, to look at them, or to change a query. It runs apart from everything else, without the network, your files or your databases.</span></li>
+<li><strong>In your language</strong><span>The everyday screens are also in Hindi, Spanish, Portuguese, French, German and Chinese. The rest is in English for now.</span></li></ul>
+</section>
+<section class="part full"><h2 id="fill-a-table-with-test-data">Fill a table with test data</h2>
 <p>Storelight reads the names, types and links of the columns, and suggests believable names, prices and dates. You see examples before anything is added.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/testdata.webp" alt="The window that fills the customers table, with a kind of value and two examples for each column"></p>
-<h2 id="look-after-a-server">Look after a server</h2>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/testdata-light.webp" alt="The window that fills the customers table, with a kind of value and two examples for each column"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/testdata-dark.webp" alt="The window that fills the customers table, with a kind of value and two examples for each column"></p>
+</section>
+<section class="part full"><h2 id="look-after-a-server">Look after a server</h2>
 <p>The check-up reads what the server knows about its tables and finds missing keys, missing and duplicate indexes, and columns that run out of numbers. It writes the SQL, and you decide.</p>
-<p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/checkup.webp" alt="A check-up of the sample shop that found one foreign key without an index, with a button that shows the SQL"></p>
-<ul>
-<li><strong>Server activity:</strong> see what runs and who waits for whom, and stop a query.</li>
-<li><strong>How it did over time:</strong> once a minute Storelight notes how fast a server answers, its queries, connections, locks and size, shows days and weeks of it, and tells you when the server stops answering.</li>
-<li><strong>Back up and restore</strong> a whole database.</li>
-<li><strong>Test a backup</strong>: Storelight restores it into a database made for the test, compares it with the database now, and deletes it again.</li>
-<li><strong>Watch rows change</strong> while a program runs: each row that came, changed or left, with the values before and after.</li>
-<li><strong>Users and rights:</strong> create users and choose what each may do.</li>
-<li><strong>What it cost:</strong> the last 30 days of BigQuery and Snowflake by day, person, warehouse and query, at a price you can change. This was tested against servers of our own, not yet against the real services.</li>
-</ul>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/checkup-light.webp" alt="A check-up of the sample shop that found one foreign key without an index, with a button that shows the SQL"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/checkup-dark.webp" alt="A check-up of the sample shop that found one foreign key without an index, with a button that shows the SQL"></p>
+<ul class="points"><li><strong>Server activity</strong><span>See what runs and who waits for whom, and stop a query.</span></li>
+<li><strong>How it did over time</strong><span>Once a minute Storelight notes how fast a server answers, its queries, connections, locks and size, shows days and weeks of it, and tells you when the server stops answering.</span></li>
+<li class="whole"><strong>Back up and restore</strong> a whole database.</li>
+<li class="whole"><strong>Test a backup</strong>: Storelight restores it into a database made for the test, compares it with the database now, and deletes it again.</li>
+<li class="whole"><strong>Watch rows change</strong> while a program runs: each row that came, changed or left, with the values before and after.</li>
+<li><strong>Users and rights</strong><span>Create users and choose what each may do.</span></li>
+<li><strong>What it cost</strong><span>The last 30 days of BigQuery and Snowflake by day, person, warehouse and query, at a price you can change. This was tested against servers of our own, not yet against the real services.</span></li></ul>
 <p>Not every database can do all of this. <a href="../databases/#what-works-where">What works where</a> has the table, and the <a href="../guide/">guide</a> has the details.</p>
+</section></div>
 <div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
 <p class="onward"><a href="../databases/">See what works with your database</a></p></div></div>
 </main>

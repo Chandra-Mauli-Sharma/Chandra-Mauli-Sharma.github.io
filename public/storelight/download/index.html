@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../page.css">
 <script type="module" src="../yours.js"></script>
 </head>
-<body>
+<body class="p-download">
 <div class="bar"><nav aria-label="Main"><a class="name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
 <div class="links"><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a></div>
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="../download/" aria-current="page">Download</a><a class="b main" href="../try/">Try it</a>
@@ -31,55 +31,17 @@
 </code></pre>
 <p>This is the easiest way when you have <a href="https://nodejs.org">Node.js</a> 20.6 or later. It installs and opens the app without an administrator and without a warning. Run it again to update.</p>
 <h2 id="without-nodejs">Without Node.js</h2>
-<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
-<thead>
-<tr>
-<th>System</th>
-<th>File</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Mac with Apple silicon</strong> (M1 and later)</td>
-<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-mac-arm64.dmg">Storelight-mac-arm64.dmg</a></td>
-</tr>
-<tr>
-<td><strong>Mac with Intel</strong></td>
-<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-mac-x64.dmg">Storelight-mac-x64.dmg</a></td>
-</tr>
-<tr>
-<td><strong>Windows</strong></td>
-<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-win-x64.exe">Storelight-win-x64.exe</a></td>
-</tr>
-<tr>
-<td><strong>Windows on ARM</strong></td>
-<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-win-arm64.exe">Storelight-win-arm64.exe</a></td>
-</tr>
-<tr>
-<td><strong>Debian and Ubuntu</strong></td>
-<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-amd64.deb">Storelight-linux-amd64.deb</a></td>
-</tr>
-<tr>
-<td><strong>Debian and Ubuntu on ARM</strong></td>
-<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-arm64.deb">Storelight-linux-arm64.deb</a></td>
-</tr>
-<tr>
-<td><strong>Other Linux</strong></td>
-<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-x86_64.AppImage">Storelight-linux-x86_64.AppImage</a></td>
-</tr>
-<tr>
-<td><strong>Other Linux on ARM</strong></td>
-<td><a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-arm64.AppImage">Storelight-linux-arm64.AppImage</a></td>
-</tr>
-</tbody></table></div>
-<p>To update, download the new file and install it over the old one. Your connections and queries stay.</p>
+<div class="systems">
+<div><h3 id="mac">Mac</h3><p>A .dmg file. Every Mac from 2021 on has Apple silicon.</p><p class="files"><a class="b" href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-mac-arm64.dmg">Apple silicon (M1 and later)</a><a class="b" href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-mac-x64.dmg">Intel</a></p></div>
+<div><h3 id="windows">Windows</h3><p>An installer, for you alone and without an administrator.</p><p class="files"><a class="b" href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-win-x64.exe">Windows</a><a class="b" href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-win-arm64.exe">Windows on ARM</a></p></div>
+<div><h3 id="linux">Linux</h3><p>A .deb for Debian and Ubuntu, and an AppImage for the others.</p><p class="files"><a class="b" href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-amd64.deb">.deb</a><a class="b" href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-arm64.deb">.deb for ARM</a><a class="b" href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-x86_64.AppImage">AppImage</a><a class="b" href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/Storelight-linux-arm64.AppImage">AppImage for ARM</a></p></div>
+</div><p>To update, download the new file and install it over the old one. Your connections and queries stay.</p>
 <h2 id="your-system-asks-before-it-opens-it">Your system asks before it opens it</h2>
 <p>Apple and Microsoft charge for a certificate that says who made an app, and Storelight has none yet. To be sure that a file is the right one, compare it with <a href="https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>. Every file is built <a href="https://github.com/Chandra-Mauli-Sharma/storelight/actions/workflows/release.yml">in the open</a>, from the code that you can read.</p>
-<ul>
-<li><strong>macOS:</strong> drag Storelight to Applications and open it once. After the warning, go to System Settings, Privacy &amp; Security, and press <em>Open Anyway</em>.</li>
-<li><strong>Windows:</strong> when SmartScreen appears, choose <em>More info</em>, then <em>Run anyway</em>. It installs for you alone, without an administrator.</li>
-<li><strong>Debian and Ubuntu:</strong> <code>sudo apt install ./Storelight-linux-amd64.deb</code></li>
-<li><strong>Other Linux:</strong> <code>chmod +x</code> the AppImage and open it.</li>
-</ul>
+<ul class="points"><li><strong>macOS</strong><span>Drag Storelight to Applications and open it once. After the warning, go to System Settings, Privacy &amp; Security, and press <em>Open Anyway</em>.</span></li>
+<li><strong>Windows</strong><span>When SmartScreen appears, choose <em>More info</em>, then <em>Run anyway</em>. It installs for you alone, without an administrator.</span></li>
+<li><strong>Debian and Ubuntu</strong><span><code>sudo apt install ./Storelight-linux-amd64.deb</code></span></li>
+<li><strong>Other Linux</strong><span><code>chmod +x</code> the AppImage and open it.</span></li></ul>
 <h2 id="first-steps">First steps</h2>
 <ol>
 <li>Choose <em>Try sample data</em> to look around in a small shop, or paste the address of your database. You can also <a href="../try/">try that shop in your browser</a> first.</li>

@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../page.css">
 </head>
-<body>
+<body class="p-mcp">
 <div class="bar"><nav aria-label="Main"><a class="name" href="../"><img src="../icon.svg" alt="" width="34" height="34">Storelight</a>
 <div class="links"><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/" aria-current="page">MCP</a><a href="../teams/">Teams</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a></div>
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="../download/">Download</a><a class="b main" href="../try/">Try it</a>
@@ -37,26 +37,18 @@
 <p>Then ask it something, such as <em>which customers have not ordered since June?</em></p>
 <p><img class="shot" loading="lazy" width="1920" height="1176" src="../img/mcp.webp" alt="The MCP page of Storelight, with a shared connection and buttons that add it to AI tools"></p>
 <h2 id="things-to-ask">Things to ask</h2>
-<ul>
-<li><em>Which customers have not ordered since June, and what did they buy last?</em></li>
-<li><em>Why did sales fall in March? Look at the orders and tell me what changed.</em></li>
-<li><em>Is an index missing for this query? Show me the plan first.</em></li>
-<li><em>Set the status of these three orders to shipped.</em> This one asks you first.</li>
-<li><em>Build a dashboard with sales by city, and open it in Storelight.</em></li>
-</ul>
+<ul class="asks"><li><em>Which customers have not ordered since June, and what did they buy last?</em></li><li><em>Why did sales fall in March? Look at the orders and tell me what changed.</em></li><li><em>Is an index missing for this query? Show me the plan first.</em></li><li><em>Set the status of these three orders to shipped.</em> This one asks you first.</li><li><em>Build a dashboard with sales by city, and open it in Storelight.</em></li></ul>
 <h2 id="what-a-change-looks-like">What a change looks like</h2>
-<p><img class="shot" loading="lazy" width="1800" height="1066" src="../img/approve.webp" alt="Claude Code asks to change three orders. Storelight shows its reason, the UPDATE statement, and the three rows with the old status crossed out beside the new one"></p>
+<p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/approve-light.webp" alt="An AI tool asks to raise three prices. Storelight shows its reason, the UPDATE statement, and the three rows with the old price crossed out beside the new one"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/approve-dark.webp" alt="An AI tool asks to raise three prices. Storelight shows its reason, the UPDATE statement, and the three rows with the old price crossed out beside the new one"></p>
 <p>The AI tool waits until you answer. Press <em>Allow</em> and the statement runs. Press <em>Decline</em> and the tool is told so. <a href="../try/">Try it here</a> with a pretend AI tool and a sample shop, without installing anything.</p>
 <h2 id="why-use-a-database-client-for-this">Why use a database client for this</h2>
 <p>One MCP server covers all your connections, whatever kind of database they are. The passwords stay encrypted in the app instead of in a settings file of the AI tool, and you see each change before it happens.</p>
-<ul>
-<li><strong>You see the change first.</strong> A statement that writes opens a question in the app, with the exact SQL, how many rows it reaches and the first of them.</li>
-<li><strong>You can take it back.</strong> Rows that an AI tool changed or deleted in a SQL database can be put back, up to 1,000 of them.</li>
-<li><strong>You can see every row first.</strong> Rehearse a change before you answer, and a yes saves exactly what you saw.</li>
-<li><strong>Each tool gets its own rules.</strong> Say which connections it sees, how many rows it may change at once, and at what hours it works.</li>
-<li><strong>You can replay a session.</strong> Go through what a tool did step by step, and undo from any step on.</li>
-<li><strong>You decide what it sees.</strong> Hide columns such as <code>email</code> or whole tables, cap the rows and the time of a query, and turn off tools you do not want.</li>
-</ul>
+<ul class="points"><li><strong>You see the change first</strong><span>A statement that writes opens a question in the app, with the exact SQL, how many rows it reaches and the first of them.</span></li>
+<li><strong>You can take it back</strong><span>Rows that an AI tool changed or deleted in a SQL database can be put back, up to 1,000 of them.</span></li>
+<li><strong>You can see every row first</strong><span>Rehearse a change before you answer, and a yes saves exactly what you saw.</span></li>
+<li><strong>Each tool gets its own rules</strong><span>Say which connections it sees, how many rows it may change at once, and at what hours it works.</span></li>
+<li><strong>You can replay a session</strong><span>Go through what a tool did step by step, and undo from any step on.</span></li>
+<li><strong>You decide what it sees</strong><span>Hide columns such as <code>email</code> or whole tables, cap the rows and the time of a query, and turn off tools you do not want.</span></li></ul>
 <h2 id="the-tools-and-their-limits">The tools and their limits</h2>
 <p>MCP is off until you turn it on. Open its page with the plug button at the top of the sidebar, choose what each connection allows, and add Storelight to Claude Desktop, Cursor or VS Code with one click. The page also shows what AI tools ran. For Claude Code, run this once:</p>
 <pre><code class="language-sh">claude mcp add --transport stdio --scope user storelight -- &quot;/Applications/Storelight.app/Contents/MacOS/Storelight&quot; --mcp
@@ -126,22 +118,20 @@
 </tr>
 </tbody></table></div>
 <p>There are four ready-made prompts, <code>explore</code>, <code>check-up</code>, <code>faster-query</code> and <code>dashboard</code>. In Claude Code they are commands such as <code>/mcp__storelight__explore</code>.</p>
-<ul>
-<li><strong>Keep parts private</strong> on the MCP page hides columns, such as <code>email</code> or <code>salary</code>, and whole tables from AI tools, and from the queries that Ask AI runs by itself. It goes by name: a statement that mentions a private name is refused, and so is one that asks for all columns of several tables. <code>SELECT * FROM</code> one table works, and leaves the private columns out. A view that shows the column under another name is not covered until you add that name. For the strongest protection, connect with a database account that cannot read them. Redis has no such names. The same window can also cover personal data, such as names and email addresses, in every row that AI tools read, as <strong>Hide personal data</strong> does on your screen.</li>
-<li><strong>Set limits</strong> on the MCP page caps the rows in one answer and the time of one query, and turns off tools that you do not want, such as looking for a value in every table.</li>
-<li><strong>Rules for each AI tool</strong> on the MCP page make one tool stricter than the others: only some connections, no changes or changes of up to so many rows, fewer rows in one answer, columns and tables that it never sees, covered personal data, and the hours in which it works. A tool with a limit on changes can only change rows, and only in databases with transactions: Storelight counts the rows while the change runs, with those that foreign keys and triggers reach, and takes everything back when there are too many. A rule for <em>every other tool</em> counts for those without one of their own, and can keep them out. An AI tool says its own name, so a rule guides an honest tool and does not stop a program that pretends to be another.</li>
-<li>When you approve a small change, you can also let the next small ones from the same AI tool through for 15 minutes. It never applies to production, to statements of more than 100 rows, or to anything that changes the structure or runs without a WHERE. The MCP page shows until when, with a button to stop it.</li>
-<li><strong>Undo</strong> beside a change on the MCP page puts back the rows that an AI tool changed or deleted, and takes out the ones it added, up to 1,000 for each statement, until you close the app. Changes that were made together are put back together. Rows that an INSERT takes from a query, and MongoDB, Cassandra, DynamoDB, Elasticsearch, Redis, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, CouchDB, Qdrant, Firestore and Neo4j are not covered.</li>
-<li>Before you approve a change, you see how many rows it reaches and the first of them, when that can be told from the statement. For an <code>UPDATE</code> in an SQL database you see the old and the new value of each cell. They are worked out by a query, so nothing is changed yet. A trigger can still make something else of them.</li>
-<li>A connection is hidden from AI tools until you share it, and passwords are never sent to them.</li>
-<li>When a query names a table or column that does not exist, the AI tool is told which name was most likely meant. Names that you keep private are never suggested.</li>
-<li>Reads run in a transaction that is always rolled back, and that is read-only except on SQL Server, which has no such thing. Functions known to reach files or other sessions are refused. That list cannot be complete, so share a database account with few rights when the data matters.</li>
-<li>Rows that a tool reads go to the AI service behind it.</li>
-<li>Everything a tool runs, or was refused, appears in History under its name.</li>
-<li><strong>Replay</strong> on the MCP page goes through what an AI tool did, step by step: each statement with its reason and your answer, the first 20 rows of what it saw, and the rows it changed, before and after. <em>Undo from here on</em> takes back that change and every later one of the same visit, the newest first, and stops if someone else has changed one of those rows since. Rows are kept only until you close the app, and the statements stay in the history.</li>
-<li><strong>Report</strong> on the MCP page lists what AI tools did today, in the last 7 or 30 days, or in everything that is kept: what was approved, declined, undone or failed, and which statements they ran. Save it as Excel or Markdown, or copy it, to show it to your team. Values in the statements, the reasons that the tools gave and error messages are left out unless you include them. Names of tables and columns stay. Storelight keeps the last 2,000 statements, and up to 2,000 older changes that you were asked about.</li>
-<li>The app listens on a socket file that only your user account can open. It opens no network port. Any program running as you can use it while MCP is on.</li>
-</ul>
+<ul class="rows"><li class="whole"><strong>Keep parts private</strong> on the MCP page hides columns, such as <code>email</code> or <code>salary</code>, and whole tables from AI tools, and from the queries that Ask AI runs by itself. It goes by name: a statement that mentions a private name is refused, and so is one that asks for all columns of several tables. <code>SELECT * FROM</code> one table works, and leaves the private columns out. A view that shows the column under another name is not covered until you add that name. For the strongest protection, connect with a database account that cannot read them. Redis has no such names. The same window can also cover personal data, such as names and email addresses, in every row that AI tools read, as <strong>Hide personal data</strong> does on your screen.</li>
+<li class="whole"><strong>Set limits</strong> on the MCP page caps the rows in one answer and the time of one query, and turns off tools that you do not want, such as looking for a value in every table.</li>
+<li class="whole"><strong>Rules for each AI tool</strong> on the MCP page make one tool stricter than the others: only some connections, no changes or changes of up to so many rows, fewer rows in one answer, columns and tables that it never sees, covered personal data, and the hours in which it works. A tool with a limit on changes can only change rows, and only in databases with transactions: Storelight counts the rows while the change runs, with those that foreign keys and triggers reach, and takes everything back when there are too many. A rule for <em>every other tool</em> counts for those without one of their own, and can keep them out. An AI tool says its own name, so a rule guides an honest tool and does not stop a program that pretends to be another.</li>
+<li class="whole">When you approve a small change, you can also let the next small ones from the same AI tool through for 15 minutes. It never applies to production, to statements of more than 100 rows, or to anything that changes the structure or runs without a WHERE. The MCP page shows until when, with a button to stop it.</li>
+<li class="whole"><strong>Undo</strong> beside a change on the MCP page puts back the rows that an AI tool changed or deleted, and takes out the ones it added, up to 1,000 for each statement, until you close the app. Changes that were made together are put back together. Rows that an INSERT takes from a query, and MongoDB, Cassandra, DynamoDB, Elasticsearch, Redis, ClickHouse, BigQuery, Snowflake, Trino, InfluxDB, CouchDB, Qdrant, Firestore and Neo4j are not covered.</li>
+<li class="whole">Before you approve a change, you see how many rows it reaches and the first of them, when that can be told from the statement. For an <code>UPDATE</code> in an SQL database you see the old and the new value of each cell. They are worked out by a query, so nothing is changed yet. A trigger can still make something else of them.</li>
+<li class="whole">A connection is hidden from AI tools until you share it, and passwords are never sent to them.</li>
+<li class="whole">When a query names a table or column that does not exist, the AI tool is told which name was most likely meant. Names that you keep private are never suggested.</li>
+<li class="whole">Reads run in a transaction that is always rolled back, and that is read-only except on SQL Server, which has no such thing. Functions known to reach files or other sessions are refused. That list cannot be complete, so share a database account with few rights when the data matters.</li>
+<li class="whole">Rows that a tool reads go to the AI service behind it.</li>
+<li class="whole">Everything a tool runs, or was refused, appears in History under its name.</li>
+<li class="whole"><strong>Replay</strong> on the MCP page goes through what an AI tool did, step by step: each statement with its reason and your answer, the first 20 rows of what it saw, and the rows it changed, before and after. <em>Undo from here on</em> takes back that change and every later one of the same visit, the newest first, and stops if someone else has changed one of those rows since. Rows are kept only until you close the app, and the statements stay in the history.</li>
+<li class="whole"><strong>Report</strong> on the MCP page lists what AI tools did today, in the last 7 or 30 days, or in everything that is kept: what was approved, declined, undone or failed, and which statements they ran. Save it as Excel or Markdown, or copy it, to show it to your team. Values in the statements, the reasons that the tools gave and error messages are left out unless you include them. Names of tables and columns stay. Storelight keeps the last 2,000 statements, and up to 2,000 older changes that you were asked about.</li>
+<li class="whole">The app listens on a socket file that only your user account can open. It opens no network port. Any program running as you can use it while MCP is on.</li></ul>
 <h2 id="add-it-by-hand">Add it by hand</h2>
 <p>Any app that speaks MCP over standard input can use it. This is what most of them take in their settings:</p>
 <pre><code class="language-json">{
@@ -155,10 +145,11 @@
 </code></pre>
 <p>Storelight has to be open while the AI tool uses it.</p>
 <h2 id="questions">Questions</h2>
-<p><strong>Does the AI see my passwords?</strong> No. It asks Storelight for a query, and Storelight connects.</p>
-<p><strong>Do my rows leave my computer?</strong> The rows that an AI tool reads go to the service behind it, such as Anthropic or OpenAI. Hide columns or tables that should not. Storelight itself sends them nowhere.</p>
-<p><strong>Can it change production?</strong> Only if you let it for that connection, and it asks you each time.</p>
-<p><strong>What does it cost?</strong> Storelight is free. The AI tool has its own price.</p>
+<div class="faq"><details><summary>Does the AI see my passwords?</summary><p>No. It asks Storelight for a query, and Storelight connects.</p></details>
+<details><summary>Do my rows leave my computer?</summary><p>The rows that an AI tool reads go to the service behind it, such as Anthropic or OpenAI. Hide columns or tables that should not. Storelight itself sends them nowhere.</p></details>
+<details><summary>Can it change production?</summary><p>Only if you let it for that connection, and it asks you each time.</p></details>
+<details><summary>What does it cost?</summary><p>Storelight is free. The AI tool has its own price.</p></details>
+</div>
 <h2 id="where-it-is-listed">Where it is listed</h2>
 <p>You can also find it in the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=Chandra-Mauli-Sharma/storelight&amp;version=latest">MCP Registry</a>, on <a href="https://serverdex.io/server/io-github-chandra-mauli-sharma-storelight">Serverdex</a> and on <a href="https://mcprush.com/chandra-mauli-sharma/storelight-mcp">mcprush</a>.</p>
 <div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>

@@ -20,11 +20,42 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().repl
 const html = (markdown) => marked.parse(markdown)
   .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, ''))}">${text}</h${n}>`)
   .replaceAll('<table>', '<div class="wide" tabindex="0" role="region" aria-label="Table"><table>').replaceAll('</table>', '</table></div>')
-  .replace(/<td>(Yes|No)(?=<\/td>|, )/g, (_, word) => `<td><i class="${word === 'Yes' ? 'ok' : 'no'}">${word}</i>`).replaceAll('</i>, ', '</i> ')
+  .replace(/<td>(Yes|No)(?=<\/td>|, )/gi, (_, word) => `<td><i class="${/yes/i.test(word) ? 'ok' : 'no'}">${word}</i>`).replaceAll('</i>, ', '</i> ')
 const sizes = { form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
-const both = { chart: 'chart', pivot: 'pivot', copy: 'copy', fix: 'fix' }
+const both = { chart: 'chart', pivot: 'pivot', copy: 'copy', fix: 'fix', summary: 'summary', find: 'find', save: 'save', review: 'review', veil: 'veil', testdata: 'testdata', checkup: 'checkup', approve: 'approve', rehearsal: 'rehearse', diagram: 'diagram' }
 const pictures = (text) => text.replace(/<img src="\.\.\/img\/(\w+)\.webp" alt="([^"]*)">/g, (all, name, alt) => both[name] ? ['light', 'dark'].map((t) => `<img class="shot ${t[0]}" loading="lazy" width="2320" height="1360" src="../img/app/${both[name]}-${t}.webp" alt="${alt}">`).join('') : all).replace(/<img src="\.\.\/img\/(\w+)\.webp"/g, (all, name) => name === 'phone' ? `<img class="shot" loading="lazy" height="536"${all.slice(4)}` : `<img class="shot" loading="lazy" width="${name === 'approve' ? 1800 : 1920}" height="${sizes[name] ?? 1170}"${all.slice(4)}`)
+/** Lists with names become tiles or rows, questions can be opened, and long pages get sections. */
+const polish = (text, path) => {
+  let out = text.replace(/<ul>((?:(?!<ul>|<ol>)[\s\S])*?)<\/ul>/g, (all, inside) => {
+    const items = [...inside.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].trim().replace(/^<p>((?:(?!<p>)[\s\S])*)<\/p>$/, '$1'))
+    if (items.length > 1 && items.every((i) => i.startsWith('<em>'))) return `<ul class="asks">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`
+    const named = items.filter((i) => i.startsWith('<strong>')).length
+    if (items.length < 2 || named < items.length * 0.4) return all
+    const long = items.join('').replace(/<[^>]+>/g, '').length / items.length > 170 || named < items.length
+    return `<ul class="${long ? 'rows' : 'points'}">${items.map((i) => {
+      const [, name, end, rest] = /^<strong>([\s\S]*?)([:.]?)<\/strong>\s*([\s\S]*)$/.exec(i) ?? []
+      if (!name || !end || !rest) return `<li class="whole">${i}</li>`
+      return `<li><strong>${name}</strong><span>${rest.charAt(0).toUpperCase()}${rest.slice(1)}</span></li>`
+    }).join('\n')}</ul>`
+  })
+  out = out.replace(/(?:<p><strong>[^<]*\?<\/strong> [\s\S]*?<\/p>\s*){2,}/g, (all) => `<div class="faq">${all.replace(/<p><strong>([^<]*\?)<\/strong> ([\s\S]*?)<\/p>/g, '<details><summary>$1</summary><p>$2</p></details>')}</div>\n`)
+  if (path === 'news') out = out.replace(/(<h2 id="[^"]*">)(.*?) \((.*?)\)<\/h2>/g, '$1$2 <small>$3</small></h2>')
+  if (path !== 'features' && path !== 'databases') return out
+  const parts = out.split(/(?=<h2 id=)/)
+  const before = parts[0].startsWith('<h2') ? '' : parts.shift()
+  if (path === 'features') {
+    let run = []
+    const done = []
+    const close = () => { run.forEach((p, i) => done.push(`<section class="part card${run.length % 2 && i === run.length - 1 ? ' full' : ''}">${p}</section>`)); run = [] }
+    for (const p of parts) { if (p.includes('<img') || p.includes('<ul')) { close(); done.push(`<section class="part full">${p}</section>`) } else run.push(p) }
+    close()
+    return `${before}<div class="parts">${done.join('\n')}</div>`
+  }
+  const from = parts.findIndex((p) => p.includes('id="mysql-and-mariadb"'))
+  const to = parts.findIndex((p) => p.includes('id="what-all-sql-databases-share"'))
+  return `${before}${parts.slice(0, from).join('')}<div class="cols">${parts.slice(from, to).map((p) => `<section class="card">${p}</section>`).join('\n')}</div>${parts.slice(to).join('')}`
+}
 /** One part of the guide, without its heading. */
 const part = (name) => { const found = guide.split(/^## /m).find((p) => p.startsWith(`${name}\n`)); if (!found) throw new Error(name); return found.slice(name.length + 1).trim() }
 
@@ -62,7 +93,7 @@ Then ask it something, such as *which customers have not ordered since June?*
 
 ## What a change looks like
 
-![Claude Code asks to change three orders. Storelight shows its reason, the UPDATE statement, and the three rows with the old status crossed out beside the new one](../img/approve.webp)
+![An AI tool asks to raise three prices. Storelight shows its reason, the UPDATE statement, and the three rows with the old price crossed out beside the new one](../img/approve.webp)
 
 The AI tool waits until you answer. Press *Allow* and the statement runs. Press *Decline* and the tool is told so. [Try it here](../try/) with a pretend AI tool and a sample shop, without installing anything.
 
@@ -279,6 +310,7 @@ The [guide](../guide/) has the details of every feature.`,
   compare: {
     title: 'Storelight compared with TablePlus, DBeaver, DataGrip and Beekeeper Studio',
     heading: 'How Storelight compares',
+    lead: 'Beside TablePlus, DBeaver, DataGrip and Beekeeper Studio, and when one of them suits you better.',
     about: 'A free database client beside TablePlus, DBeaver, DataGrip and Beekeeper Studio: prices, licences, databases, MCP, and when another one suits you better.',
     body: `Checked on 26 December 2026, on the pages linked below. Prices leave out tax.
 
@@ -360,7 +392,7 @@ Right-click a table and choose *Keep every change*. From then on the database wr
 
 Press *Rehearse* and Storelight runs your UPDATE, DELETE or INSERT, shows every row before and after, and takes it all back. That includes rows in other tables that foreign keys and triggers change along with it. *Save exactly this* makes the change only if it still does the same.
 
-![A rehearsal of a price change, with the old and new price of three products](../img/rehearsal.webp)
+![A rehearsal of a change to orders, with the old and the new status in each row](../img/rehearsal.webp)
 
 ## Copy it to where you need it
 
@@ -388,7 +420,7 @@ The editor knows your tables, columns and foreign keys. It writes whole joins, o
 
 Some queries run without an error and still give the wrong answer. Storelight underlines the usual ones while you write, says why, and changes most of them with one click. *Review* also finds large tables without a fitting index.
 
-![A review of a query that says that WHERE undoes the LEFT JOIN, and that nothing is ever unequal to NULL](../img/review.webp)
+![A review of a query that says that nothing is ever unequal to NULL, with a button that puts it right](../img/review.webp)
 
 ## Know that your data is right
 
@@ -435,7 +467,7 @@ Sales fell from one month to the next. Press *Why?* and pick the two months. AI 
 
 Create and change tables, draw a whole database with its keys, and compare staging with production to get the SQL that makes them alike.
 
-![A diagram of six tables and the keys that link them](../img/diagram.webp)
+![A diagram of four tables and the keys that link them](../img/diagram.webp)
 
 - **Draw a database:** draw new tables in the diagram, pull a line from a column to another table for a foreign key, and create it all at once, after seeing the SQL.
 - **Compare rows** of two tables to see which are missing, extra or different.
@@ -453,7 +485,7 @@ Scan a code, and your phone shows your dashboards, runs saved queries that only 
 ## Make it yours
 
 - **Plugins:** a small piece of JavaScript adds a way to copy rows, to look at them, or to change a query. It runs apart from everything else, without the network, your files or your databases.
-- **In Hindi:** choose the language in the settings. The everyday screens are translated, and the rest is in English for now.
+- **In your language:** the everyday screens are also in Hindi, Spanish, Portuguese, French, German and Chinese. The rest is in English for now.
 
 ## Fill a table with test data
 
@@ -575,6 +607,7 @@ ${team('Good to know')}`,
   check: {
     title: 'Check database migrations in pull requests, free | Storelight',
     heading: 'A safety check for database changes',
+    lead: 'Know which statements lose data, lock a table or stop a running app, before anyone runs them. In a terminal, and in every pull request.',
     about: 'storelight check reads SQL migration files and says which statements lose data, lock a table or stop a running app. It runs in a terminal and as a free GitHub Action, and needs no database.',
     body: check,
   },
@@ -652,16 +685,11 @@ This is the easiest way when you have [Node.js](https://nodejs.org) 20.6 or late
 
 ## Without Node.js
 
-| System | File |
-|---|---|
-| **Mac with Apple silicon** (M1 and later) | [Storelight-mac-arm64.dmg](${file}mac-arm64.dmg) |
-| **Mac with Intel** | [Storelight-mac-x64.dmg](${file}mac-x64.dmg) |
-| **Windows** | [Storelight-win-x64.exe](${file}win-x64.exe) |
-| **Windows on ARM** | [Storelight-win-arm64.exe](${file}win-arm64.exe) |
-| **Debian and Ubuntu** | [Storelight-linux-amd64.deb](${file}linux-amd64.deb) |
-| **Debian and Ubuntu on ARM** | [Storelight-linux-arm64.deb](${file}linux-arm64.deb) |
-| **Other Linux** | [Storelight-linux-x86_64.AppImage](${file}linux-x86_64.AppImage) |
-| **Other Linux on ARM** | [Storelight-linux-arm64.AppImage](${file}linux-arm64.AppImage) |
+<div class="systems">
+<div><h3>Mac</h3><p>A .dmg file. Every Mac from 2021 on has Apple silicon.</p><p class="files"><a class="b" href="${file}mac-arm64.dmg">Apple silicon (M1 and later)</a><a class="b" href="${file}mac-x64.dmg">Intel</a></p></div>
+<div><h3>Windows</h3><p>An installer, for you alone and without an administrator.</p><p class="files"><a class="b" href="${file}win-x64.exe">Windows</a><a class="b" href="${file}win-arm64.exe">Windows on ARM</a></p></div>
+<div><h3>Linux</h3><p>A .deb for Debian and Ubuntu, and an AppImage for the others.</p><p class="files"><a class="b" href="${file}linux-amd64.deb">.deb</a><a class="b" href="${file}linux-arm64.deb">.deb for ARM</a><a class="b" href="${file}linux-x86_64.AppImage">AppImage</a><a class="b" href="${file}linux-arm64.AppImage">AppImage for ARM</a></p></div>
+</div>
 
 To update, download the new file and install it over the old one. Your connections and queries stay.
 
@@ -745,11 +773,11 @@ ${light}
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../page.css">${path === 'try' ? '\n<link rel="stylesheet" href="try.css">' : ''}${scripts[path] ? `\n<script type="module" src="../${scripts[path]}.js"></script>` : ''}
 </head>
-<body>
+<body class="p-${path}">
 ${bar('../', path)}
 <header><h1>${page.heading}</h1><p>${page.lead ?? page.about}</p></header>
 <main${page.raw || path === 'download' ? '' : ' class="long"'}>
-${page.raw ? page.raw() : `${path === 'download' ? '' : contents(page.body)}<div class="text">${pictures(html(page.body)).trim()}
+${page.raw ? page.raw() : `${path === 'download' ? '' : contents(page.body)}<div class="text">${pictures(polish(html(page.body), path)).trim()}
 ${path === 'download' ? '' : `<div class="next"><div><h2>Try it now</h2><p>In your browser with a sample shop, or on your computer with one command.</p></div><p class="ways"><a class="button" href="../try/">Try it in your browser</a><code>npx storelight@latest</code></p>
 <p class="onward"><a href="../${onward[path][0]}/">${onward[path][1]}</a></p></div>`}</div>`}
 </main>
@@ -786,7 +814,7 @@ const index = Object.entries(pages).flatMap(([path, page]) => {
     if (!head) return []
     const at = `${path}/#${head[1]}`
     const rest = part.slice(head[0].length)
-    const points = [...rest.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/gs)].map(([, name, text]) => ({ p: names[path], h: plain(name).replace(/[:.]$/, ''), t: short(plain(text)), u: `${at}:~:text=${encodeURIComponent(plain(name)).replaceAll('-', '%2D')}` }))
+    const points = [...rest.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/gs)].map(([, name, text]) => ({ p: names[path], h: plain(name).replace(/[:.]$/, ''), t: short(plain(text)), u: `${at}:~:text=${encodeURIComponent(plain(name).replace(/[:.]$/, '')).replaceAll('-', '%2D')}` }))
     return [{ p: names[path], h: plain(head[2]), t: short(plain(rest)), u: at }, ...points]
   })]
 })
