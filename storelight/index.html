@@ -30,7 +30,7 @@
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="download/">Download</a><a class="b main" href="try/">Try it</a>
 <details class="menu"><summary class="ic" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="features/">Features</a><a href="databases/">Databases</a><a href="mcp/">MCP</a><a href="ask-ai/">Ask AI</a><a href="teams/">Teams</a><a href="safety/">Safety</a><a href="compare/">Compare</a><a href="guide/">Guide</a><a href="news/">What’s new</a><a href="download/">Download</a></div></details></div></nav></div><!--/menu-->
 <header class="hero" id="top">
-  <a class="pill" href="news/"><b>1.82</b> A clearer app: named pages, and menus you can search</a>
+  <a class="pill" href="news/"><b>1.83</b> Columns your way, Parquet, and tables as code</a>
   <h1>Let AI work with your database, <span>without giving it the keys.</span></h1>
   <p>A free, open-source app for more than 30 databases. You choose what AI can see, and you approve each change it wants to make.</p>
   <div class="go"><div class="run"><code>npx storelight@latest</code><button type="button" data-copy="npx storelight@latest">Copy</button></div><a class="b" href="try/">Try it in your browser</a></div>
@@ -98,7 +98,7 @@
     <div class="chips" id="chips"></div>
     <div class="write"><textarea id="sql" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your SQL">SELECT feature, what_you_get
 FROM features;</textarea><button type="button" class="b main" id="run">Run</button></div>
-    <div class="told" id="told" role="status">29 rows. The other tables are storelight, databases and questions.</div>
+    <div class="told" id="told" role="status">31 rows. The other tables are storelight, databases and questions.</div>
     <div class="rows" id="rows" tabindex="0" role="region" aria-label="Result"><table><thead><tr><th>feature</th><th>what_you_get</th></tr></thead><tbody>
 <tr><td>Edit rows</td><td>Change rows in the table or as a form, undo what you did, then review the exact statements</td></tr>
 <tr><td>Design tables</td><td>Create and change columns, indexes and foreign keys</td></tr>
@@ -106,7 +106,7 @@ FROM features;</textarea><button type="button" class="b main" id="run">Run</butt
 <tr><td>Compare rows</td><td>Find rows that are missing, extra or different in two tables</td></tr>
 <tr><td>Copy tables</td><td>Move tables between connections, even from MySQL to SQLite</td></tr>
 <tr><td>Back up and restore</td><td>Save a whole database to a file and bring it back</td></tr>
-<tr><td>Import and export</td><td>Read CSV, Excel and JSON. Write CSV, Excel, JSON, Markdown, HTML, XML and, from SQL databases, SQL</td></tr>
+<tr><td>Import and export</td><td>Read CSV, Excel and JSON. Write CSV, Excel, JSON, Parquet, Markdown, HTML, XML and, from SQL databases, SQL</td></tr>
 <tr><td>Query files</td><td>Use SQL on CSV, Excel and JSON files, and join them</td></tr>
 <tr><td>Find a value</td><td>Look for an email or a number in every column of every table</td></tr>
 <tr><td>Test data</td><td>Fill a table with believable names, prices and dates</td></tr>
@@ -124,6 +124,8 @@ FROM features;</textarea><button type="button" class="b main" id="run">Run</butt
 <tr><td>Table descriptions</td><td>Write what tables and columns mean, or let AI write a first version</td></tr>
 <tr><td>Side by side</td><td>Look at two tabs at once</td></tr>
 <tr><td>Compare results</td><td>Run a query again, or on another server, and see which rows are new, gone or different</td></tr>
+<tr><td>Tables as code</td><td>Copy a table or a schema as TypeScript types, a Prisma or Drizzle model, or DBML</td></tr>
+<tr><td>Your columns</td><td>Drag them, hide them, or keep some at the left. Each table remembers it</td></tr>
 <tr><td>Live messages</td><td>Watch what programs send through Redis and PostgreSQL, and each change in MongoDB, as it happens</td></tr>
 <tr><td>Bring connections over</td><td>Add the ones you have in DBeaver, TablePlus, DataGrip, MySQL Workbench or pgAdmin</td></tr>
 <tr><td>See rows your way</td><td>As a table, as cards, side by side, or as JSON, YAML and other text</td></tr>
@@ -138,14 +140,12 @@ FROM features;</textarea><button type="button" class="b main" id="run">Run</butt
   <div class="tiles three"><div class="tile"><h3>You see the change first</h3><p>Edits to rows, documents and tables show the exact statements before anything is saved.</p></div><div class="tile"><h3>Values stay exact</h3><p>Large numbers, decimals and dates appear as the server sent them. Nothing is rounded.</p></div><div class="tile"><h3>No silent overwrites</h3><p>If someone changed a row after you opened it, nothing is saved and you are told.</p></div><div class="tile"><h3>Production stands out</h3><p>Those connections ask before every write, and ask for their name before anything destructive.</p></div><div class="tile"><h3>Passwords are encrypted</h3><p>The key stays in the keychain of your own system.</p></div><div class="tile"><h3>All or nothing</h3><p>Row changes and imports run in one transaction. If one row fails, none is saved. ClickHouse, Cassandra, DynamoDB, Elasticsearch and a few others are the exceptions, because they cannot undo.</p></div></div>
 </section>
 
-<section class="in split fresh"><!--new--><h2>New in 1.82</h2>
+<section class="in split fresh"><!--new--><h2>New in 1.83</h2>
 <ul>
-<li>The main pages stand at the left with their names: Saved queries, Notebooks, Dashboards, Schedules, History, MCP and Settings. They stay in sight when the sidebar is hidden</li>
-<li>Long menus have headings, and a field at the top: type a few letters to find an action</li>
-<li>New connection: search among the kinds of database, also by the name of a service such as Supabase, Neon or Turso. A connection that you edit shows its own kind only</li>
-<li>Settings are grouped, with each switch at the right</li>
-<li>Empty lists say what belongs there and have the button for the first one</li>
-<li>The buttons above a query stand in groups, the filter of a table takes less room, and all of it fits smaller windows better</li>
+<li>Columns your way: drag a column to another place, or choose which ones to show, their order and which stay at the left from one list. Each table remembers it</li>
+<li>Move to another computer: one file takes your connections, saved queries, notebooks, dashboards, schedules and settings along, locked with a password that you choose. On the other computer you see what is in it and pick what to add, and nothing that is there is replaced</li>
+<li>Export a table or a result as Parquet, also on a schedule and in the terminal. Numbers, dates, JSON and bytes keep their types</li>
+<li>Tables as code: TypeScript types, a model for Prisma or Drizzle, or DBML, for one table or a whole schema, with keys, relations, defaults and enums</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section>
 <section class="in split" id="questions"><h2>Questions</h2><div class="faq">
