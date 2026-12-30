@@ -115,14 +115,15 @@ const databases = [
   ...['MySQL', 'MariaDB'].map((n) => [n, 'SQL', 'mysql-and-mariadb', ...kinds.server]), ['PostgreSQL', 'SQL', 'postgresql', ...kinds.server], ['SQL Server', 'SQL', 'sql-server', ...kinds.server], ['Oracle', 'SQL', 'oracle', ...kinds.server],
   ['SQLite', 'SQL', 'sqlite-turso-and-cloudflare-d1', ...kinds.file], ['DuckDB', 'SQL', 'duckdb-and-data-files', ...kinds.file],
   ...['Turso', 'Cloudflare D1'].map((n) => [n, 'SQL', 'sqlite-turso-and-cloudflare-d1', ...kinds.cloudfile]), ['MotherDuck', 'SQL', 'duckdb-and-data-files', ...kinds.cloudfile],
-  ['MongoDB', 'Documents', 'mongodb', 'Commands', 'Yes', 'No', 'No', 'No', 'No'], ['Redis', 'Keys', 'redis-and-valkey', 'Commands', 'Yes', 'No', 'No', 'No', 'No'], ['Valkey', 'Keys', 'redis-and-valkey', 'Commands', 'Yes', 'No', 'No', 'No', 'No'],
+  ['MongoDB', 'Documents', 'mongodb', 'Commands', 'Yes', 'No', 'Yes', 'Yes', 'Yes'], ['Redis', 'Keys', 'redis-and-valkey', 'Commands', 'Yes', 'No', 'No', 'No', 'No'], ['Valkey', 'Keys', 'redis-and-valkey', 'Commands', 'Yes', 'No', 'No', 'No', 'No'],
   ['Elasticsearch', 'Search', 'elasticsearch-and-opensearch', 'Requests and SQL', 'Yes', 'With a request', 'No', 'No', 'No'], ['OpenSearch', 'Search', 'elasticsearch-and-opensearch', 'Requests and SQL', 'Yes', 'With a request', 'No', 'No', 'No'],
-  ['ClickHouse', 'Warehouse', 'clickhouse', ...kinds.warehouse], ['BigQuery', 'Warehouse', 'bigquery', ...kinds.warehouse], ['Snowflake', 'Warehouse', 'snowflake', ...kinds.warehouse],
+  ['ClickHouse', 'Warehouse', 'clickhouse', 'SQL', 'With a query', 'Columns', 'Yes', 'Yes', 'Yes'], ['BigQuery', 'Warehouse', 'bigquery', ...kinds.warehouse], ['Snowflake', 'Warehouse', 'snowflake', ...kinds.warehouse],
   ['Databricks', 'Warehouse', 'amazon-redshift-databricks-and-google-spanner', ...kinds.warehouse], ['Trino', 'Warehouse', 'trino', ...kinds.warehouse], ['Amazon Athena', 'Warehouse', 'amazon-athena', ...kinds.warehouse],
   ['Amazon Redshift', 'Warehouse', 'amazon-redshift-databricks-and-google-spanner', 'SQL', 'With a query', 'Yes', 'Yes', 'No', 'No'], ['Google Spanner', 'SQL', 'amazon-redshift-databricks-and-google-spanner', ...kinds.big],
   ...['SAP HANA', 'IBM Db2'].map((n) => [n, 'SQL', 'sap-hana-and-ibm-db2', ...kinds.big]),
   ...['Cassandra', 'ScyllaDB'].map((n) => [n, 'Wide columns', 'cassandra-and-scylladb', 'CQL', 'Yes', 'With a query', 'No', 'No', 'No']), ['DynamoDB', 'Documents', 'dynamodb', 'PartiQL', 'Yes', 'With a query', 'No', 'No', 'No'], ['Azure Cosmos DB', 'Documents', 'azure-cosmos-db', 'SQL', 'Yes', 'With a query', 'No', 'No', 'No'],
   ['Firestore', 'Documents', 'firestore', 'Commands', 'Yes', 'No', 'No', 'No', 'No'], ['CouchDB', 'Documents', 'couchdb', 'Requests', 'Yes', 'No', 'No', 'No', 'No'], ['Qdrant', 'Vectors', 'qdrant', 'Requests', 'Yes', 'No', 'No', 'No', 'No'],
+  ['Kafka', 'Messages', 'kafka', 'Like SQL', 'New messages', 'With a query', 'No', 'No', 'No'],
   ['Neo4j', 'Graph', 'neo4j', 'Cypher', 'Yes', 'With a query', 'Graph of a result', 'No', 'No'], ['InfluxDB', 'Time series', 'influxdb', 'InfluxQL, Flux, SQL', 'Points', 'No', 'No', 'No', 'No'],
 ]
 const facts = ['You write', 'Edit rows', 'Design tables', 'Diagram', 'Compare two databases', 'Back up and restore']
