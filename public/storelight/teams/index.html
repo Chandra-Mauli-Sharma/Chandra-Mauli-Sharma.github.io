@@ -25,10 +25,11 @@
 <details class="menu"><summary class="ic" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="../features/">Features</a><a href="../databases/">Databases</a><a href="../mcp/">MCP</a><a href="../ask-ai/">Ask AI</a><a href="../teams/" aria-current="page">Teams</a><a href="../safety/">Safety</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../news/">What’s new</a><a href="../download/">Download</a></div></details></div></nav></div>
 <header><h1>One place for your team’s databases</h1><p>Run Storelight on your own server and open it in a browser. Nobody needs a database password, and changes can wait for a yes from a second person.</p></header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#start-it">Start it</a><a href="#share-a-database">Share a database</a><a href="#changes-that-need-a-second-person">Changes that need a second person</a><a href="#forms-for-people-who-dont-write-sql">Forms for people who don't write SQL</a><a href="#ai-tools">AI tools</a><a href="#for-programs">For programs</a><a href="#on-a-phone">On a phone</a><a href="#the-record">The record</a><a href="#put-it-on-the-internet-or-a-network">Put it on the internet or a network</a><a href="#settings">Settings</a><a href="#good-to-know">Good to know</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#start-it">Start it</a><a href="#share-a-database">Share a database</a><a href="#changes-that-need-a-second-person">Changes that need a second person</a><a href="#forms-for-people-who-dont-write-sql">Forms for people who don't write SQL</a><a href="#ai-tools">AI tools</a><a href="#for-programs">For programs</a><a href="#on-a-phone">On a phone</a><a href="#the-record">The record</a><a href="#put-it-on-the-internet-or-a-network">Put it on the internet or a network</a><a href="#sign-in-with-google-microsoft-or-okta">Sign in with Google, Microsoft or Okta</a><a href="#settings">Settings</a><a href="#good-to-know">Good to know</a></nav>
 <div class="text"><p><img class="shot l" loading="lazy" width="2320" height="1360" src="../img/app/team-light.webp" alt="A change of one customer that waits for an answer, with the old and new city, and buttons to decline or save it"><img class="shot d" loading="lazy" width="2320" height="1360" src="../img/app/team-dark.webp" alt="A change of one customer that waits for an answer, with the old and new city, and buttons to decline or save it"></p>
 <ul class="points"><li><strong>No passwords to pass around</strong><span>They stay encrypted on the server and are never sent to a browser.</span></li>
 <li><strong>You say who may do what</strong><span>Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.</span></li>
+<li><strong>Sign in with your company&#39;s accounts</strong><span>Google, Microsoft, Okta or any other service that speaks OpenID Connect.</span></li>
 <li><strong>A second person says yes</strong><span>They see every row before and after, and a yes saves exactly that.</span></li>
 <li><strong>Forms for everyone else</strong><span>Write a query once, and people who don&#39;t write SQL fill in a form.</span></li>
 <li><strong>An address for programs</strong><span>A form that reads gives its rows to a script or a spreadsheet as JSON or CSV, with a key and without a database password.</span></li>
@@ -115,6 +116,49 @@ docker logs storelight
   reverse_proxy 127.0.0.1:8420
 }
 </code></pre>
+<h2 id="sign-in-with-google-microsoft-or-okta">Sign in with Google, Microsoft or Okta</h2>
+<p>People can use the account of their company, so nobody keeps one more password. This works with every service that speaks OpenID Connect, such as Google Workspace, Microsoft Entra, Okta, Auth0, Keycloak and Authentik.</p>
+<ol>
+<li>Make an app for the web at the service. The address that it sends people back to is <code>https://db.example.com/auth/callback</code>, with your own address. The log shows it at the start.</li>
+<li>Start the server with what the service gave you:</li>
+</ol>
+<pre><code>docker run -d -e STORELIGHT_URL=https://db.example.com \
+  -e STORELIGHT_SIGN_IN=google \
+  -e STORELIGHT_SIGN_IN_CLIENT=… -e STORELIGHT_SIGN_IN_SECRET=… …
+</code></pre>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th><code>STORELIGHT_SIGN_IN</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google</td>
+<td><code>google</code></td>
+</tr>
+<tr>
+<td>Microsoft Entra</td>
+<td><code>https://login.microsoftonline.com/&lt;directory id&gt;/v2.0</code></td>
+</tr>
+<tr>
+<td>Okta</td>
+<td><code>https://&lt;your company&gt;.okta.com</code></td>
+</tr>
+<tr>
+<td>Another one</td>
+<td>The address of its issuer</td>
+</tr>
+</tbody></table></div>
+<ol start="3">
+<li>Invite people with the email address of that account, and tell them the address of the server. They need no link.</li>
+</ol>
+<ul>
+<li><code>STORELIGHT_SIGN_IN_DOMAINS=example.com</code> lets everyone with an address there in without an invitation. They see nothing until you share something with them. At Google, only accounts that the company manages count.</li>
+<li><code>STORELIGHT_SIGN_IN_ONLY=1</code> turns passwords off. <code>admin@localhost</code> keeps one, for the day when the service cannot be reached.</li>
+<li>Someone signs in again every day, so an account that the company closed is out by the next day. Their AI tools keep their keys until you turn the person off under <em>People</em>.</li>
+<li>When it does not work, the reason is in <code>main.log</code> in the data folder.</li>
+</ul>
 <h2 id="settings">Settings</h2>
 <div class="wide" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
@@ -130,6 +174,26 @@ docker logs storelight
 <tr>
 <td><code>STORELIGHT_KEY</code></td>
 <td>Encrypts the passwords. Without it, a key is made and kept in the data folder, next to what it protects</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_SIGN_IN</code></td>
+<td>The company accounts to sign in with, see above</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_SIGN_IN_CLIENT</code>, <code>STORELIGHT_SIGN_IN_SECRET</code></td>
+<td>What the service calls the client ID and the client secret</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_SIGN_IN_NAME</code></td>
+<td>What the button says, when it is not Google, Microsoft or Okta</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_SIGN_IN_DOMAINS</code></td>
+<td>Domains whose people join by themselves, with commas between them</td>
+</tr>
+<tr>
+<td><code>STORELIGHT_SIGN_IN_ONLY</code></td>
+<td><code>1</code> turns passwords off</td>
 </tr>
 <tr>
 <td><code>STORELIGHT_RESET</code></td>

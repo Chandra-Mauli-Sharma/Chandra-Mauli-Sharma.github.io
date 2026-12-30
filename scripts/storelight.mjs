@@ -21,7 +21,7 @@ const html = (markdown) => marked.parse(markdown)
   .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, ''))}">${text}</h${n}>`)
   .replaceAll('<table>', '<div class="wide" tabindex="0" role="region" aria-label="Table"><table>').replaceAll('</table>', '</table></div>')
   .replace(/<td>(Yes|No)(?=<\/td>|, )/gi, (_, word) => `<td><i class="${/yes/i.test(word) ? 'ok' : 'no'}">${word}</i>`).replaceAll('</i>, ', '</i> ')
-const sizes = { form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
+const sizes = { kafka: 1059, form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
 const both = { team: 'team', access: 'access', form: 'form', checks: 'checks', phone: 'phone', chart: 'chart', pivot: 'pivot', copy: 'copy', fix: 'fix', summary: 'summary', find: 'find', save: 'save', review: 'review', veil: 'veil', testdata: 'testdata', checkup: 'checkup', approve: 'approve', rehearsal: 'rehearse', diagram: 'diagram' }
 /** Pictures of the app that are not 2320 by 1360. */
@@ -72,7 +72,7 @@ const pages = {
     title: 'MCP server for MySQL, PostgreSQL, SQL Server, MongoDB and Redis | Storelight',
     heading: 'Connect Claude, Cursor and VS Code to your database',
     lead: 'Storelight has an MCP server inside. AI tools read the databases you share, and change data only after you approve it.',
-    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
+    about: 'Storelight is a desktop database client with an MCP server inside. AI tools can read MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, MariaDB, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, Kafka, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, and change data only after you approve it.',
     body: `## Set it up
 
 1. Install Storelight with \`npx storelight@latest\`. It needs Node.js 20.6 or later, and runs on macOS, Windows and Linux.
@@ -149,24 +149,24 @@ You can also find it in the [MCP Registry](https://registry.modelcontextprotocol
     title: 'One client for MongoDB, Redis and SQL databases | Storelight',
     heading: 'MongoDB, Redis and SQL databases in one app',
     lead: 'More than 30 databases side by side: what works with each of them, and what is still missing.',
-    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
+    about: 'What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, Kafka, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.',
     body: `Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.
 
 ## What works where
 
-| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | Redshift, Spanner, SAP HANA, Db2 | ClickHouse, BigQuery, Snowflake, Databricks, Trino, Amazon Athena | InfluxDB | Cassandra, DynamoDB, Cosmos DB | MongoDB, CouchDB, Firestore, Qdrant | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Edit rows or documents | Yes | Yes | Yes, Redshift with a query | With a query | Points | Yes | Yes | Yes | Yes | Yes |
-| Query language | SQL | SQL | SQL | SQL | InfluxQL, Flux, SQL | CQL, PartiQL, SQL | Commands, requests | Cypher | Requests and SQL | Commands |
-| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Design tables | Yes | Yes | Yes | Columns | No | With a query | No | With a query | With a request | No |
-| Diagram | Yes | Yes | Yes | No | No | No | No | Graph of a result | No | No |
-| Compare two databases | Yes | Yes | No | No | No | No | No | No | No | No |
-| Back up and restore | Yes | Yes | No | No | No | No | No | No | No | No |
-| Data checks | Yes | Yes | Yes | Yes | No | No | No | No | No | No |
-| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle | SQLite, DuckDB | Redshift, Spanner, SAP HANA, Db2 | ClickHouse | BigQuery, Snowflake, Databricks, Trino, Amazon Athena | InfluxDB | Cassandra, DynamoDB, Cosmos DB | MongoDB | CouchDB, Firestore, Qdrant | Neo4j | Elasticsearch, OpenSearch | Redis, Valkey | Kafka |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Browse and filter | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Edit rows or documents | Yes | Yes | Yes, Redshift with a query | With a query | With a query | Points | Yes | Yes | Yes | Yes | Yes | Yes | New messages |
+| Query language | SQL | SQL | SQL | SQL | SQL | InfluxQL, Flux, SQL | CQL, PartiQL, SQL | Commands | Commands, requests | Cypher | Requests and SQL | Commands | Like SQL |
+| Charts and dashboards | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Import CSV, Excel and JSON | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Design tables | Yes | Yes | Yes | Columns | Columns | No | With a query | No | No | With a query | With a request | No | With a query |
+| Diagram | Yes | Yes | Yes | Yes | No | No | No | Yes | No | Graph of a result | No | No | No |
+| Compare two databases | Yes | Yes | No | Yes | No | No | No | Yes | No | No | No | No | No |
+| Back up and restore | Yes | Yes | No | Yes | No | No | No | Yes | No | No | No | No | No |
+| Data checks | Yes | Yes | Yes | Yes | Yes | No | No | No | No | No | No | No | No |
+| Ask AI and MCP | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 
 ## MySQL and MariaDB
 
@@ -174,7 +174,7 @@ Paste an address such as \`mysql://user@host:3306/shop\`, or fill in the form. E
 
 ## PostgreSQL
 
-Paste a \`postgres://\` address. Schemas, arrays, JSON, enums and PostGIS places show as they are. *Explain* lays the plan out as a tree and marks the slowest step, the check-up finds missing and unused indexes, and *Live messages* shows what programs send with \`NOTIFY\`. Backups use PostgreSQL's own \`pg_dump\`, which must be installed.
+Paste a \`postgres://\` address. Schemas, arrays, JSON, enums and PostGIS places show as they are. *Explain* lays the plan out as a tree and marks the slowest step, the check-up finds missing and unused indexes, and *Live messages* shows what programs send with \`NOTIFY\`. From version 1.84 you can set up publications and subscriptions, and find replication slots that fill the disk. Backups use PostgreSQL's own \`pg_dump\`, which must be installed.
 
 ![A query plan with the time, expected rows and actual rows of each step](../img/plan.webp)
 
@@ -190,7 +190,7 @@ Connect to a server, a replica set or Atlas with a \`mongodb://\` or \`mongodb+s
 db.orders.aggregate([{ $group: { _id: "$status", total: { $sum: "$amount" } } }])
 \`\`\`
 
-The result can be charted, exported to Excel or pinned to a dashboard next to one from MySQL.
+The result can be charted, exported to Excel or pinned to a dashboard next to one from MySQL. From version 1.84 you can also back up and restore a database, compare two of them or the documents of two collections, fill a collection with test data, and draw which collections point at each other.
 
 ## Redis and Valkey
 
@@ -251,7 +251,7 @@ Open a \`.duckdb\` file, or open CSV, Excel and JSON files straight as tables. A
 
 ## ClickHouse
 
-Connect over HTTP, on port 8123 or 8443. Browse and filter tables, import files, change columns, read query plans, and stop what the server is running. Rows are changed with a query, because ClickHouse tables have no unique keys.
+Connect over HTTP, on port 8123 or 8443. Browse and filter tables, import files, change columns, read query plans, and stop what the server is running. Rows are changed with a query, because ClickHouse tables have no unique keys. From version 1.84 you can also back up and restore a database, compare two of them, manage users, and fill tables with test data.
 
 ## BigQuery
 
@@ -292,6 +292,14 @@ Each database shows as a table with its documents as rows. Edit them, send reque
 ## Qdrant
 
 Each collection shows as a table with its points as rows: the id, the fields of the payload and the vectors. Filter and edit them, import files, and send requests such as \`POST /collections/products/points/scroll\`. Press *By meaning* to find points by what they mean. Qdrant cannot tell whether someone else changed the same field meanwhile, so the last change stays. It was tested on real servers, Qdrant Cloud was not.
+
+## Kafka
+
+From version 1.84. Each topic shows as a table with its newest messages first. Search inside the JSON of the messages with a language that looks like SQL, listen as new ones arrive, send one, and see which consumer groups read a topic and how far behind they are. Looking marks nothing as read.
+
+![A query for returned orders over 100 in the topic shop.orders, with time, customer, city and total of each](../img/kafka.webp)
+
+This was tested with Kafka 4.1 on one computer, not yet with Confluent Cloud, Amazon MSK or Redpanda. Values in Avro and Protobuf show as bytes, because there is no schema registry yet.
 
 ## Neo4j
 
@@ -555,6 +563,7 @@ Do you already use Claude, Cursor or another AI tool? Then you may not need a ke
 
 - **No passwords to pass around.** They stay encrypted on the server and are never sent to a browser.
 - **You say who may do what.** Read, read and ask for changes, or read and change, for each person and each database. Hide tables and columns from those who should not see them.
+- **Sign in with your company's accounts.** Google, Microsoft, Okta or any other service that speaks OpenID Connect.
 - **A second person says yes.** They see every row before and after, and a yes saves exactly that.
 - **Forms for everyone else.** Write a query once, and people who don't write SQL fill in a form.
 - **An address for programs.** A form that reads gives its rows to a script or a spreadsheet as JSON or CSV, with a key and without a database password.
@@ -601,6 +610,10 @@ ${team('The record')}
 ## Put it on the internet or a network
 
 ${team('Put it on the internet or a network')}
+
+## Sign in with Google, Microsoft or Okta
+
+${team('Sign in with Google, Microsoft or Okta')}
 
 ## Settings
 

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One client for MongoDB, Redis and SQL databases | Storelight</title>
-<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta name="description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, Kafka, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <link rel="canonical" href="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <meta property="og:title" content="MongoDB, Redis and SQL databases in one app">
-<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
+<meta property="og:description" content="What the Storelight database client can do with MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, ClickHouse, BigQuery, Snowflake, Trino, Amazon Athena, Amazon Redshift, Databricks, Google Spanner, SAP HANA, IBM Db2, InfluxDB, Kafka, MongoDB, CouchDB, Qdrant, Neo4j, Cassandra, DynamoDB, Azure Cosmos DB, Firestore, Elasticsearch and Redis, side by side, and what it cannot do yet.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://chandra-mauli-sharma.github.io/storelight/databases/">
 <meta property="og:image" content="https://chandra-mauli-sharma.github.io/storelight/og-image.png">
@@ -25,7 +25,7 @@
 <details class="menu"><summary class="ic" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="../features/">Features</a><a href="../databases/" aria-current="page">Databases</a><a href="../mcp/">MCP</a><a href="../ask-ai/">Ask AI</a><a href="../teams/">Teams</a><a href="../safety/">Safety</a><a href="../compare/">Compare</a><a href="../guide/">Guide</a><a href="../news/">What’s new</a><a href="../download/">Download</a></div></details></div></nav></div>
 <header><h1>MongoDB, Redis and SQL databases in one app</h1><p>More than 30 databases side by side: what works with each of them, and what is still missing.</p></header>
 <main class="long">
-<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#firestore">Firestore</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite-turso-and-cloudflare-d1">SQLite, Turso and Cloudflare D1</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#trino">Trino</a><a href="#amazon-athena">Amazon Athena</a><a href="#amazon-redshift-databricks-and-google-spanner">Amazon Redshift, Databricks and Google Spanner</a><a href="#sap-hana-and-ibm-db2">SAP HANA and IBM Db2</a><a href="#azure-cosmos-db">Azure Cosmos DB</a><a href="#influxdb">InfluxDB</a><a href="#couchdb">CouchDB</a><a href="#qdrant">Qdrant</a><a href="#neo4j">Neo4j</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#what-works-where">What works where</a><a href="#mysql-and-mariadb">MySQL and MariaDB</a><a href="#postgresql">PostgreSQL</a><a href="#sql-server">SQL Server</a><a href="#mongodb">MongoDB</a><a href="#redis-and-valkey">Redis and Valkey</a><a href="#cassandra-and-scylladb">Cassandra and ScyllaDB</a><a href="#dynamodb">DynamoDB</a><a href="#firestore">Firestore</a><a href="#elasticsearch-and-opensearch">Elasticsearch and OpenSearch</a><a href="#oracle">Oracle</a><a href="#sqlite-turso-and-cloudflare-d1">SQLite, Turso and Cloudflare D1</a><a href="#duckdb-and-data-files">DuckDB and data files</a><a href="#clickhouse">ClickHouse</a><a href="#bigquery">BigQuery</a><a href="#snowflake">Snowflake</a><a href="#trino">Trino</a><a href="#amazon-athena">Amazon Athena</a><a href="#amazon-redshift-databricks-and-google-spanner">Amazon Redshift, Databricks and Google Spanner</a><a href="#sap-hana-and-ibm-db2">SAP HANA and IBM Db2</a><a href="#azure-cosmos-db">Azure Cosmos DB</a><a href="#influxdb">InfluxDB</a><a href="#couchdb">CouchDB</a><a href="#qdrant">Qdrant</a><a href="#kafka">Kafka</a><a href="#neo4j">Neo4j</a><a href="#what-all-sql-databases-share">What all SQL databases share</a><a href="#what-it-cannot-do-yet">What it cannot do yet</a></nav>
 <div class="text"><p>Many projects keep their orders in MySQL or PostgreSQL, their documents in MongoDB and their sessions in Redis. Storelight opens all of them in one window, with the same way to browse, filter and edit, so there is one app to learn and one place for your connections.</p>
 <h2 id="what-works-where">What works where</h2>
 <div class="wide" tabindex="0" role="region" aria-label="Table"><table>
@@ -35,17 +35,23 @@
 <th>MySQL, MariaDB, PostgreSQL, SQL Server, Oracle</th>
 <th>SQLite, DuckDB</th>
 <th>Redshift, Spanner, SAP HANA, Db2</th>
-<th>ClickHouse, BigQuery, Snowflake, Databricks, Trino, Amazon Athena</th>
+<th>ClickHouse</th>
+<th>BigQuery, Snowflake, Databricks, Trino, Amazon Athena</th>
 <th>InfluxDB</th>
 <th>Cassandra, DynamoDB, Cosmos DB</th>
-<th>MongoDB, CouchDB, Firestore, Qdrant</th>
+<th>MongoDB</th>
+<th>CouchDB, Firestore, Qdrant</th>
 <th>Neo4j</th>
 <th>Elasticsearch, OpenSearch</th>
 <th>Redis, Valkey</th>
+<th>Kafka</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Browse and filter</td>
+<td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
@@ -63,12 +69,15 @@
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i> Redshift with a query</td>
 <td>With a query</td>
+<td>With a query</td>
 <td>Points</td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
+<td>New messages</td>
 </tr>
 <tr>
 <td>Query language</td>
@@ -76,15 +85,21 @@
 <td>SQL</td>
 <td>SQL</td>
 <td>SQL</td>
+<td>SQL</td>
 <td>InfluxQL, Flux, SQL</td>
 <td>CQL, PartiQL, SQL</td>
+<td>Commands</td>
 <td>Commands, requests</td>
 <td>Cypher</td>
 <td>Requests and SQL</td>
 <td>Commands</td>
+<td>Like SQL</td>
 </tr>
 <tr>
 <td>Charts and dashboards</td>
+<td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
@@ -108,6 +123,9 @@
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
 </tr>
 <tr>
 <td>Design tables</td>
@@ -115,23 +133,29 @@
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td>Columns</td>
+<td>Columns</td>
 <td><i class="no">No</i></td>
 <td>With a query</td>
+<td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
 <td>With a query</td>
 <td>With a request</td>
 <td><i class="no">No</i></td>
+<td>With a query</td>
 </tr>
 <tr>
 <td>Diagram</td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
+<td><i class="ok">Yes</i></td>
 <td><i class="no">No</i></td>
 <td>Graph of a result</td>
+<td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
 </tr>
@@ -140,8 +164,11 @@
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="no">No</i></td>
+<td><i class="ok">Yes</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
+<td><i class="no">No</i></td>
+<td><i class="ok">Yes</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
@@ -153,8 +180,11 @@
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="no">No</i></td>
+<td><i class="ok">Yes</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
+<td><i class="no">No</i></td>
+<td><i class="ok">Yes</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
@@ -167,6 +197,9 @@
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
+<td><i class="no">No</i></td>
+<td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
 <td><i class="no">No</i></td>
@@ -186,13 +219,16 @@
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
 <td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
+<td><i class="ok">Yes</i></td>
 </tr>
 </tbody></table></div>
 <div class="cols"><section class="card"><h2 id="mysql-and-mariadb">MySQL and MariaDB</h2>
 <p>Paste an address such as <code>mysql://user@host:3306/shop</code>, or fill in the form. Edit rows, design tables, and create views, routines, triggers and events. See who waits for whom on the server, manage users, compare staging with production, and save a database as one SQL file. On Amazon RDS and Aurora you can sign in with AWS instead of a password.</p>
 </section>
 <section class="card"><h2 id="postgresql">PostgreSQL</h2>
-<p>Paste a <code>postgres://</code> address. Schemas, arrays, JSON, enums and PostGIS places show as they are. <em>Explain</em> lays the plan out as a tree and marks the slowest step, the check-up finds missing and unused indexes, and <em>Live messages</em> shows what programs send with <code>NOTIFY</code>. Backups use PostgreSQL&#39;s own <code>pg_dump</code>, which must be installed.</p>
+<p>Paste a <code>postgres://</code> address. Schemas, arrays, JSON, enums and PostGIS places show as they are. <em>Explain</em> lays the plan out as a tree and marks the slowest step, the check-up finds missing and unused indexes, and <em>Live messages</em> shows what programs send with <code>NOTIFY</code>. From version 1.84 you can set up publications and subscriptions, and find replication slots that fill the disk. Backups use PostgreSQL&#39;s own <code>pg_dump</code>, which must be installed.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1170" src="../img/plan.webp" alt="A query plan with the time, expected rows and actual rows of each step"></p>
 </section>
 <section class="card"><h2 id="sql-server">SQL Server</h2>
@@ -202,7 +238,7 @@
 <p>Connect to a server, a replica set or Atlas with a <code>mongodb://</code> or <code>mongodb+srv://</code> address. Documents show as rows, with a column for every field. Edit values and lists in place, and review the commands before they are saved. A query tab takes the commands you know from the shell:</p>
 <pre><code class="language-js">db.orders.aggregate([{ $group: { _id: &quot;$status&quot;, total: { $sum: &quot;$amount&quot; } } }])
 </code></pre>
-<p>The result can be charted, exported to Excel or pinned to a dashboard next to one from MySQL.</p>
+<p>The result can be charted, exported to Excel or pinned to a dashboard next to one from MySQL. From version 1.84 you can also back up and restore a database, compare two of them or the documents of two collections, fill a collection with test data, and draw which collections point at each other.</p>
 </section>
 <section class="card"><h2 id="redis-and-valkey">Redis and Valkey</h2>
 <p>Keys are grouped by the pattern of their names, such as <code>user:*</code>. A group of hashes shows as a table with a column for every field. Edit values, fields and times to live, and see the commands before they run.</p>
@@ -243,7 +279,7 @@ GROUP BY customer;
 <p>Open a <code>.duckdb</code> file, or open CSV, Excel and JSON files straight as tables. A query can read Parquet files too, with <code>SELECT * FROM &#39;sales/*.parquet&#39;</code>. From version 1.78, Storelight also connects to MotherDuck with a token. That was not yet tested against MotherDuck&#39;s own service.</p>
 </section>
 <section class="card"><h2 id="clickhouse">ClickHouse</h2>
-<p>Connect over HTTP, on port 8123 or 8443. Browse and filter tables, import files, change columns, read query plans, and stop what the server is running. Rows are changed with a query, because ClickHouse tables have no unique keys.</p>
+<p>Connect over HTTP, on port 8123 or 8443. Browse and filter tables, import files, change columns, read query plans, and stop what the server is running. Rows are changed with a query, because ClickHouse tables have no unique keys. From version 1.84 you can also back up and restore a database, compare two of them, manage users, and fill tables with test data.</p>
 </section>
 <section class="card"><h2 id="bigquery">BigQuery</h2>
 <p>Sign in with a key file, or with the Google sign-in of your computer. Google charges by what a query reads, so each connection has a limit of 10 GB, which you can change. A query that would read more is not run, and <em>Explain</em> says what one would read. This is new, and was tested against a server of our own, not yet against Google&#39;s.</p>
@@ -275,6 +311,11 @@ GROUP BY customer;
 <section class="card"><h2 id="qdrant">Qdrant</h2>
 <p>Each collection shows as a table with its points as rows: the id, the fields of the payload and the vectors. Filter and edit them, import files, and send requests such as <code>POST /collections/products/points/scroll</code>. Press <em>By meaning</em> to find points by what they mean. Qdrant cannot tell whether someone else changed the same field meanwhile, so the last change stays. It was tested on real servers, Qdrant Cloud was not.</p>
 </section>
+<section class="card"><h2 id="kafka">Kafka</h2>
+<p>From version 1.84. Each topic shows as a table with its newest messages first. Search inside the JSON of the messages with a language that looks like SQL, listen as new ones arrive, send one, and see which consumer groups read a topic and how far behind they are. Looking marks nothing as read.</p>
+<p><img class="shot" loading="lazy" width="1920" height="1059" src="../img/kafka.webp" alt="A query for returned orders over 100 in the topic shop.orders, with time, customer, city and total of each"></p>
+<p>This was tested with Kafka 4.1 on one computer, not yet with Confluent Cloud, Amazon MSK or Redpanda. Values in Avro and Protobuf show as bytes, because there is no schema registry yet.</p>
+</section>
 <section class="card"><h2 id="neo4j">Neo4j</h2>
 <p>Each label and each type of relationship shows as a table that you can edit. Write Cypher with suggestions, see how a query runs, and draw the result as a graph. Double-click a node to bring what it is connected to.</p>
 <p><img class="shot" loading="lazy" width="1920" height="1250" src="../img/graph.webp" alt="The result of a Cypher query drawn as a graph of films and actors, with one film picked and its properties beside it"></p>
@@ -296,9 +337,11 @@ GROUP BY customer;
 <li><strong>SAP HANA</strong><span>Was tested with SAP HANA express 2.0, also over an encrypted connection, and not yet with SAP HANA Cloud. You sign in with a user and a password only. A change to a table cannot be undone when it fails part of the way.</span></li>
 <li><strong>IBM Db2</strong><span>Was tested with Db2 11.5, also over an encrypted connection, and not with Db2 for z/OS or IBM i, Db2 on Cloud, or column-organized tables. The library that speaks to Db2 is young, and its own authors call it an alpha version, so try it on a copy before you trust it with data that matters. You sign in with a user and a password only.</span></li>
 <li><strong>Azure Cosmos DB</strong><span>Was tested against Microsoft&#39;s emulator, and not yet against an account in Azure, so signing in with Microsoft Entra was not tried either. Changes are saved one by one, because the server only saves items of one partition together. Stored procedures, triggers, functions and the change feed are not shown, and <em>Explain</em> and searching in every value are not offered. Only the main address of the account is asked, not the regions near you. Numbers have the precision that JSON has in Cosmos DB, about 15 digits.</span></li>
-<li><strong>MongoDB</strong><span>No diagram, comparison, copy between connections, test data, user management or backup yet. Commands are read by Storelight, so JavaScript such as variables and functions does not work. On a server without a replica set, several changes are saved one after the other, and the app says so before you save.</span></li>
-<li><strong>Redis</strong><span>Has none of these either, and no search in every value. Storelight connects to one server at a time, so in a cluster you see the keys of that server only. Commands that listen, such as <code>SUBSCRIBE</code> and <code>MONITOR</code>, do not work in a query tab. Sorting or filtering by what keys hold looks at the first 10,000 of a group. Collections of more than 1,000 parts and streams can be looked at, but only be changed with a command.</span></li>
-<li><strong>ClickHouse</strong><span>No users, comparison, diagram, copy between connections, test data or backup here yet, and an import that fails part of the way keeps the rows before it.</span></li>
+<li><strong>MongoDB</strong><span>No copy between connections and no user management yet. Archives of <code>mongodump</code> cannot be read. Commands are read by Storelight, so JavaScript such as variables and functions does not work. On a server without a replica set, several changes are saved one after the other, and the app says so before you save.</span></li>
+<li><strong>Redis</strong><span>No diagram, comparison, copy between connections, test data, user management or backup, and no search in every value. Storelight connects to one server at a time, so in a cluster you see the keys of that server only. Commands that listen, such as <code>SUBSCRIBE</code> and <code>MONITOR</code>, do not work in a query tab. Sorting or filtering by what keys hold looks at the first 10,000 of a group. Collections of more than 1,000 parts and streams can be looked at, but only be changed with a command.</span></li>
+<li><strong>ClickHouse</strong><span>No copy between connections yet, and an import that fails part of the way keeps the rows before it.</span></li>
+<li><strong>Kafka</strong><span>Was tested with Kafka 4.1 on one computer, and not yet with Confluent Cloud, Amazon MSK, Redpanda or a cluster of several servers. Values in Avro or Protobuf are shown as bytes, because there is no schema registry yet. Signing in with a certificate alone, Kerberos, OAuth or IAM is not supported. A search stops after about 200,000 messages and says so, a count with a condition after a million: name a time or a partition to look elsewhere.</span></li>
+<li><strong>PostgreSQL subscriptions</strong><span>Copy rows only. Tables have to be there already, and changes to their structure do not travel.</span></li>
 <li><strong>Primary keys</strong><span>A primary key that other tables point at cannot be changed before their foreign keys are removed. DuckDB can only give one to a table that has none, and ClickHouse and Trino cannot change it.</span></li>
 <li><strong>Backups</strong><span>Leave out user accounts, their rights and server settings, and restoring one never replaces tables that exist.</span></li>
 <li><strong>Updates</strong><span>There is no automatic update.</span></li></ul>

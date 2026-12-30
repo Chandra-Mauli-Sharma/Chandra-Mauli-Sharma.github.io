@@ -1,1 +1,0 @@
-export{a as getState,c as newQuery}from"./state-glNKq5SB.js";
