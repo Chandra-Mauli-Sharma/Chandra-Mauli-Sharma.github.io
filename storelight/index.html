@@ -30,7 +30,7 @@
 <div class="acts"><button type="button" class="ic finder" aria-label="Search all pages" title="Search (Ctrl or ⌘ K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ic light" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.8v.2h-5v-.2c0-.7-.4-1.3-1-1.8Z"/></svg></button><a class="b get" href="download/">Download</a><a class="b main" href="try/">Try it</a>
 <details class="menu"><summary class="ic" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="features/">Features</a><a href="databases/">Databases</a><a href="mcp/">MCP</a><a href="ask-ai/">Ask AI</a><a href="teams/">Teams</a><a href="safety/">Safety</a><a href="compare/">Compare</a><a href="guide/">Guide</a><a href="news/">What’s new</a><a href="download/">Download</a></div></details></div></nav></div><!--/menu-->
 <header class="hero" id="top">
-  <a class="pill" href="news/"><b>1.85</b> See and end what each person in a team can reach</a>
+  <a class="pill" href="news/"><b>1.86</b> From install to your first query, with less guessing</a>
   <h1>Let AI work with your database, <span>without giving it the keys.</span></h1>
   <p>A free, open-source app for more than 30 databases. You choose what AI can see, and you approve each change it wants to make.</p>
   <div class="go"><div class="run"><code>npx storelight@latest</code><button type="button" data-copy="npx storelight@latest">Copy</button></div><a class="b" href="try/">Try it in your browser</a></div>
@@ -141,14 +141,14 @@ FROM features;</textarea><button type="button" class="b main" id="run">Run</butt
   <div class="tiles three"><div class="tile"><h3>You see the change first</h3><p>Edits to rows, documents and tables show the exact statements before anything is saved.</p></div><div class="tile"><h3>Values stay exact</h3><p>Large numbers, decimals and dates appear as the server sent them. Nothing is rounded.</p></div><div class="tile"><h3>No silent overwrites</h3><p>If someone changed a row after you opened it, nothing is saved and you are told.</p></div><div class="tile"><h3>Production stands out</h3><p>Those connections ask before every write, and ask for their name before anything destructive.</p></div><div class="tile"><h3>Passwords are encrypted</h3><p>The key stays in the keychain of your own system.</p></div><div class="tile"><h3>All or nothing</h3><p>Row changes and imports run in one transaction. If one row fails, none is saved. ClickHouse, Cassandra, DynamoDB, Elasticsearch and a few others are the exceptions, because they cannot undo.</p></div></div>
 </section>
 
-<section class="in split fresh"><!--new--><h2>New in 1.85</h2>
+<section class="in split fresh"><!--new--><h2>New in 1.86</h2>
 <ul>
-<li>The team server has an Admin section. Choose a person to see everything they can reach, and change or end it there, or take everything away at once</li>
-<li>Administrators see the AI keys and sign-ins of the whole team, and can end any of them at once</li>
-<li>A record of changes to the team: who invited whom, who changed what someone may do, and what it was before</li>
-<li>One person can be kept out of a connection that everyone else may use. Do not go back to an older version of the server after that, because it would let this person read</li>
-<li>Users and rights: the form for a new user stays open when the list of users arrives late</li>
-<li>SQL Server: the list of what the server runs no longer fails when a program has only just connected</li>
+<li>The connection form stays open until the database lets you in, and says there what is wrong. When a saved connection fails, <em>Edit connection</em> in the message opens it</li>
+<li>Paste <code>localhost:5432</code> or <code>http://localhost</code> as a host, and Storelight sorts out the port</li>
+<li>A new MySQL query starts in your database when the server has only one</li>
+<li>Without a system keychain, you can go on without saving the password</li>
+<li>Clearer messages when a password is missing, and when MySQL is looked for at the port of another server</li>
+<li>The start page says what you are connected to and leads to a query, and the installer says where to find the app afterwards</li>
 </ul>
 <p><a href="news/">Every version and what it added</a></p><!--/new--></section>
 <section class="in split" id="questions"><h2>Questions</h2><div class="faq">
