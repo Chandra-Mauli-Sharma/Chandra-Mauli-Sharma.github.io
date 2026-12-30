@@ -21,7 +21,7 @@ const html = (markdown) => marked.parse(markdown)
   .replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slug(text.replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, ''))}">${text}</h${n}>`)
   .replaceAll('<table>', '<div class="wide" tabindex="0" role="region" aria-label="Table"><table>').replaceAll('</table>', '</table></div>')
   .replace(/<td>(Yes|No)(?=<\/td>|, )/gi, (_, word) => `<td><i class="${/yes/i.test(word) ? 'ok' : 'no'}">${word}</i>`).replaceAll('</i>, ', '</i> ')
-const sizes = { kafka: 1059, form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
+const sizes = { kafka: 1059, person: 1009, form: 819, rehearsal: 1172, team: 734, access: 1214, checks: 1250, review: 1176, veil: 1176, graph: 1250, mcp: 1176, approve: 1066, ask: 1172, pivot: 1253, copy: 1176, cards: 1176, fix: 1176, checkup: 1176, find: 1176, testdata: 1176, summary: 1176, save: 1176 }
 /** Pictures load when they come near, and hold their place until then. */
 const both = { team: 'team', access: 'access', form: 'form', checks: 'checks', phone: 'phone', chart: 'chart', pivot: 'pivot', copy: 'copy', fix: 'fix', summary: 'summary', find: 'find', save: 'save', review: 'review', veil: 'veil', testdata: 'testdata', checkup: 'checkup', approve: 'approve', rehearsal: 'rehearse', diagram: 'diagram' }
 /** Pictures of the app that are not 2320 by 1360. */
@@ -569,6 +569,7 @@ Do you already use Claude, Cursor or another AI tool? Then you may not need a ke
 - **An address for programs.** A form that reads gives its rows to a script or a spreadsheet as JSON or CSV, with a key and without a database password.
 - **AI tools, each in one person's name.** Claude or Cursor can never do more than the person whose key it uses.
 - **It fits on a phone.** Answer a change from wherever you are.
+- **See what each person can reach.** One page shows their databases, forms, AI keys and sign-ins. End any of it there, or take everything away at once.
 - **You can look back.** The record says who ran what, when, why and who allowed it. A change of up to 1,000 rows can be undone from there.
 
 It is free, with the same MIT licence as the app, and there is no limit on people. It runs on your server, and nothing is sent to us.
@@ -606,6 +607,10 @@ ${team('On a phone')}
 ## The record
 
 ${team('The record')}
+
+## Who can reach what
+
+${team('Who can reach what')}
 
 ## Put it on the internet or a network
 
@@ -700,7 +705,7 @@ Found a hole? [Report it privately](https://github.com/Chandra-Mauli-Sharma/stor
 npx storelight@latest
 \`\`\`
 
-This is the easiest way when you have [Node.js](https://nodejs.org) 20.6 or later. It installs and opens the app without an administrator and without a warning. Run it again to update.
+This is the easiest way when you have [Node.js](https://nodejs.org) 20.6 or later. npm may ask *Ok to proceed?* first: press Enter. It then downloads 90 to 160 MB, and installs and opens the app without an administrator and without a warning. Run it again to update.
 
 ## Without Node.js
 
@@ -716,7 +721,7 @@ To update, download the new file and install it over the old one. Your connectio
 
 Apple and Microsoft charge for a certificate that says who made an app, and Storelight has none yet. To be sure that a file is the right one, compare it with [SHA256SUMS.txt](https://github.com/Chandra-Mauli-Sharma/storelight/releases/latest/download/SHA256SUMS.txt). Every file is built [in the open](https://github.com/Chandra-Mauli-Sharma/storelight/actions/workflows/release.yml), from the code that you can read.
 
-- **macOS:** drag Storelight to Applications and open it once. After the warning, go to System Settings, Privacy & Security, and press *Open Anyway*.
+- **macOS:** drag Storelight to Applications and open it once. In the warning, choose *Done*, not *Move to Bin*. Then go to System Settings, Privacy & Security, scroll down, and press *Open Anyway*.
 - **Windows:** when SmartScreen appears, choose *More info*, then *Run anyway*. It installs for you alone, without an administrator.
 - **Debian and Ubuntu:** \`sudo apt install ./Storelight-linux-amd64.deb\`
 - **Other Linux:** \`chmod +x\` the AppImage and open it.
